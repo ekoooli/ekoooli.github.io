@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 把改图拆成图层，OmAI 把端侧决策压到 97 毫秒｜AI 日报 12-09</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+
+<div class="brand"><a href="./">AI DAILY</a></div>
+<div class="day">2026-12-09</div>
+<h4>本期目录</h4>
+<nav><a href="#sec-1">今天值得知道的 9 件事</a><a href="#sec-2">焦点一：Nano Banana 3 把&quot;改图&quot;变成了&quot;改图层&quot;</a><a href="#sec-3">焦点二：Qwen4-35B-A3B 开源，3B 激活撑起 1M 上下文</a><a href="#sec-4">焦点三：OmAI 的 VLX-Decide，把端侧决策压到 97 毫秒</a><a href="#sec-5">焦点四：SkyAudio 想把&quot;配音+音效+配乐&quot;合成一句话</a><a href="#sec-6">焦点五：AI 想&quot;携号转网&quot;，四家一起推动上下文互通</a><a href="#sec-7">开源工具榜</a><a href="#sec-8">模型横评</a><a href="#sec-9">X 上的声音</a><a href="#sec-10">社区实战：掘金、V2EX 与 Reddit</a><a href="#sec-11">趣闻</a><a href="#sec-12">骚操作</a><a href="#sec-13">论文速览</a><a href="#sec-14">中文圈信号</a><a href="#sec-15">快讯</a><a href="#sec-16">可选选题</a></nav>
+<h4>历史日报</h4>
+<ul><li><a class="" href="2026-12-14.html">12-14 · OpenAI 的数学证明通过了 Lean，5</a></li><li><a class="" href="2026-12-13.html">12-13 · Astra 上线一天：能读出你在打什么字，也</a></li><li><a class="" href="2026-12-12.html">12-12 · GPT-6.3 Astra 能直接看视频了，</a></li><li><a class="" href="2026-12-11.html">12-11 · Claude 的 Agent 开始自己找活干</a></li><li><a class="" href="2026-12-10.html">12-10 · ChatGPT 每次查询中位 0.33 瓦时</a></li><li><a class="cur" href="2026-12-09.html">12-09 · Nano Banana 3 把改图拆成图层，</a></li><li><a href="./">全部归档 →</a></li></ul>
+</aside>
+<main>
+<header class="top"></header>
+<h1>Nano Banana 3 把改图拆成图层，OmAI 把端侧决策压到 97 毫秒｜AI 日报 12-09</h1>
+<p>今天有四条主线：图像模型从"生成"转向"可编辑结构"，开源 MoE 用 3B 激活撑 1M 上下文，端侧决策模型把延迟打到百毫秒内，音频模型开始吞掉整条后期流水线。另有一条产业级的暗线——OpenAI、微软、英伟达和 Notion 想让 AI 也能"携号转网"。以及，Knuth 那笔收了四十多年的 $2.56 错字悬赏暂停了，因为 AI 帮他找出了太多错。</p>
+<h2 id="sec-1">今天值得知道的 9 件事</h2>
+<ul><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Nano Banana 3</a>：对象隔离、图层拆分、透明背景、SVG 输出、8K 上采样，已进 Gemini、AI Studio、API 与 Adobe/Figma。</li><li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen4-35B-A3B</a> 开源：35B/3B 激活、原生 1M 上下文、Apache-2.0，HF trending 5968。</li><li><a href="https://www.qbitai.com/2026/12/515914.html" target="_blank" rel="noopener">OmAI VLX-Decide</a>：端侧决策模型，单次打分出结果，延迟从 2000ms+ 压到 97ms。</li><li>昆仑万维开源 <a href="https://www.leiphone.com/category/ai/ZenOBwv8HI83sy4x.html" target="_blank" rel="noopener">SkyAudio</a>：语音+音乐+音效一体化，74 项编辑、400+ 语言。</li><li><a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">模型横评</a>：闭源第一 64 分，开源第一 46 分，Meta Muse Ember 1.1 用 $0.07/M 拿到 40 分。</li><li>开源工具：<a href="https://github.com/yetone/magpie" target="_blank" rel="noopener">magpie</a> 47k star 把订阅池化成网关；<a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">DeepSeek Harness</a> 292k。</li><li>X 上：Claude 接入 QuickBooks（<a href="https://x.com/claudeai/status/2130290328305565878" target="_blank" rel="noopener">12.4k 赞</a>）；Knuth 因 AI 报错潮<a href="https://x.com/amasad/status/2130330124990222784" target="_blank" rel="noopener">暂停错字悬赏</a>。</li><li>掘金：CLAUDE.md 等规则文件的 200 行 / 32KiB 上限实测；Apifox 团队用三个 Agent 撑起每天 150+ commit 的发版流水线。</li><li><a href="https://www.ifanr.com/1699637" target="_blank" rel="noopener">OpenAI、微软、英伟达、Notion 联合发起「上下文互通」倡议</a>，想让知识库、Skills、插件、指令跨 Agent 迁移。</li></ul>
+<h2 id="sec-2">焦点一：Nano Banana 3 把"改图"变成了"改图层"</h2>
+<p><strong>发生了什么</strong>：Google 12 月 8 日发布 Nano Banana 3，官方称"最强、最精确的图像模型"。入口包括 Gemini App、Google AI Studio、Gemini API、Google Flow，同时接入 Adobe、Figma Weave、Comfy、Unreal Engine，并在 Google 搜索里提供"在搜索中创建和编辑图片"的入口。首发覆盖多端，说明它不是一个实验室模型，而是直接铺到产品矩阵里的能力升级。</p>
+<p><strong>技术要点</strong>：这一代的核心不是画质，而是<strong>结构化理解</strong>。模型能识别画面里的独立对象并切出像素边界，于是能做三件过去必须靠设计软件完成的事：</p>
+<ol><li><strong>对象隔离</strong>：点一下、涂一下或用一句话描述，只改目标对象，其余场景不动；</li><li><strong>图层拆分</strong>：把一张扁平图拆成背景、对象、文字三层，并自动补全被遮挡的部分；</li><li><strong>可编辑文本</strong>：API 里可以要求输出 SVG，文字变成矢量文件里可直接改写的文本，而不是像素。</li></ol>
+<p>配套的是精确控制：按 hex 色值改色、指定字体做文字重排、生成透明背景素材、用多张参考图锁定品牌风格。多轮编辑的一致性也做了加强——官方明确说解决了"改到第三轮整个画面就跑偏"的老问题，角色和产品可以跨场景保持一致。输出侧原生 1K/2K，可上采样到 4K 和 8K。</p>
+<p><strong>为什么是"图层"而不是"更清晰"</strong>：过去两年图像模型的竞争指标是画质、指令遵循、文字渲染，这些都是"一次性生成"的指标。图层化改变的是<strong>可维护性</strong>——素材不再是不可逆的位图产物，而是可以反复局部修改的结构。对设计团队，这意味着"返工"从重做整张图降级为改一层；对 Agent，这意味着视觉产物第一次有了类似代码的可 diff、可 patch 的形态。</p>
+<p><strong>怎么用 / 谁受影响</strong>：做素材流水线的团队，最实际的变化是"改一句话不用重做整张图"——一张海报换标题、一个产品换颜色、一套视觉换比例，都能在模型里闭环。做电商、投放、品牌物料的团队，多参考图锁风格 + 透明背景这两项组合起来，能把"同一套视觉铺到几十个尺寸"这件事真正自动化。</p>
+<p><strong>待确认</strong>：官方发布文没有给出 API 的单独定价，也没有说明各入口的功能差异（原文只写"具体功能因产品而异"）。8K 是上采样而非原生生成，实际可用度需要实测；SVG 输出在不同产品里的支持程度也没有逐项说明。</p>
+<p>原文：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Google 官方</a> · <a href="https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator" target="_blank" rel="noopener">The Verge</a></p>
+<h2 id="sec-3">焦点二：Qwen4-35B-A3B 开源，3B 激活撑起 1M 上下文</h2>
+<p><strong>发生了什么</strong>：Qwen4 系列的开源权重放出，<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen4-35B-A3B</a> 已是 Hugging Face trending 第一位（trendingScore 5968，下载 15.5 万）。社区派生速度极快：unsloth 的 GGUF 量化版 trending 2327、下载 1700 万，还出现了去审查版本（trending 841）。</p>
+<p><strong>技术要点</strong>：模型卡的参数表说明了"3B 激活怎么撑 1M 上下文"：</p>
+<table><thead><tr>
+<th>项目</th>
+<th>数值</th>
+</tr></thead><tbody>
+<tr><td>总参数 / 激活参数</td><td>35B / 3B（另有 20B n-gram embedding、2B MTP）</td></tr>
+<tr><td>上下文</td><td>原生 1,048,576 tokens</td></tr>
+<tr><td>层结构</td><td>10 ×（3 ×（Gated DeltaNet → MoE）→ 1 ×（Qwen Sparse Attention → MoE））</td></tr>
+<tr><td>注意力</td><td>线性 + 稀疏混合，稀疏预算 512 blocks / 2048 tokens</td></tr>
+<tr><td>MoE</td><td>256 专家，8 路由 + 1 共享，专家中间维 512</td></tr>
+<tr><td>许可证 / 框架</td><td>Apache-2.0；Transformers、vLLM、SGLang、TokenSpeed</td></tr>
+</tbody></table>
+<p>两个设计点值得记：一是<strong>混合注意力</strong>把长序列的 KV cache 压下来，官方称"缓存占用大幅降低"；二是 <strong>n-gram embedding</strong> 用 1000 万条 bigram/trigram 在第二层做查表，在不增加算力和显存的前提下补模型质量。这是典型的"用存储换计算"，也解释了为什么量化版能迅速铺开——激活只有 3B，端侧和单卡都能跑。</p>
+<p><strong>为什么社区反应这么大</strong>：1M 上下文 + 3B 激活这两个数字叠在一起，意味着"整库代码问答"和"超长文档批处理"第一次能在消费级硬件上给出接近可用的体验。模型卡提到 12 月 7 日更新 MTP（多 token 预测）模块以提升生成速度，主权重未变——这类只有工程细节的更新能单独发公告，说明社区是真的在盯着跑分和吞吐。官方旗舰是 Qwen4-Max（超稀疏、面向长程 Agent），35B-A3B 是同一架构与训练方法下的开源版本，云端对应 <code>qwen4-35b-a3b</code> 这个模型名。</p>
+<p><strong>怎么用 / 谁受影响</strong>：Apache-2.0 + 1M 上下文 + vLLM/SGLang 支持，意味着整库代码问答、长文档批处理、多轮 Agent 记忆可以自建而不必走 API。官方 benchmark 覆盖 Terminal Bench 4.1、FrontierCode-AA 2.0、APEX-Agents v1.1、Work360、ChartoGraphy，但具体分数以图表形式给出，正文没有文字数值，引用时建议直接看模型卡里的图。</p>
+<p><strong>待确认</strong>：3B 激活在长上下文末端的实际召回质量、以及 1M 上下文下的真实显存占用，官方都没有给出可直接引用的数字。</p>
+<p>原文：<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Qwen4-35B-A3B 模型卡</a></p>
+<h2 id="sec-4">焦点三：OmAI 的 VLX-Decide，把端侧决策压到 97 毫秒</h2>
+<p><strong>发生了什么</strong>：OmAI 联汇发布端侧原生多模态模型 <a href="https://www.qbitai.com/2026/12/515914.html" target="_blank" rel="noopener">VLX-Decide</a>，官方称它补齐了物理 AI 的关键一环——决策，与之前的感知、定位模块组成"看见 → 行动"的闭环。</p>
+<p><strong>技术要点</strong>：这个模型的思路和大语言模型完全不同。传统模型是"逐字生成文本"，在机器人、无人机这类场景里，判断窗口只有几百毫秒，环境不会停下来等推理。VLX-Decide 采用<strong>直接打分机制</strong>：单次计算直接输出最优解，官方称端侧决策延迟从 2000 毫秒以上压到 <strong>97 毫秒</strong>。另外两个设计：</p>
+<ul><li><strong>MoR（混合决策）</strong>：对全局指令和局部细节做双重校验，用来解决复杂相似选项之间的"顺序干扰"；</li><li><strong>RSI（递归自我改进）</strong>：一个全自动闭环，目标是让模型在长尾场景里持续进化。</li></ul>
+<p>评测上，在覆盖数字与物理跨环境的 MADI 基准中，VLX-Decide-1.0-27B 拿到 <strong>85.9 分</strong>，官方对比表中 Gemini 3.8 Flash 是 70.4、Jev 1.14 是 64.8；2B 版本也有 80.35。在纯文本决策的 Decision Index 公开指数上，27B 以 75.1 分略高于原榜首 karpo-decision-31B 的 75.0。</p>
+<p><strong>怎么用 / 谁受影响</strong>：如果你在做机器人、无人机、工业质检这类"必须在本地、必须快"的场景，这个方向值得跟踪——它的价值不在于"更聪明"，而在于把决策成本压到可以每帧都跑。但 MADI 是团队自建基准，且对比表里的 API 模型未必是按同样输入条件跑的，横向数字要打折扣看。</p>
+<p><strong>待确认</strong>：模型是否开放权重、端侧硬件门槛（27B 在什么芯片上能跑到 97ms）、以及 RSI 的具体机制，官方文章没有细说。</p>
+<p>原文：<a href="https://www.qbitai.com/2026/12/515914.html" target="_blank" rel="noopener">量子位报道</a></p>
+<h2 id="sec-5">焦点四：SkyAudio 想把"配音+音效+配乐"合成一句话</h2>
+<p><strong>发生了什么</strong>：12 月 9 日昆仑万维 Skywork AI 发布 <a href="https://www.leiphone.com/category/ai/ZenOBwv8HI83sy4x.html" target="_blank" rel="noopener">SkyAudio</a>，官方称是"全球首个全音频场景理解、生成、编辑一体化模型"，把语音、音乐、音效与环境声放进同一个模型。代码已开源（<a href="https://github.com/SkyworkAI/SkyAudio-V1" target="_blank" rel="noopener">SkyworkAI/SkyAudio-V1</a>），技术报告 <a href="https://arxiv.org/abs/2612.11830" target="_blank" rel="noopener">arXiv 2612.11830</a>，API 走 platform.mureka.cn 内测。</p>
+<p><strong>技术要点</strong>：能力边界写得很具体——74 种音频编辑功能、400 多种语言与语言变体、26 种中文方言；单次语音生成最长 5 分钟；编辑时最多输入 1 段源音频 + 3 段参考音频，参考音频可以只借用其中的语速等属性。提示词层面支持在同一条描述里指定音色、情绪（哭腔、笑声、叹气）、多人对话分角色，以及给每句台词和声音事件标时间段。</p>
+<p>评测数据是这篇文章里最硬的部分：</p>
+<ul><li>Seed-TTS 中英双语纯文本合成：英文词错误率 0.66%，中文字符错误率 0.46%，双语平均 0.56%；</li><li>CV3-Eval 九语言：平均转写错误率 2.32%；</li><li>MMAE 指令式音频编辑基准（全量 2000 样例）：指令遵循 IFR 50.61%、内容一致性 CR 84.56%、严格全项达标 EMR 10.40%，相对 Step-Audio-EditX 分别 +5.75 / +25.68 / +7.35 个百分点；</li><li>自建并开源 SkyAudio-EditBench（74 项任务、2220 个样例），SkyAudio 通过率 90.32%（2005/2220）。</li></ul>
+<p><strong>怎么用 / 谁受影响</strong>：对做影视、动画、有声书、广播剧的团队，"改一句台词不用重录整段"是直接的工时节省。但要注意 EMR 只有 10.40%：严格全项达标仍是个位数偏低的水平，说明"一次指令全对"还远未达到，生产流程里仍然需要人工筛选和多轮重试。基准本身由团队自建并开源，横向比较时要注意这一层。</p>
+<p>原文：<a href="https://www.leiphone.com/category/ai/ZenOBwv8HI83sy4x.html" target="_blank" rel="noopener">雷锋网报道</a> · <a href="https://github.com/SkyworkAI/SkyAudio-V1" target="_blank" rel="noopener">开源仓库</a></p>
+<h2 id="sec-6">焦点五：AI 想"携号转网"，四家一起推动上下文互通</h2>
+<p><strong>发生了什么</strong>：据<a href="https://www.ifanr.com/1699637" target="_blank" rel="noopener">爱范儿报道</a>，12 月 7 日 OpenAI、Notion、微软和英伟达联合发起一项名为 <strong>Interoperable Context（上下文互通）</strong> 的倡议，目标是让不同 AI Agent 之间的知识库、Skills、插件、指令和工作产物可以互通——你在一个 AI 里攒下的资料、调好的工作流、教给它的专业技能，有机会跟着你迁移到下一个平台。</p>
+<p><strong>为什么重要</strong>：这是"锁定"问题的正面解法。今天用户对某个 AI 的黏性，很大一部分来自迁移成本：不是模型更强，而是历史对话、项目上下文、自定义指令都在里面。如果上下文真的能互通，模型层的竞争会从"用户存量"回到"当次能力"，对使用者是好事，对靠锁定留人的厂商是坏事。</p>
+<p><strong>待确认</strong>：倡议和规范是两件事。目前只有发起方与目标，没有看到规范草案、落地时间表，也没有说明各家会不会真的把自己私有格式开放。参与方里有模型厂商也有笔记/办公工具，利益并不完全一致——Notion 和微软有动力互通（它们卖的是工作流），OpenAI 的动力则取决于它是否还相信"上下文护城河"。在规范文档出来之前，这条只能算方向，不能算承诺。</p>
+<p>原文：<a href="https://www.ifanr.com/1699637" target="_blank" rel="noopener">爱范儿</a></p>
+<h2 id="sec-7">开源工具榜</h2>
+<table><thead><tr>
+<th>仓库</th>
+<th>Star</th>
+<th>看点</th>
+</tr></thead><tbody>
+<tr><td><a href="https://github.com/yetone/magpie" target="_blank" rel="noopener">yetone/magpie</a></td><td>47.0k</td><td>把 Claude Code、ChatGPT、Copilot、GLM Coding Plan、Kimi 的订阅池化成一个本地网关，任何 agent 都能用，一个额度用完自动切下一个</td></tr>
+<tr><td><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">deepseek-ai/deepseek-harness</a></td><td>292.5k</td><td>"Everything is a Plugin" 的 agent 运行框架</td></tr>
+<tr><td><a href="https://github.com/google/elephant-goldfish-model" target="_blank" rel="noopener">google/elephant-goldfish-model</a></td><td>26.2k</td><td>用 agent 做软件设计与评审的开源插件</td></tr>
+<tr><td><a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">RinDig/icm-architect</a></td><td>+1709 今日</td><td>Agent skill：把任意流程、想法、问题设计成一个 ICM 工作区</td></tr>
+<tr><td><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">ChromeDevTools/chrome-devtools-mcp</a></td><td>+398 今日</td><td>把 DevTools 暴露成 MCP 工具，agent 直接调浏览器调试协议</td></tr>
+<tr><td><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></td><td>+1409 今日</td><td>开源推理引擎，把模型摊到 GPU、内存和 SSD 上跑</td></tr>
+<tr><td><a href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener">BitterSecurity/Decepticon</a></td><td>+714 今日</td><td>面向红队的自主渗透测试 agent</td></tr>
+</tbody></table>
+<p><a href="https://github.com/yetone/magpie" target="_blank" rel="noopener">magpie</a> 值得单独说：它解决的是一个很具体的浪费——你付了四家的订阅，但每个 agent 只认自己那家。它把这层解耦成一个本地网关（Go、MIT、跨 macOS/Windows/Linux/Docker/Termux），让"订阅"从绑定 agent 变成绑定账户。这类工具会直接影响团队的 agent 选型：模型可以随任务换，不用改工作流。</p>
+<p>把这几天的榜拼起来，开源侧在同时攻三个方向：<strong>agent 的"手脚"</strong>（<a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener">DevTools MCP</a>、<a href="https://github.com/RinDig/icm-architect" target="_blank" rel="noopener">icm-architect</a>、Kitesurf 这类能操作浏览器和桌面流程的）、<strong>agent 的"口粮"</strong>（magpie 这种把订阅池化的）、以及<strong>本地推理</strong>（<a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitude</a> 把显存不够的模型摊到内存和 SSD）。三者叠起来，一套完全跑在自己机器上的 agent 栈已经能用零件拼出来。</p>
+<p>Show HN 里还有三个小东西：<a href="https://getfrostbyte.dev/?via=hn" target="_blank" rel="noopener">Frostbyte</a>（给 Claude Code 用的轻量 Linear 替代，55 分）、<a href="https://github.com/riseandignite/minimail" target="_blank" rel="noopener">Minimail</a>（多账号 + 供 AI agent 使用的 Gmail 客户端，38 分）、<a href="https://github.com/arnaudsm/Relecture" target="_blank" rel="noopener">Relecture</a>（2B 多语言语法检查模型，9 分）。</p>
+<h2 id="sec-8">模型横评</h2>
+<p>数据来自 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis 模型库</a>（今日抓取；智能指数为其综合分，价格为美元/百万 token）：</p>
+<table><thead><tr>
+<th>模型</th>
+<th>智能指数</th>
+<th>输入/输出</th>
+<th>上下文</th>
+<th>输出速度</th>
+<th>开源</th>
+</tr></thead><tbody>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2</a></td><td>64</td><td>8 / 40</td><td>1M</td><td>110 t/s</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-2-astra" target="_blank" rel="noopener">GPT-6.2 Astra</a></td><td>62</td><td>8 / 40</td><td>1M</td><td>38 t/s</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener">Gemini 4 Neon</a></td><td>61</td><td>3 / 15</td><td>1M</td><td>93 t/s</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-carbon" target="_blank" rel="noopener">Gemini 4 Carbon</a></td><td>60</td><td>4 / 20</td><td>1M</td><td>65 t/s</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-5" target="_blank" rel="noopener">Claude Opus 5.5</a></td><td>59</td><td>4 / 20</td><td>1M</td><td>117 t/s</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro</a></td><td>46</td><td>2 / 10</td><td>1M</td><td>33 t/s</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo</a></td><td>38</td><td>1 / 3</td><td>1M</td><td>343 t/s</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1" target="_blank" rel="noopener">Meta Muse Ember 1.1</a></td><td>40</td><td>0.07 / 0.35</td><td>1M</td><td>349 t/s</td><td>否</td></tr>
+</tbody></table>
+<p>三条结论：</p>
+<ol><li><strong>闭源天花板 64 分</strong>，但性价比拐点在 Google：Gemini 4 Neon 用 61 分和 $3/$15，把"头部可用"的输入价压到 Claude Fable 5.2 的 3/8。</li><li><strong>开源最强 46 分</strong>（Kimi K3.1 Pro），比天花板低 18 分；输入价 $2/M 是 Claude 的 1/4、Gemini Neon 的 2/3。开源在"分数/价格"上并没有压倒性优势，赢的是可自建、可改权重。</li><li><strong>最划算的是 Meta Muse Ember 1.1</strong>：40 分、$0.07/M 输入、349 t/s。分数是天花板的 63%，价格是 1/114。批量分类、抽取、路由这类任务没理由再用旗舰模型。</li></ol>
+<p>另外注意速度这一列：GPT-6.2 Astra 只有 38 t/s，是头部模型里最慢的；做实时交互产品时，分数差距 2 分换不来 3 倍的等待时间。</p>
+<h2 id="sec-9">X 上的声音</h2>
+<p>数据来自 <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener">follow-builders</a> 的中央 feed（26 位 AI builder 的推文，每日抓取，无需 API key）。</p>
+<ul><li><strong>Claude 接入 QuickBooks</strong>（<a href="https://x.com/claudeai/status/2130290328305565878" target="_blank" rel="noopener">12,470 赞</a>）：可以在 Claude 里给交易分类、对账、管理账单，改动要你审核批准后才写入，目前全套餐可用但限美国。这条点赞量是今天所有 AI 相关推文里最高的——"AI 替我记账"比"AI 更聪明"更能打动普通用户。</li><li><strong>Knuth 暂停了错字悬赏</strong>（<a href="https://x.com/amasad/status/2130330124990222784" target="_blank" rel="noopener">Amjad Masad 转述</a>）：老爷子四十多年为每个错字付 $2.56，以前是涓涓细流，今年 5 月起变成邮件洪水——一封带 17 个错、一封 91 个，后来超过 200 个。他只好暂停悬赏，才能干点别的。这是 AI 时代最传神的一个侧写：<strong>发现错误的吞吐上去了，处理错误的人没变</strong>。</li><li><strong>Garry Tan 的"skillify"</strong>（<a href="https://x.com/garrytan/status/2130360804856004849" target="_blank" rel="noopener">272 赞</a>）：他对 agent 说的魔法词是 skillify——想让 agent 以后做得更好，就让它把改进写进 skill 文件，下次直接照做。他认为 in-context learning 是被普通用户低估最多的能力。这条可以直接抄：把"这次改对了"固化成可复用规则，而不是每次重讲一遍。</li><li><strong>播客</strong>：<a href="https://www.youtube.com/watch?v=RgKcyG61-3Y" target="_blank" rel="noopener">Latent Space 聊 Agentic Commerce</a>，嘉宾是 Apify CEO Jan Čurn。想理解"agent 帮人下单"这条链上谁在赚钱，这期是目前的入口。</li></ul>
+<h2 id="sec-10">社区实战：掘金、V2EX 与 Reddit</h2>
+<ul><li><strong>把美国联邦法律当代码"调试"了一遍</strong>（<a href="https://www.reddit.com/r/singularity/comments/1yftsvv/someone_just_debugged_all_of_us_federal_law_like/" target="_blank" rel="noopener">r/singularity</a>）：帖子称有人用程序化方式扫了全部联邦法律文本，找出 <strong>65,000+ 处错误</strong>，其中 1,500+ 是逻辑 bug——举的例子很传神：一条儿童残疾条款写着"仅适用于不适用于该儿童的情形"。这条 2558 分、287 条评论，是今天整个 Reddit AI 版块最热的一帖。它说明的是一个被低估的用法：<strong>LLM 最擅长的不是替你写代码，而是替你审查存量文本的一致性</strong>，法律、合同、配置、规则库都属此类。</li><li><strong>规则文件的真实上限</strong>（<a href="https://juejin.cn/post/7716966972768403471" target="_blank" rel="noopener">掘金长文</a>）：作者对照三家官方文档做了实测——Claude Code 建议 CLAUDE.md ≤ 200 行、<code>@path</code> 最多递归 4 跳；Codex CLI 默认总上限 32 KiB、<strong>超限静默截断</strong>；Antigravity 单文件 24,000 字节、常驻总计 20,000 token。他给的裁剪方法是"删去测试"：逐行问"删掉这句，Agent 光读代码会不会犯错"，不会就删。还有一条边界值得记住：安全红线（禁读 .env、禁跑高危命令）不该写在 Markdown 里求模型遵守，要交给权限 deny、sandbox 和 hook。演示仓库 <code>git-wrapped</code> 里，跨三家的共用配置压到 15 行、771 字节。</li><li><strong>每天 150+ commit 的发版流水线</strong>（<a href="https://juejin.cn/post/7717108055955013668" target="_blank" rel="noopener">掘金长文</a>）：Apifox 的 HiFox 团队把发版交给三个 Agent（顺风耳·管、南极仙翁·统、太白金星）加一套确定性 Git 脚本，覆盖"合入预警 → 打包转测对账 → 发版前风险盘点 → 发布回写与 Changelog"。最有价值的是那条铁律：任务到底有没有进包，只认 <code>git merge-base --is-ancestor &lt;commit&gt; &lt;tag&gt;</code>，人为填的状态字段只当线索。Agent 负责判断和沟通，Git 负责给事实——这个分工是"AI 流水线"能不翻车的前提。</li><li><strong>上下文的通胀史</strong>（<a href="https://www.reddit.com/r/LocalLLaMA/comments/1yg37j3/25_years_ago_claude_instant_offered_100k_context/" target="_blank" rel="noopener">r/LocalLLaMA</a>）：一条 794 分的帖子把时间线摆出来——两年半前 Claude Instant 给 100k 上下文时 GPT-4 还是 8k；这个月 Qwen4 用 35B 的 MoE 给到 1M。同一个窗口里，每 token 的成本降了三个数量级，这才是"长上下文应用"现在能成立的真实原因。</li><li><strong>其余几篇值得存</strong>：<a href="https://juejin.cn/post/7716941016926650418" target="_blank" rel="noopener">Plan First 实战</a>（Claude Code Plan Mode 与 Codex 只读规划）、<a href="https://juejin.cn/post/7717074555013103654" target="_blank" rel="noopener">三家 CLI 官方最佳实践对照表</a>、<a href="https://juejin.cn/post/7716914871888101395" target="_blank" rel="noopener">精准喂上下文实战</a>。</li></ul>
+<h2 id="sec-11">趣闻</h2>
+<ul><li><strong>AI 续写《我爱我家》视频走红</strong>（<a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxNSUZkVjZOeGZpZVpXdkNqRnM5dkZ1SU0xWDg2NkhyY3lsellSVjlMWXBUazBiLXhiQkgwLXJfTEZzMkdBVWhpZ3B5RnZNcGsyc0dDSFlXOEJmd240OFU4d0F2UE9lUG1OYnA1Uy1zN2NoZDZDT05SVEZ5U18xSlA4d082TQ?oc=5" target="_blank" rel="noopener">新浪</a>），同一批内容还把"老剧二创的版权边界"顶上讨论。技术侧早就跑通了，争的其实是授权——这类内容每火一次，平台规则就被推着改一次。</li><li><strong>V2EX 上有人靠 AI 救回 3T 硬盘</strong>（<a href="https://www.v2ex.com/t/1263317" target="_blank" rel="noopener">原帖</a>）：帖主用易驱线插机械硬盘传文件，硬盘直接"嘎嘣"，TestDisk、DiskGenius 都没救回来；最后让 DSH 诊断出方案、丢给 minimax 复核、再让 DeepSeek 执行，十几分钟修好，还被模型顺带吐槽了此前瞎操作的风险。评论区一半在要方法，一半在说"不信"——帖主没给细节，所以当故事听，别当教程用。</li></ul>
+<h2 id="sec-12">骚操作</h2>
+<ul><li><strong>多模型交叉验证，专治不可逆操作</strong>：上面那个<a href="https://www.v2ex.com/t/1263317" target="_blank" rel="noopener">修硬盘的流程</a>值得抽象出来——A 出方案、B 审风险、C 执行。对着磁盘、生产库、部署脚本动手前，花两次调用换一次复核，比事后恢复便宜得多。关键是让"审"的那次只做审查，不给它执行权限。</li><li><strong>把输入速度补上</strong>：<a href="https://www.qbitai.com/2026/12/516032.html" target="_blank" rel="noopener">网易有道"叭哥说"</a>（9 月发布，端侧识别、数据不上云、免费）有个开发者用户的用法是一半代码输入、八成日常交流都靠语音。海外 Wispr Flow 今年 8 月估值 20 亿美元、九个月近三倍——语音输入这个"老赛道"正在被 agent 时代的输入带宽需求重新定价。</li><li><strong>别让 AI 做的 UI 露馅</strong>：Simon Willison 转了 <a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener">Taylor Finley 收集的 LLM UI 反模式清单</a>，典型是全大写小标题（"Monospace Eyebrows"）、在文案里硬塞"所有文件都在你浏览器本地处理"这类上下文泄漏。做 AI 产品的先自查一遍，这些痕迹用户一眼就能认出来。</li></ul>
+<h2 id="sec-13">论文速览</h2>
+<ul><li><strong><a href="https://huggingface.co/papers/2612.13675" target="_blank" rel="noopener">OSCP: Ordered State-Change Prediction</a></strong>：把 Agent RL 的目标从"预测下一个 token"改成"预测有序状态变化"，补长程任务的信用分配。</li><li><strong><a href="https://huggingface.co/papers/2612.09718" target="_blank" rel="noopener">DexWAM: Dexterous World Action Model</a></strong>：从第一视角人类数据学灵巧操作的世界动作模型，具身智能方向。</li><li><strong><a href="https://huggingface.co/papers/2612.13637" target="_blank" rel="noopener">FORGE-Bench</a></strong>：面向工业制造场景的推理与生成评测集，填"工厂里好不好用"的空白。</li></ul>
+<h2 id="sec-14">中文圈信号</h2>
+<ul><li><strong>知乎</strong>：<a href="https://www.zhihu.com/question/2113749979558954389" target="_blank" rel="noopener">微软 AI CEO 称"我们是故意落后 OpenAI 和 Anthropic 的"</a>。分歧点很实在——押分发还是押模型，这直接决定企业侧该按"平台能力"还是"模型能力"做采购判断。</li><li><strong>知乎</strong>：<a href="https://www.zhihu.com/question/2111522390534353730" target="_blank" rel="noopener">AI 带来的效率红利，在 2026 年都流向了谁</a>。和 Solidot 那条<a href="https://www.solidot.org/story?sid=86112" target="_blank" rel="noopener">"八成科技从业者认为 AI 增加了工作量"</a>对照着看，答案可能是"流向了会写 prompt 的人和卖 API 的人"。</li><li><strong>IT之家</strong>：<a href="https://www.ithome.com/1/039/119.htm" target="_blank" rel="noopener">Manus 2.0 在 AI PPT 盲测中力压 Claude Opus 5.5，拿下四项第一</a>。国内产品在垂直工作流上的对比赛道正在形成。</li><li><strong>抖音</strong>：今日热榜前 30 条里没有 AI 相关内容（体育、影视、民生为主）。这本身也是个信号——AI 还没打进大众娱乐的日常语境。</li></ul>
+<h2 id="sec-15">快讯</h2>
+<ul><li><strong>公司</strong>：<a href="https://www.leiphone.com/category/industrynews/GKrcRuG5diVUp3xp.html" target="_blank" rel="noopener">阿里成立企业 AI 事业部，由陈宇森领衔</a>，整合千问办公、钉钉、Qoder、瓴羊。</li><li><strong>模型</strong>：<a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5tRTR6X0VPYzByZnRQUHhWZFhkM3IwMlBjdG9XTkdBdzR0WDh3TWRvTWlzZ2lja0dlTVZyeTdObFdYeHBvM09PeWRvamlMQQ?oc=5" target="_blank" rel="noopener">李飞飞团队世界模型技术报告公开并宣布开源</a>（36氪报道，具体权重与许可证待确认）。</li><li><strong>产品</strong>：<a href="https://www.qbitai.com/2026/12/516091.html" target="_blank" rel="noopener">千问创作上线视频模型 HappyWan，首周限免</a>；<a href="https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html" target="_blank" rel="noopener">STEPX Neo 支持微信 A2A</a>，一句话让智能体给联系人发消息、打电话。</li><li><strong>开源</strong>：<a href="https://www.leiphone.com/category/industrynews/k5KO6rkPvXUdDznE.html" target="_blank" rel="noopener">面壁智能开源 MiniCPM5-15B-A2.5B 端侧智能体基座</a>。</li><li><strong>基础设施</strong>：<a href="https://www.infoq.cn/article/zcQEV2AMxuQefvR7BEdX" target="_blank" rel="noopener">AWS Context 上线</a>，为业务智能体提供免费共享图谱；<a href="https://www.infoq.cn/article/CaeqbkGbTJ8qbeHOBdeI" target="_blank" rel="noopener">Bedrock AgentCore Identity 推出</a>；<a href="https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM" target="_blank" rel="noopener">Gemini 4 Neon 缓存搬上 SSD</a>，免费存 12 小时、命中 0.5 折。</li><li><strong>政策</strong>：<a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener">Anthropic 更新使用政策</a>，禁止用 Claude 开发破解密码学的新方法；<a href="https://www.solidot.org/story?sid=86114" target="_blank" rel="noopener">Paradox 承认《Crusader Kings 3》DLC 有未披露的 AI 辅助写作</a>。</li><li><strong>生态</strong>：<a href="https://www.techmeme.com/261208/p62" target="_blank" rel="noopener">Nikita Bier 的新公司 Foil 主打检测 AI agent 冒充人类下单</a>。</li></ul>
+<h2 id="sec-16">可选选题</h2>
+<ul><li><strong>"图层化"会不会成为图像模型标配</strong>：以 SVG 输出为切口对比 Midjourney、Flux 的可编辑性，落到设计交付流程要不要改。</li><li><strong>开源差那 18 分，差在哪</strong>：拿 <a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro</a> 与 <a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2</a> 的分项 benchmark 拆开看，是长上下文、代码还是推理拖后腿。</li><li><strong>规则文件该写多长</strong>：把掘金那篇的 200 行 / 32 KiB 上限做一次跨三家 CLI 的实测复现，配一组"删前删后 agent 表现对比"。</li></ul>
+<hr>
+<p><em>本文由 AI 自动采集 45 个信源（含 X、掘金、抖音热榜、Hacker News、arXiv 论文榜）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。</em></p>
+<footer><span>自动生成于 2026-12-14 17:09</span><span>6068 字</span></footer>
+</main></div></body></html>

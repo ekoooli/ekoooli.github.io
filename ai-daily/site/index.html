@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 日报 · 归档</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout" style="grid-template-columns:1fr">
+<main>
+<h1>AI 日报 · 归档</h1>
+<p>共 6 期。每期都是独立页面，左侧有目录与历史列表。</p>
+<div class="cards"><div class="card">
+<div class="d">2026-12-14</div>
+<a href="2026-12-14.html">OpenAI 的数学证明通过了 Lean，500 篇论文被查出用随机数造数据｜AI 日报 12-14</a>
+<div class="w">5022 字</div></div><div class="card">
+<div class="d">2026-12-13</div>
+<a href="2026-12-13.html">Astra 上线一天：能读出你在打什么字，也能用 12 小时做完一支片子｜AI 日报 12-13</a>
+<div class="w">5316 字</div></div><div class="card">
+<div class="d">2026-12-12</div>
+<a href="2026-12-12.html">GPT-6.3 Astra 能直接看视频了，B站一口气清理 400 万条 AI 评论｜AI 日报 12-12</a>
+<div class="w">5152 字</div></div><div class="card">
+<div class="d">2026-12-11</div>
+<a href="2026-12-11.html">Claude 的 Agent 开始自己找活干，GitLab 往每个实例里藏了指令｜AI 日报 12-11</a>
+<div class="w">5534 字</div></div><div class="card">
+<div class="d">2026-12-10</div>
+<a href="2026-12-10.html">ChatGPT 每次查询中位 0.33 瓦时，博通要帮 5 家模型公司绕开英伟达｜AI 日报 12-10</a>
+<div class="w">5923 字</div></div><div class="card">
+<div class="d">2026-12-09</div>
+<a href="2026-12-09.html">Nano Banana 3 把改图拆成图层，OmAI 把端侧决策压到 97 毫秒｜AI 日报 12-09</a>
+<div class="w">6068 字</div></div></div>
+</main></div></body></html>

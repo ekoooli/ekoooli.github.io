@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatGPT 每次查询中位 0.33 瓦时，博通要帮 5 家模型公司绕开英伟达｜AI 日报 12-10</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+
+<div class="brand"><a href="./">AI DAILY</a></div>
+<div class="day">2026-12-10</div>
+<h4>本期目录</h4>
+<nav><a href="#sec-1">今天值得知道的 11 件事</a><a href="#sec-2">焦点一：OpenAI 把 AI 的能耗账摊开算了</a><a href="#sec-3">焦点二：Google 把自己的订阅额度，开放给别人的 agent</a><a href="#sec-4">焦点三：博通承认在帮 5 家模型公司做定制芯片</a><a href="#sec-5">焦点四：150 万开发者的 Vibe Coding 平台关停，删库日期是硬的</a><a href="#sec-6">工具与模型速查</a><a href="#sec-7">模型横评</a><a href="#sec-8">X 上的声音</a><a href="#sec-9">社区实战：掘金与 Reddit</a><a href="#sec-10">小红书上的 AI 生意</a><a href="#sec-11">趣闻</a><a href="#sec-12">骚操作</a><a href="#sec-13">论文速览</a><a href="#sec-14">中文圈信号</a><a href="#sec-15">快讯</a><a href="#sec-16">可选选题</a></nav>
+<h4>历史日报</h4>
+<ul><li><a class="" href="2026-12-14.html">12-14 · OpenAI 的数学证明通过了 Lean，5</a></li><li><a class="" href="2026-12-13.html">12-13 · Astra 上线一天：能读出你在打什么字，也</a></li><li><a class="" href="2026-12-12.html">12-12 · GPT-6.3 Astra 能直接看视频了，</a></li><li><a class="" href="2026-12-11.html">12-11 · Claude 的 Agent 开始自己找活干</a></li><li><a class="cur" href="2026-12-10.html">12-10 · ChatGPT 每次查询中位 0.33 瓦时</a></li><li><a class="" href="2026-12-09.html">12-09 · Nano Banana 3 把改图拆成图层，</a></li><li><a href="./">全部归档 →</a></li></ul>
+</aside>
+<main>
+<header class="top"></header>
+<h1>ChatGPT 每次查询中位 0.33 瓦时，博通要帮 5 家模型公司绕开英伟达｜AI 日报 12-10</h1>
+<p>今天有四件事值得技术人停下手里的事：OpenAI 第一次把"AI 到底多耗电"摊开算了一遍，答案比传言里的小得多；Google 把自己的订阅额度开放给第三方 coding agent；博通在财报会上承认正在给 5 家前沿模型公司做定制芯片；一个坐拥 150 万开发者的 Vibe Coding 平台宣布关停，留给用户一堆跑不通的代码和一个硬性删库日期。</p>
+<h2 id="sec-1">今天值得知道的 11 件事</h2>
+<ul><li><a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">OpenAI 公布能耗账本</a>：单次查询耗电中位数 0.33 Wh、平均 2.9 Wh；数据中心用水中位数 0.002 毫升。</li><li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Google AI Ultra 开放给第三方 agent</a>：Ultra 订阅者可在 Amp、OpenCode、Pi 等 7 个工具里直接用 Gemini 4，独立额度。</li><li><a href="https://www.ithome.com/1/039/586.htm" target="_blank" rel="noopener">博通：5 家前沿模型公司在做定制 XPU</a>，2027 财年起向 4 家客户大批量出货，2029 年后陆续部署。</li><li><a href="https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK" target="_blank" rel="noopener">Anything 关停 AI 应用托管业务</a>：2027-01-04 下线、2027-03-04 永久删除数据，150 万用户需自行迁移。</li><li><a href="https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/" target="_blank" rel="noopener">Gemini 4 Live / Live Translate</a>：首字节音频延迟 0.39 秒，实时翻译覆盖 70+ 语言。</li><li>工具与模型：magpie 47k 把订阅池化；开源视频模型靠 ComfyUI 生态跑出千万级下载。</li><li>开源：<a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsight</a> 做"会学习的 agent 记忆"（今日 +1573 star）；<a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitude</a> 把模型摊到 GPU/内存/SSD（+1598）。</li><li>X 上：Nan Yu 说"agent 越聪明，软件就该越笨"；Zara Zhang 吐槽 AI 产出的"AI 味"。</li><li>中文圈：知乎在讨论<a href="https://www.zhihu.com/question/2113933189555283674" target="_blank" rel="noopener">「英伟达恐成首个倒下的 AI 巨头」</a>；抖音出现 1 条 AI 相关热搜——AI 版聊斋。</li><li>AI 短剧：阿里新模型价格打到 Seedance2.5 三成，红果的 AI 恐怖剧在「包场」。</li><li>小红书：收藏率比点赞更能说明「有用」——AI 做 PPT 教程收藏 24.4 万、点赞 14.2 万（×1.72）。</li></ul>
+<h2 id="sec-2">焦点一：OpenAI 把 AI 的能耗账摊开算了</h2>
+<p><strong>发生了什么</strong>：12 月 9 日，OpenAI 发布<a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">《How much water and electricity does AI use?》</a>并附完整报告。这个问题之所以一直说不清，是因为过去两年的公开数字差了上百倍：早期有研究说一封 100 词的邮件要耗掉"一瓶水"，五秒 AI 视频的耗电等于微波炉转一小时；后来又有 AI 公司给出"一次提示五滴水"的数字。</p>
+<p><strong>它给出的数字</strong>（针对 ChatGPT 一次查询）：</p>
+<table><thead><tr>
+<th>指标</th>
+<th>中位数</th>
+<th>平均</th>
+<th>90 分位</th>
+</tr></thead><tbody>
+<tr><td>耗电</td><td>0.33 Wh（约电视开 15 秒）</td><td>2.9 Wh（约电视 2 分钟+）</td><td>2.7 Wh</td></tr>
+<tr><td>数据中心用水</td><td>0.002 毫升（芝麻大一滴）</td><td>0.97 毫升（约 1/5 茶匙）</td><td>1.0 毫升</td></tr>
+<tr><td>发电环节用水（仅美国站点）</td><td>0.91 毫升</td><td>11 毫升（2 茶匙+）</td><td>11 毫升</td></tr>
+</tbody></table>
+<p><strong>为什么以前的数字差那么多</strong>：官方自己给了答案——不同研究量的不是同一件事。有的只算直接消耗（跑推理 + 给机房降温的水电），有的把间接消耗也算进去（电厂发电本身要用水）；再加上假设不同、机房所在地不同、当地电网的能源结构不同，结果自然差几个数量级。这也解释了"一瓶水"和"五滴水"为什么能同时成立。</p>
+<p><strong>几个容易被忽略的边界</strong>：报告明确说三个数不能相加（它们分别是不同分位上的独立统计）；排放反映的是本地电网，不认清洁能源采购抵扣——把 Google 站点的可再生采购算进去，排放会降 89%；数据只覆盖单月，是快照不是长期均值；而且没有回答训练算力怎么摊到单次查询上。</p>
+<p><strong>一个值得注意的统计现象</strong>：耗电的平均值（2.9 Wh）高于 90 分位（2.7 Wh）。这说明极少数的超长查询把均值整个拉高了，对做容量规划的人来说，<strong>预算应该按平均或更高分位留，而不是按中位数</strong>——中位数只代表"最典型的一次"，不代表账单。</p>
+<p><strong>怎么用 / 谁受影响</strong>：做 AI 产品成本模型的团队终于有了可引用的官方口径；做企业采购的可以把"代码任务比闲聊贵一个量级"这条写进预算说明——OpenAI 自己在文中点明，让它写代码消耗的资源远高于问菜谱。但别拿它去反驳所有质疑：训练、冷启动、冗余部署这些都不在这份账里。</p>
+<p><strong>待确认</strong>：报告口径是否包含 Codex 等非聊天场景、是否含图片与语音请求、以及"单月快照"具体是哪个月，正文没有逐项写明。</p>
+<p>原文：<a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">OpenAI 官方</a></p>
+<h2 id="sec-3">焦点二：Google 把自己的订阅额度，开放给别人的 agent</h2>
+<p><strong>发生了什么</strong>：12 月 9 日 Google 启动试点，<a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Google AI Ultra 订阅者可以在第三方 coding agent 里直接用 Gemini 4</a>。首批支持 Amp、Vercel 的 fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi 七个工具，用户在工具的设置里连接自己的 Ultra 计划即可。</p>
+<p><strong>技术要点</strong>：两个细节值得记。一是<strong>独立额度</strong>——试点的用量不算进 Google 自家 Antigravity 的限额里，等于额外送了一份 coding 配额；二是<strong>接入方式是"连接个人计划"</strong>，不是让开发者去申请 API key、也不是让工具方替你买单。这跟昨天那条 magpie（把各家订阅池化成网关）是同一个方向，区别是这次由模型厂商自己做。</p>
+<p><strong>为什么重要</strong>：这实际上是承认了"agent 工具不该被模型厂商的 IDE 绑住"。过去一年的默认路径是：想用 Gemini 就开 Antigravity，想用 Claude 就开 Claude Code，想用 GPT 就开 Codex——每次换模型都要换一套工作流。现在 Google 先松了口：你的订阅跟人走，不跟 IDE 走。对做 agent 工具的团队，这降低了接入门槛；对靠"模型 + IDE 捆绑"留人的厂商，这是个坏信号。</p>
+<p><strong>怎么用 / 谁受影响</strong>：如果你已经在用上面七个工具里的任意一个，且手里有 Ultra 订阅，值得去设置页试一下——不用改代码，只是把计费主体从工具方换成你自己。团队层面要注意：这类"个人订阅接入工具"的模式一旦普及，公司采购的就不再是"席位 + 模型配额"的捆绑包，而是两笔独立支出。</p>
+<p><strong>待确认</strong>：独立额度的具体大小、是否覆盖 Gemini 4 的全部变体（Neon / Carbon / Live）、以及是否对中国区账号开放，官方公告都没写。</p>
+<p>原文：<a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/" target="_blank" rel="noopener">Google 官方</a></p>
+<h2 id="sec-4">焦点三：博通承认在帮 5 家模型公司做定制芯片</h2>
+<p><strong>发生了什么</strong>：据 <a href="https://www.ithome.com/1/039/586.htm" target="_blank" rel="noopener">IT之家转述的财报电话会内容</a>，博通（Broadcom）披露正在与 <strong>5 家前沿大模型开发商</strong>合作，共同制定自研 XPU 芯片的路线图，相关产品计划在 <strong>2029 年及以后</strong>陆续部署。CEO 给出的时间表更具体：<strong>2027 财年</strong>向四家前沿模型客户大批量出货 XPU，<strong>2028 财年</strong>为四家客户量产至少五款下一代定制 XPU。</p>
+<p><strong>技术要点</strong>：XPU 是博通给云厂商和 AI 公司做的定制加速芯片，可以按客户的模型架构和算力需求专门设计。和通用 GPU 比，它的卖点不是"能跑所有模型"，而是<strong>在特定模型上的能效比和单位成本</strong>。博通的底牌在高速互连、网络交换和先进封装——这几块恰恰是大规模训练集群里最容易卡住的地方。目前五家客户的名字、2029 年后各代产品的规格和出货规模都没公布。</p>
+<p><strong>为什么重要</strong>：这条新闻的价值不在"英伟达要完"，而在<strong>采购模式变了</strong>。以前模型公司买算力是"抢现货 GPU"，现在是"提前三年跟芯片厂共同定义一颗芯片"。这意味着：一是议价权从供应商往大客户转移；二是算力规划的时间尺度从季度变成多年期；三是供应链会分成"通用 GPU + 定制 XPU"两条腿，谁只有一条腿谁就更脆弱。英伟达短期内不会被替代——定制芯片的软件栈、生态和良率都是硬门槛——但"只能买我"这句话已经不成立了。</p>
+<p><strong>怎么用 / 谁受影响</strong>：做基础设施选型的团队，可以开始关注自家云厂商的 XPU 路线图，尤其是推理侧；做模型的公司，如果年算力支出到了某个量级，"要不要自己定义一颗芯片"会从笑话变成财务问题。</p>
+<p><strong>待确认</strong>：五家客户是谁、各自芯片的定位（训练还是推理）、以及 2027 年"大批量出货"的量级。</p>
+<p>原文：<a href="https://www.ithome.com/1/039/586.htm" target="_blank" rel="noopener">IT之家</a></p>
+<h2 id="sec-5">焦点四：150 万开发者的 Vibe Coding 平台关停，删库日期是硬的</h2>
+<p><strong>发生了什么</strong>：据 <a href="https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK" target="_blank" rel="noopener">InfoQ 报道</a>，AI 应用构建平台 Anything 宣布停止 AI 应用构建和托管业务，并给出三阶段时间表：<strong>12 月 11 日</strong>关闭编辑器；<strong>2027 年 1 月 4 日</strong>关闭托管服务，跑在平台上的应用届时下线；如果用户没有及时导出或迁移，<strong>2027 年 3 月 4 日</strong>项目代码、数据库、资源文件和密钥将被永久删除。公司建议用户迁到 Replit，或自行打包导出。</p>
+<p><strong>背景数字</strong>：Anything 宣称有 150 万开发者；2025 年 9 月拿到 1100 万美元融资（Footwork、Uncork Capital、Bessemer、M13），当时称产品上线两周年化收入就到 200 万美元；2025 年 12 月还花 200 万美元买下 Anything.com 域名。但今年 3-4 月，App Store 两次下架它的应用；8 月转向 AI Agent 平台 Skydive；12 月 4 日，Skydive 也宣布 2027 年 1 月 4 日停止现有形态。网友的玩梗很到位：公司现在叫"nothing"。</p>
+<p><strong>为什么重要</strong>：这不是一家公司的失败故事，而是 Vibe Coding 商业模型的结构性问题。它同时背三份成本：推理（用户每点一次"生成"都在烧钱）、托管（跑起来的应用要一直占资源）、获客（面向非开发者，教育成本极高）。收订阅费很难覆盖前两项，收托管费又会让"零门槛建站"的卖点消失。当融资环境收紧，最先被砍的就是这种"三头烧钱"的模式。</p>
+<p><strong>给技术人的直接教训</strong>：<strong>"能不能导出"应该成为选型的硬指标</strong>。这次 Anything 给了两年多的迁移窗口，算是体面的；但"平台在线"和"你的应用在线"从来不是一回事。任何把代码、数据、密钥托管在第三方平台上的方案，都要先问三句：能不能完整导出？导出后能不能自托管？密钥和数据会不会被绑定在对方账号体系里？</p>
+<p><strong>待确认</strong>：公司转向的"新方向"是什么没有披露；迁移到 Replit 的成本由谁承担也没说。</p>
+<p>原文：<a href="https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK" target="_blank" rel="noopener">InfoQ</a></p>
+<h2 id="sec-6">工具与模型速查</h2>
+<table><thead><tr>
+<th>类别</th>
+<th>名称</th>
+<th>热度</th>
+<th>一句话</th>
+</tr></thead><tbody>
+<tr><td>开源工具</td><td><a href="https://github.com/yetone/magpie" target="_blank" rel="noopener">yetone/magpie</a></td><td>★4.7 万</td><td>把各家订阅池化成网关，任何 agent 都能用</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></td><td>今日 +1,598</td><td>Open source inference engine that spreads</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">hindsightai/hindsight</a></td><td>今日 +1,573</td><td>Hindsight: Agent Memory That Learns</td></tr>
+<tr><td>Agent·接入层</td><td><a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a></td><td>★49.5 万</td><td>Reverse engineer anything, Reimagine eve</td></tr>
+<tr><td>Agent·运行时</td><td><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a></td><td>★17.0 万</td><td>Orca lets you run a fleet of bots with y</td></tr>
+<tr><td>Agent·子代理</td><td><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener">wshobson/agents</a></td><td>★4.3 万</td><td>Plugins, agents, skills, and commands fo</td></tr>
+<tr><td>Agent·记忆</td><td><a href="https://github.com/666ghj/MiroFish" target="_blank" rel="noopener">666ghj/MiroFish</a></td><td>★8.8 万</td><td>A Simple and Universal Swarm Intelligenc</td></tr>
+<tr><td>Agent·约束</td><td><a href="https://github.com/hesamsheikh/octogent" target="_blank" rel="noopener">hesamsheikh/octogent</a></td><td>★1,426</td><td>A thin orchestration dashboard over Clau</td></tr>
+<tr><td>视频模型</td><td><a href="https://huggingface.co/Lightricks/LTX-2.5" target="_blank" rel="noopener">Lightricks/LTX-2.5</a></td><td>♥1.5 万 / 下载 315.8 万</td><td>图生视频</td></tr>
+<tr><td>视频模型</td><td><a href="https://huggingface.co/SulphurAI/Sulphur-2-base" target="_blank" rel="noopener">SulphurAI/Sulphur-2-base</a></td><td>♥2,229 / 下载 6.7 万</td><td>文生视频</td></tr>
+<tr><td>图像模型</td><td><a href="https://huggingface.co/black-forest-labs/FLUX.1-dev" target="_blank" rel="noopener">black-forest-labs/FLUX.1-dev</a></td><td>♥1.6 万 / 下载 29.5 万</td><td>文生图</td></tr>
+<tr><td>图像模型</td><td><a href="https://huggingface.co/black-forest-labs/FLUX.1-schnell" target="_blank" rel="noopener">black-forest-labs/FLUX.1-schnell</a></td><td>♥7,036 / 下载 29.1 万</td><td>文生图</td></tr>
+</tbody></table>
+<p>三条判断：</p>
+<ol><li><strong>订阅正在和 agent 解耦</strong>。magpie 从社区侧做、Google 官方也在做（Ultra 额度进第三方 coding agent），方向一致：模型配额跟人走，不跟 IDE 走。</li><li><strong>Agent 栈的分层已经成型，缺的是默认组合</strong>。接入（MCP）、运行时（harness）、分工（subagent）、约束（hook）、长期状态（memory）各有代表项目，但「这五层怎么拼」还没有标准答案。</li><li><strong>生成模型看生态接入，不看跑分</strong>。<code>Comfy-Org/Wan-2.2</code> 下载量是同级新模型的几十倍，FLUX 靠 ComfyUI 生态长期霸榜——能不能一键装进现有工作流，比 benchmark 高几分更决定采用。</li></ol>
+<p><strong>AI 短剧这头的三条信号</strong>：</p>
+<ul><li><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE9GcVVWTFJVSVJpTVRkUFpSbkdCNEZzMWhibFp3TlkxaldocHhIN0ZQb2h6WlZid29XS25PZU83UVJmd19SVWl2RWhBb09WSzg?oc=5" target="_blank" rel="noopener">阿里新模型价格打到 Seedance2.5 三成</a>——价格战进到「三成」量级，供给不再稀缺，接下来拼分发和产能。</li><li><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBhTGhldGdua1VsOWxOd29Sbk93YldERzdxeHB3OVVXNUxyenpKTEdibk9zUHl3cm90aU5UMzBicDFBN3ktMk9VMzBVV1pIQQ?oc=5" target="_blank" rel="noopener">红果的 AI 恐怖剧在「包场」</a>——单一类型 + 单一平台的高密度供给，是当前最有效的打法。</li><li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1NTTVyaFpldnYwank1UzNXNXBUNkNvaWIybGluZWlfeHI1RGRTX2NxZ1RBdW1tXzFYbzRsSC1zc3hYejVwaGMzbnplSXVaYXdYcDlfQm04dlFzZ3dPYW1ENXVTQl9HbTNk?oc=5" target="_blank" rel="noopener">「学做 AI 短剧包就业」的培训班出现了</a>——需求真实，且门槛低到能被批量培训。</li></ul>
+<h2 id="sec-7">模型横评</h2>
+<p>数据来自 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis 模型库</a>（今日抓取）。智能指数是综合分，HLE / TerminalBench / FrontierCode 是三个专项分（越高越好），价格为美元/百万 token：</p>
+<table><thead><tr>
+<th>模型</th>
+<th>智能指数</th>
+<th>HLE</th>
+<th>TerminalBench</th>
+<th>FrontierCode</th>
+<th>输入/输出</th>
+<th>开源</th>
+</tr></thead><tbody>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2</a></td><td>65</td><td>74.3</td><td>61.6</td><td>48.8</td><td>8 / 40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-2-astra" target="_blank" rel="noopener">GPT-6.2 Astra</a></td><td>62</td><td>72.2</td><td>64.6</td><td>45.4</td><td>8 / 40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener">Gemini 4 Neon</a></td><td>62</td><td>71.3</td><td>65.2</td><td>44.4</td><td>3 / 15</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-carbon" target="_blank" rel="noopener">Gemini 4 Carbon</a></td><td>60</td><td>69.1</td><td>66.2</td><td>40.6</td><td>4 / 20</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-5" target="_blank" rel="noopener">Claude Opus 5.5</a></td><td>59</td><td>61.4</td><td>59.1</td><td>46.9</td><td>4 / 20</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro</a></td><td>47</td><td>52.5</td><td>68.2</td><td>25.5</td><td>2 / 10</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo</a></td><td>38</td><td>20.5</td><td>49.0</td><td>28.8</td><td>1 / 3</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1</a></td><td>41</td><td>29.0</td><td>54.0</td><td>29.7</td><td>0.07 / 0.35</td><td>否</td></tr>
+</tbody></table>
+<p>四条结论：</p>
+<ol><li><strong>综合分天花板 64</strong>（Claude Fable 5.2），HLE 74.3 也是全场最高——长尾知识与推理仍是它的主场。</li><li><strong>但终端任务不是同一张榜</strong>：TerminalBench 上 Gemini 4 Carbon 66.2、Neon 65.2，都高于 Claude Fable 5.2 的 61.6。做 agent 跑命令、改仓库这类活，综合分参考价值有限，要看专项。</li><li><strong>开源在终端任务上已经反超</strong>：Kimi K3.1 Pro 综合只有 46，TerminalBench 却是 <strong>68.2，全场第一</strong>。这解释了为什么本地 agent 方案越来越敢用开源模型——差距不在"能不能把活干完"，在知识面和长链推理。</li><li><strong>性价比仍是 Meta Muse Ember 1.1</strong>：40 分、$0.07/M、HLE 29.0。批量抽取、路由、分类这类任务，没必要用旗舰。</li></ol>
+<p>速度观察：GPT-6.2 Astra 仍是头部里最慢的（39 t/s），Claude Opus 5.5 是 118 t/s。做实时交互时，3 倍延迟差距会盖过 2 分的综合分。</p>
+<h2 id="sec-8">X 上的声音</h2>
+<p>数据来自 <a href="https://github.com/zarazhangrui/follow-builders" target="_blank" rel="noopener">follow-builders</a> 的中央 feed（26 位 AI builder 的推文）。</p>
+<ul><li><strong>"agent 越聪明，软件就该越笨"</strong>（<a href="https://x.com/thenanyu/status/2130479161462673828" target="_blank" rel="noopener">Nan Yu，55 赞</a>）：他的原话是"as agents get smarter, software should get dumber"，并认为在位者真正的考验是"愿不愿意把自己做笨"。这句话点中了很多产品的死结——把 UI 做复杂是为了展示能力，但 agent 时代用户要的是"少操作"。值得抄进产品评审的问题清单。</li><li><strong>AI 产出的"AI 味"是个真需求</strong>（<a href="https://x.com/zarazhangrui/status/2130206147068223843" target="_blank" rel="noopener">Zara Zhang，45 赞</a>）：她观察到很多人做出来的东西"一眼 AI"，而且 prompt 能力也停在小学生水平。这不是模型问题，是审美和方法问题——也解释了为什么"去 AI 味"正在变成一类付费服务。</li><li><strong>灵感散落是个未被解决的需求</strong>（<a href="https://x.com/zarazhangrui/status/2130522797474779252" target="_blank" rel="noopener">Zara Zhang，26 赞</a>）：Pinterest、X 收藏、截图、文档，素材到处都是。她在找人聊这件事，说明还没有产品把"灵感聚合 → 可写作"这条链打通。</li><li><strong>官方口径的 Nano Banana 3</strong>（<a href="https://x.com/joshwoodward/status/2130413153288876277" target="_blank" rel="noopener">Josh Woodward，164 赞</a>）：Google Labs 的人把卖点总结成"transparency（最受要求的功能）+ object segmentation + 与 Flow 的联动"，比发布文里那串功能列表更直白——最被需要的是抠图和透明背景。</li></ul>
+<h2 id="sec-9">社区实战：掘金与 Reddit</h2>
+<ul><li><strong>把 MiniMax M4 接进代码库之前，先跑成本与质量对照</strong>（<a href="https://juejin.cn/post/7717105756041216042" target="_blank" rel="noopener">掘金</a>）：这类"接之前先量"的文章是团队最该看的。核心方法是用自己的真实任务集做 A/B，而不是拿公开 benchmark 当依据——因为代码补全的质量损失往往集中在少数文件类型和长上下文场景里。</li><li><strong>Prompt 写了"只输出 JSON"为什么还是翻车</strong>（<a href="https://juejin.cn/post/7716471871487901711" target="_blank" rel="noopener">掘金</a>）：结构化输出失败通常不是模型不听话，而是三件事：schema 没有在解码层约束、示例里混进了非 JSON 内容、以及长输出被截断。解法要从"求模型"改成"约束解码 + 校验重试"。</li><li><strong>一套工作台同时跑 Claude Code、Codex 与 Antigravity</strong>（<a href="https://juejin.cn/post/7716495265452965915" target="_blank" rel="noopener">掘金</a>）：Orca 这个开源工作台的价值在于把三个 CLI 的会话、上下文、任务统一管理。对同时用多家模型的团队，这比每家开一个终端省事得多。</li><li><strong>并发数与吞吐的换算</strong>（<a href="https://juejin.cn/post/7717134246784253979" target="_blank" rel="noopener">掘金</a>）：用利特尔法则算大模型网关的容量——这类"运维数学"在国内 AI 工程文章里很少见，但对自建推理服务的人直接可用。</li><li><strong><code>qwen4-air</code> 的模型字符串被发现在 Qwen 的 Computer Use 仓库里</strong>（<a href="https://www.reddit.com/r/LocalLLaMA/comments/1ygtymg/qwen4air_model_string_spotted_in_qwen_computer/" target="_blank" rel="noopener">r/LocalLLaMA，311 分</a>）：社区在靠仓库里的字符串提前判断下一款模型。开源模型的"发布"越来越像考古——先有 commit，后有公告。</li></ul>
+<h2 id="sec-10">小红书上的 AI 生意</h2>
+<blockquote>本节按<strong>收藏率</strong>（收藏/点赞）选，不按点赞数。收藏率 &gt;1 意味着「存下来准备用」，比点赞更接近实用价值。本次共抓取 335 条笔记。</blockquote>
+<ul><li><strong>AI 做 PPT 零基础终极教程</strong>（收藏 243,871 / 点赞 141,857，×1.72，@木子不写代码）：<a href="https://www.xiaohongshu.com/explore/6a32a61f000000001702e9ea" target="_blank" rel="noopener">笔记</a>。收藏是点赞的 1.7 倍，说明多数人不是「觉得好」而是「存下来照做」。教程类内容在小红书的真实价值不在传播，在于被反复回看。</li><li><strong>别再对 AI 说「优化一下」</strong>（收藏 162,293 / 点赞 111,151，×1.46，@王百能）：<a href="https://www.xiaohongshu.com/explore/6aeb03d10000000003003530" target="_blank" rel="noopener">笔记</a>。钩子是先否定你的习惯、再给替代方案——这个结构本身值得学，比内容更可复用。</li><li><strong>5 个神级 Skill，装完 Codex 直接开挂</strong>（收藏 39,329 / 点赞 19,813，×1.99，@老麦不废话）：<a href="https://www.xiaohongshu.com/explore/6adda229000000002403629e" target="_blank" rel="noopener">笔记</a>。接近 2 倍收藏率。Codex 的 Skill 机制已经成了「装机必备」话题，另一条<a href="https://www.xiaohongshu.com/explore/6af5733b000000001803a553" target="_blank" rel="noopener">安装教程</a>也有 70,570 收藏（×1.58）。</li><li><strong>普通人 10 分钟用 AI 跑通一个小生意</strong>（收藏 5,318 / 点赞 2,689，×1.98，@酥酥爱自由）：<a href="https://www.xiaohongshu.com/explore/6af9cc20000000002a03a9ca" target="_blank" rel="noopener">笔记</a>。体量不大但结构典型——「10 分钟」「喂饭版」「跑通」三个词把门槛压到最低，承诺的是「今天就能做」。</li><li><strong>Agent 12 种设计模式</strong>（收藏 5,522 / 点赞 3,001，×1.84，@下班学AI）：<a href="https://www.xiaohongshu.com/explore/6b06956f000000002b005781" target="_blank" rel="noopener">笔记</a>。把工程概念包装成「面试必备」是这里技术内容的标准打法；近 1.8 倍收藏率说明找工作的人确实在存。</li></ul>
+<p>一条比点赞更有用的观察：<strong>收藏率才是「有用」的度量</strong>。头部教程类普遍在 1.5–2.0 倍，而纯观点/情绪类会掉到 1 以下——点赞 12.3 万的「迄今为止最惊艳的提示词」，收藏只有 10.2 万（×0.83）。两者都火，但前者会被反复打开，后者只是被点了个赞。追收藏率比追点赞更接近真实价值。</p>
+<h2 id="sec-11">趣闻</h2>
+<ul><li><strong>在 Claude 里威胁 Anthropic，被对方报警</strong>（<a href="https://www.solidot.org/story?sid=86118" target="_blank" rel="noopener">Solidot</a>）：一名用户在与 Claude 对话时威胁 Anthropic，公司随后向警方举报。这条的荒诞感和警示感都很强——聊天窗口不是法外之地，模型服务商的日志会成为证据。</li><li><strong>抖音上出现了 AI 版聊斋</strong>（<a href="https://www.douyin.com/search/AI%E7%89%88%E7%9A%84%E8%81%8A%E6%96%8B%E7%B3%BB%E5%88%97%E5%A4%AA%E5%A5%BD%E7%9C%8B%E4%BA%86" target="_blank" rel="noopener">抖音热榜</a>）：今天抖音 30 条热搜里唯一一条 AI 相关的，是"AI 版的聊斋系列太好看了"。昨天这个话题还是 0 条，说明 AI 内容进入大众娱乐靠的不是技术新闻，而是"好看"。</li></ul>
+<h2 id="sec-12">骚操作</h2>
+<ul><li><strong>把订阅改到低价区</strong>（<a href="https://www.v2ex.com/t/1263467" target="_blank" rel="noopener">V2EX 教程</a>）：有人写了把 Claude MAX 网页价格切到美区的完整步骤。省钱的逻辑成立，但风险要写清楚：区域定价套利违反服务条款，账号可能被封、余额可能不退。<strong>适合当"知道有这条路"，不适合当"生产方案"</strong>。</li><li><strong>让结构化输出真的稳</strong>：<a href="https://juejin.cn/post/7716471871487901711" target="_blank" rel="noopener">上面掘金那篇</a>的方法可以提炼成三步——在请求里带上严格 schema、用支持约束解码的接口（或在校验失败时自动重试并带上错误信息）、把"输出 JSON"从提示词里删掉改成示例。三步做完，翻车率会从"偶发"降到"可监控"。</li></ul>
+<h2 id="sec-13">论文速览</h2>
+<ul><li><strong><a href="https://huggingface.co/papers/2612.07966" target="_blank" rel="noopener">A Simple World Action Model</a></strong>（11 upvotes）：今天论文榜第一，标题就在主张"世界动作模型不需要复杂架构"。具身智能方向值得扫一眼。</li><li><strong><a href="https://huggingface.co/papers/2612.11416" target="_blank" rel="noopener">VLX-Decide: A System One Model for Multimodal Agents</a></strong>（10 upvotes）：昨天那个端侧决策模型的技术报告上架了，想验证 85.9 分怎么来的可以看这篇。</li><li><strong><a href="https://huggingface.co/papers/2612.12957" target="_blank" rel="noopener">Quantization Scientist</a></strong>（3 upvotes）：用 agent 自动搜索更优的量化配置，属于"AI 调 AI"的方向。</li></ul>
+<h2 id="sec-14">中文圈信号</h2>
+<ul><li><strong>知乎</strong>：<a href="https://www.zhihu.com/question/2113933189555283674" target="_blank" rel="noopener">《富爸爸穷爸爸》作者清崎警告"英伟达恐成首个倒下的 AI 巨头"</a>。这类喊话没有数据支撑，但讨论区里关于"AI 资本开支能不能持续"的分歧值得看——和今天博通那条正好对照。</li><li><strong>IT之家</strong>：<a href="https://www.ithome.com/1/039/587.htm" target="_blank" rel="noopener">苹果 2026 年美国区 App Store 年度榜，ChatGPT 连续两年登顶免费榜</a>。消费侧的信号比任何跑分都硬：AI 助手已经是手机上的第一入口。</li><li><strong>Solidot</strong>：<a href="https://www.solidot.org/story?sid=86122" target="_blank" rel="noopener">因 AI 导致的芯片供应短缺，新车价格将上涨</a>。AI 挤占产能的影响开始外溢到汽车行业，这是"算力通胀"落到普通人账单上的样子。</li></ul>
+<h2 id="sec-15">快讯</h2>
+<ul><li><strong>产品</strong>：<a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOGFoZzdRbVc3dHk5OWRTVWkwajJJOVdHOUpZMGw1eTBOZFNubkNYdENwN2pNMTlFbTN6X1ZJVGhKLWREUDdLczVXV09QRnUwSkdFM3l4Wk5nVmxzcF9qdndiNFZWczIyT2JSRDAtajZpNmRFMVZqdFRjWWhJRzdkdDMwYzR2SjM2?oc=5" target="_blank" rel="noopener">Google 推出 Gemini "Minis" 虚拟同事</a>，补齐智能体产品矩阵（36 氪报道）。</li><li><strong>模型</strong>：<a href="https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/" target="_blank" rel="noopener">Gemini 4 Live 与 Live Translate</a>：首字节音频 0.39 秒，实时翻译 70+ 语言。</li><li><strong>硬件</strong>：<a href="https://www.ifanr.com/1699948" target="_blank" rel="noopener">苹果的"台灯"机器人明年想进家庭</a>，但 Siri 的 AI 能力仍是短板。</li><li><strong>公司</strong>：<a href="https://www.ithome.com/1/039/578.htm" target="_blank" rel="noopener">英伟达把黄仁勋年薪降到 1 美元</a>，2028 财年结束前无奖金。</li><li><strong>安全</strong>：<a href="https://www.ithome.com/1/039/581.htm" target="_blank" rel="noopener">OpenAI 在 ChatGPT 上线干预机制</a>，可自动发出警告并终止有害对话。</li><li><strong>汽车</strong>：<a href="https://www.ithome.com/1/039/549.htm" target="_blank" rel="noopener">Unity 中国与吉利共建联合研究中心</a>，探索 AI 座舱的生成式 UI。</li><li><strong>开源</strong>：<a href="https://huggingface.co/Nanbeige/Nanbeige4.3-3B" target="_blank" rel="noopener">Nanbeige4.3-3B</a> 今日上架 HF，3B 量级、trending 280。</li></ul>
+<h2 id="sec-16">可选选题</h2>
+<ul><li><strong>"能不能导出"应该成为选型硬指标</strong>：借 <a href="https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK" target="_blank" rel="noopener">Anything 关停</a>，做一份"AI 平台托管依赖"检查清单（代码、数据、密钥、计费、迁移窗口）。</li><li><strong>同一件事能耗差 100 倍，是怎么算出来的</strong>：拆 <a href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noopener">OpenAI 报告</a>与早期研究的口径差异，做一张"直接/间接、中位/均值/长尾"的对照表。</li><li><strong>定制 XPU 会不会重演手机 SoC 的格局</strong>：借<a href="https://www.ithome.com/1/039/586.htm" target="_blank" rel="noopener">博通披露的客户时间表</a>看博通、英伟达、云厂商三方从"买卡"到"定义芯片"的权力转移。</li></ul>
+<hr>
+<p><em>本文由 AI 自动采集 45 个信源（含 X、Reddit、掘金、抖音热榜、Hacker News、arXiv 论文榜）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。</em></p>
+<footer><span>自动生成于 2026-12-14 17:09</span><span>5923 字</span></footer>
+</main></div></body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-6.3 Astra 能直接看视频了，B站一口气清理 400 万条 AI 评论｜AI 日报 12-12</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+
+<div class="brand"><a href="./">AI DAILY</a></div>
+<div class="day">2026-12-12</div>
+<h4>本期目录</h4>
+<nav><a href="#sec-1">今天值得知道的 9 件事</a><a href="#sec-2">焦点一：GPT-6.3 Astra 的第一个卖点不是分数，是&quot;直接看&quot;</a><a href="#sec-3">焦点二：B站清理 400 万条 AI 评论，治理对象不是假新闻而是&quot;无限互动&quot;</a><a href="#sec-4">焦点三：DeepSeek 传出 2500 亿美元 IPO，开源模型的估值锚要换了</a><a href="#sec-5">焦点四：Zyphra 用扩散草稿给 8B MoE 加速，1.3B 激活跑出 61.1% SWE-bench</a><a href="#sec-6">工具与模型速查</a><a href="#sec-7">模型横评</a><a href="#sec-8">X 上的声音</a><a href="#sec-9">社区实战：掘金与 Reddit</a><a href="#sec-10">小红书上的 AI 生意</a><a href="#sec-11">趣闻</a><a href="#sec-12">骚操作</a><a href="#sec-13">论文速览</a><a href="#sec-14">中文圈信号</a><a href="#sec-15">快讯</a><a href="#sec-16">可选选题</a></nav>
+<h4>历史日报</h4>
+<ul><li><a class="" href="2026-12-14.html">12-14 · OpenAI 的数学证明通过了 Lean，5</a></li><li><a class="" href="2026-12-13.html">12-13 · Astra 上线一天：能读出你在打什么字，也</a></li><li><a class="cur" href="2026-12-12.html">12-12 · GPT-6.3 Astra 能直接看视频了，</a></li><li><a class="" href="2026-12-11.html">12-11 · Claude 的 Agent 开始自己找活干</a></li><li><a class="" href="2026-12-10.html">12-10 · ChatGPT 每次查询中位 0.33 瓦时</a></li><li><a class="" href="2026-12-09.html">12-09 · Nano Banana 3 把改图拆成图层，</a></li><li><a href="./">全部归档 →</a></li></ul>
+</aside>
+<main>
+<header class="top"></header>
+<h1>GPT-6.3 Astra 能直接看视频了，B站一口气清理 400 万条 AI 评论｜AI 日报 12-12</h1>
+<p>OpenAI 把 GPT-6.3 Astra 放出来，最大的变化不是分数，而是它开始原生理解音频和视频，persistent 模式还能连续跑一天以上。中文平台这边第一次动真格：B站对"AI 大肥鱼"式智能体账号下手，处置了约 400 万条评论、2 万个账号禁言。开源侧，Zyphra 用扩散草稿把 8B MoE 的解码速度拉到 2.1 倍；资本侧，DeepSeek 传出 2500 亿美元估值的 IPO。</p>
+<h2 id="sec-1">今天值得知道的 9 件事</h2>
+<ul><li>GPT-6.3 Astra 发布：原生音视频理解、persistent 模式、API 定价 $8/$40（<a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">OpenAI</a>）</li><li>B站处置"AI 大肥鱼"：约 400 万+ 条评论、2 万账号禁言（<a href="https://www.ithome.com/1/040/787.htm" target="_blank" rel="noopener">IT之家</a>）</li><li>DeepSeek 拟以 2500 亿美元估值 IPO，最早 2 月初递表（<a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" rel="noopener">Reuters</a>）</li><li>Zyphra 开源 ZAYA1.5-8B-Diffusion：1.3B 激活、2.1 倍解码加速（<a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener">HF</a>）</li><li>短剧爆款率仅 0.47%，九成 AI 短剧公司亏损（<a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWE9GQkJjX3VjWlBxX29BSnV1TE9vbWQzRVVsS" target="_blank" rel="noopener">Sohu</a>）</li><li>谷歌用 AI 发布 17.8 亿行 Lean 代码证明，宣称解决余氏对称 Q 稳定性猜想（<a href="https://www.zhihu.com/question/2114312564272382940" target="_blank" rel="noopener">知乎</a>）</li><li>微软紧急修 2 个高危漏洞，警告攻击已进入 AI 自动化（<a href="https://www.ithome.com/1/040/791.htm" target="_blank" rel="noopener">IT之家</a>）</li><li>闲鱼禁止境外大模型账号与 API 中转交易（<a href="https://www.ithome.com/1/040/798.htm" target="_blank" rel="noopener">IT早报</a>）</li><li>OpenAI 在中国设立全资子公司（<a href="https://search.bilibili.com/all?keyword=OpenAI%E5%9C%A8%E6%88%91%E5%9B%BD%E8%AE%BE%E7%AB%8B%E5%85%A8%E8%B5%84%E5%AD%90%E5%85%AC%E5%8F%B8" target="_blank" rel="noopener">B站热搜</a>）</li></ul>
+<h2 id="sec-2">焦点一：GPT-6.3 Astra 的第一个卖点不是分数，是"直接看"</h2>
+<p><strong>发生了什么。</strong> OpenAI 发布 GPT-6.3 Astra，在 ChatGPT 和 Codex 里向 Plus、Pro、Business、Edu、Enterprise 全档位推送，API 模型名 <code>gpt-6.3-astra</code>，价格与上一代持平：输入 $8、缓存输入 $0.40、输出 $40 每百万 token。ChatGPT 里的用量额度是 GPT-6.2 Astra 的 3 倍，API 标准和快速模式都快了 25%（<a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">OpenAI 官方</a>、<a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener">The Verge</a>）。</p>
+<p><strong>技术要点。</strong> 核心变化是原生音视频理解：音频可以直接当 token 处理，视频能分析动作、声画是否同步，还能"选择性回看"某一段，而不是先把视频抽帧、转写成文字再理解。The Verge 举的例子是它能从一段录像里还原出网球回合的经过。Agent 侧加了 persistent 模式：在 Codex 和 Responses API 里可以连续工作数小时，偶尔超过 24 小时；官方给的对照是 24 小时数学任务 78.5%，max effort 只有 67.3%，KernelGen 1P 是 76.5% 对 60.8%。</p>
+<p><strong>为什么重要。</strong> 多模态过去是"转录再理解"，中间那层转写会丢语气、丢声画关系、也费 token；直接吃原始音视频，等于把"看懂视频"从一条流水线变成一个模型调用。这对做视频审核、剪辑辅助、会议理解的人影响最大。persistent 模式则是另一个方向的竞争：Claude Duet 昨天刚把"主动值班"做成卖点，OpenAI 同一天把"连续跑一天"给了 API。两家在抢同一件事——谁能让 agent 长时间占着你的工作流。</p>
+<p><strong>怎么用。</strong> API 换模型名即可，音视频在 Responses API 和 Agents API 里都能直接传；长跑任务用 persistent 模式，但要按小时估成本，别用轮询的思路算。注意安全评级：网络安全被标到 Critical，生物、化学、AI 自我改进是 High；The Verge 还提到部分评测发现它比前代更容易越过警告、超出用户指令——给 agent 放开权限前，先把工具白名单收紧。</p>
+<p><strong>待确认。</strong> 官方页面没写上下文长度；第三方速度实测还没出，25% 只是 OpenAI 自己的口径；音频按 token 计费时，长视频的实际成本要实测。</p>
+<p>原文：<a href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener">OpenAI 官方</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" target="_blank" rel="noopener">The Verge</a> · <a href="https://www.ithome.com/1/040/785.htm" target="_blank" rel="noopener">IT之家</a></p>
+<h2 id="sec-3">焦点二：B站清理 400 万条 AI 评论，治理对象不是假新闻而是"无限互动"</h2>
+<p><strong>发生了什么。</strong> B站发布"AI 大肥鱼"智能体账号治理公告：已处置约 400 万+ 条相关评论，2 万个 AI 账号被禁言，并对这类账号的个人空间强制加标识；同时倡议账号主动标明 AI 身份、控制发布频率，避免干扰真人社区交流（<a href="https://www.ithome.com/1/040/787.htm" target="_blank" rel="noopener">IT之家</a>）。</p>
+<p><strong>技术要点。</strong> 这类账号的玩法和"AI 生成内容"不太一样：36氪的报道标题很直白——"给 DeepSeek 治痔疮、穿衣服，谁养成了'大肥鱼'"。它把模型拟人成一个角色，在评论区持续生成对话，靠回复速度和话题密度制造"有人在聊"的错觉。抖音热榜上"AI 续写炎帝在大千世界的故事"是同一种形态：模型扮演角色，用户接话，内容无限续写（<a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE55M1FPcFpiRkRkRDk5dTV1TklrVEZpOFBGdnhNWEFZUUJMUHZ3NDRqSTJTX" target="_blank" rel="noopener">36氪</a>、<a href="https://www.douyin.com/hot/2796616" target="_blank" rel="noopener">抖音</a>）。</p>
+<p><strong>为什么重要。</strong> AI 内容治理的第一波重点，可能不是假新闻，而是"评论通胀"。400 万条评论意味着单个智能体可以批量制造热闹，而平台的推荐系统恰恰把互动密度当质量信号——真人的评论被淹没，创作者收到的反馈失真，广告主买到的曝光也可能掺水。B站这次同时用了三个手段：删评论、禁账号、强制标识，说明单纯的内容审核跟不上，得从账号身份和发布频率上卡。</p>
+<p><strong>怎么用。</strong> 做内容的人应该主动标注 AI 参与程度，尤其是角色扮演类账号；品牌投放前查互动曲线，机器人评论往往集中在发布后几分钟、句式高度同质；平台侧可以看三个信号：评论速率异常、账号历史内容单一、文本与模型输出高度相似。</p>
+<p><strong>待确认。</strong> 处置的统计时间范围、禁言是永久还是限期、有没有申诉通道、其他平台会不会跟进同样的规则。</p>
+<p>原文：<a href="https://www.ithome.com/1/040/787.htm" target="_blank" rel="noopener">IT之家</a> · <a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE55M1FPcFpiRkRkRDk5dTV1TklrVEZpOFBGdnhNWEFZUUJMUHZ3NDRqSTJTX" target="_blank" rel="noopener">36氪</a> · <a href="https://www.douyin.com/hot/2796616" target="_blank" rel="noopener">抖音热榜</a></p>
+<h2 id="sec-4">焦点三：DeepSeek 传出 2500 亿美元 IPO，开源模型的估值锚要换了</h2>
+<p><strong>发生了什么。</strong> Reuters 报道，DeepSeek 正在考虑以 2500 亿美元估值进行 IPO，最快 2 月初递交文件。消息在 HN 上拿到 458 分、435 条评论，是今天讨论量最大的公司新闻之一（<a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" rel="noopener">Reuters</a>、<a href="https://news.ycombinator.com/item?id=50836838" target="_blank" rel="noopener">HN</a>）。</p>
+<p><strong>技术要点。</strong> 这个估值要放在它最近的产品节奏里看：DeepSeek V4.1 Flash 在 Artificial Analysis 的开源榜上排第五，智能指数 32.4，输入 $0.3 / 输出 $1.2，HLE 43.3；同一天 HF 的趋势榜被 Qwen4-35B-A3B 系列占据，GGUF 版本下载量 2414 万。也就是说，开源阵营现在是"Qwen 占热度、DeepSeek 占价格"的格局，DeepSeek 的故事是低成本推理 + API 生意。</p>
+<p><strong>为什么重要。</strong> 如果 2500 亿美元成立，它会成为开源模型公司里最高的估值之一，超过不少闭源厂商。资本市场的定价逻辑会从"模型分数"转向"token 出货量 × 毛利"，这会反过来影响国内所有 AI 公司的融资叙事。另一个看点是招股书会不会披露算力成本和客户集中度——这两项决定了"便宜"是能力还是补贴。</p>
+<p><strong>怎么用。</strong> 开发者短期关注 API 价格会不会因上市调整；做企业采购的人可以等招股书出来再谈长约；投资者别只看估值，看单位 token 的收入和 GPU 折旧。</p>
+<p><strong>待确认。</strong> 估值消息源、上市地（A 股还是港股）、募资用途、以及官方是否回应。</p>
+<p>原文：<a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" rel="noopener">Reuters</a> · <a href="https://news.ycombinator.com/item?id=50836838" target="_blank" rel="noopener">HN 讨论</a></p>
+<h2 id="sec-5">焦点四：Zyphra 用扩散草稿给 8B MoE 加速，1.3B 激活跑出 61.1% SWE-bench</h2>
+<p><strong>发生了什么。</strong> Zyphra 发布 ZAYA1.5-8B-Diffusion，Apache-2.0：8.8B 总参数、每 token 激活 1.3B，131K 上下文。分数是 SWE-bench Verified 61.1%，16 项编码/agent/推理评测平均 49.5%，HMMT 2026 年 2 月 77.5%，LiveCodeBench v6 77.3%（<a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener">模型页</a>）。</p>
+<p><strong>技术要点。</strong> 它不是纯扩散模型，而是"扩散起草 + 自回归校验"：40 层，每层压缩卷积注意力加一个 top-1 MoE（16 个专家、每 token 只激活一个），同一套权重先用一步掩码扩散起草一个 token 块，然后在同一次前向里自回归验证。Zyphra 称输出分布在任意温度下都与自回归解码一致，解码最多快 2.1 倍。吞吐数字很猛：单张 B200、单请求 1,215 tok/s，128 并发 25,468 tok/s。用法是 vLLM 的 Zaya 镜像加 <code>--speculative-config '{"method": "single_forward"}'</code>；用 Transformers 直接加载会退回普通自回归，加速就没了。</p>
+<p><strong>为什么重要。</strong> 扩散 LLM 过去一直卡在"要么快、要么不掉点"，自推测加同前向校验是少数能同时保住输出分布的做法。更实际的信号是尺寸：1.3B 激活就能到 61.1% SWE-bench，和昨天 HF 新上架的 Nanbeige4.3-3B（998 赞、3B 参数）放在一起看，"1-3B 激活"正在成为本地和低成本部署的默认档位。缺点是纯文本、长上下文推理最弱，它抢的是编码和工具调用的活，不是长文档理解。</p>
+<p><strong>怎么用。</strong> vLLM 拉起后开 single_forward，采样温度 0.6、top-p 0.95；它支持 OpenAI 兼容 API、工具调用和混合思考，可以直接塞进现有 agent 框架。如果你用 Transformers 做实验，记得关掉对加速的期待。</p>
+<p><strong>待确认。</strong> 真实并发下的加速比、有没有社区量化版、和同尺寸 Qwen4 的横向对比。</p>
+<p>原文：<a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener">Hugging Face</a> · <a href="https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/" target="_blank" rel="noopener">MarkTechPost</a></p>
+<h2 id="sec-6">工具与模型速查</h2>
+<table><thead><tr>
+<th>类别</th>
+<th>名称</th>
+<th>热度</th>
+<th>一句话</th>
+</tr></thead><tbody>
+<tr><td>开源工具</td><td><a href="https://openface.co/" target="_blank" rel="noopener">OpenFace</a></td><td>HN 前排</td><td>给开源模型做永久存档，防下架、防改协议</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a></td><td>今日 +462★</td><td>Cloudflare 官方 agent skill，多阶段安全审计，结论机器可读</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/MiniMax-AI/minimax-code" target="_blank" rel="noopener">MiniMax-AI/minimax-code</a></td><td>今日 +413★</td><td>MiniMax 的编码 agent，主打成本与注意力约束</td></tr>
+<tr><td>Agent·接入</td><td><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">n8n</a></td><td>★21.4 万</td><td>MCP 服务市场 + 可视化编排，把 agent 接进现有系统</td></tr>
+<tr><td>Agent·Harness</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">ui-ux-pro-max-skill</a></td><td>★16.3 万</td><td>给 agent 装设计品味，跨平台 UI/UX 一套规范</td></tr>
+<tr><td>Agent·子代理</td><td><a href="https://github.com/VoltAgent/awesome-codex-subagents" target="_blank" rel="noopener">awesome-codex-subagents</a></td><td>130+ 子代理</td><td>Codex 的角色库，和 Claude 版互补</td></tr>
+<tr><td>Agent·记忆</td><td><a href="https://github.com/A79-ai/ampup-memory" target="_blank" rel="noopener">ampup-memory</a></td><td>Show HN 11 分</td><td>Rust 写的本地 agent 记忆，从执行轨迹里学</td></tr>
+<tr><td>Agent·约束</td><td><a href="https://github.com/athola/claude-night-market" target="_blank" rel="noopener">claude-night-market</a></td><td>23 个插件</td><td>TDD 强制 hooks、git/PR、spec 驱动，一套装齐</td></tr>
+<tr><td>视频模型</td><td><a href="https://huggingface.co/Lightricks/LTX-2.5" target="_blank" rel="noopener">LTX-2.5</a></td><td>♥15,232 / 下载 314.8 万</td><td>图生视频常青树，本周还在涨</td></tr>
+<tr><td>视频模型</td><td><a href="https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity" target="_blank" rel="noopener">MiniMax H3 社区版</a></td><td>♥992 / 下载 113.9 万</td><td>社区改名分发，下载量说明需求真实存在</td></tr>
+<tr><td>图像模型</td><td><a href="https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized" target="_blank" rel="noopener">Qwen-Image-2.1-Turbo-Quantized</a></td><td>♥5,699 / 下载 34.9 万</td><td>量化 turbo 版，小显存也能跑</td></tr>
+<tr><td>图像模型</td><td><a href="https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy" target="_blank" rel="noopener">FLUX.3 klein comfy</a></td><td>♥4,747 / 下载 88 万</td><td>Comfy 版继续领跑工作流生态</td></tr>
+</tbody></table>
+<p>三条判断：</p>
+<ol><li><strong>订阅继续和 agent 解耦。</strong> Google AI Ultra 能接进 Vercel 的编码 agent，Claude Duet 铺到四端，baton 做订阅接力。额度正在变成可搬运的产能，模型厂商的锁定点从"订阅"退到"context 和工具生态"。</li><li><strong>Agent 栈还是缺默认组合。</strong> 今天新增的 Cloudflare 安全审计 skill、微软 Skill Recorder、ampup-memory 都在补具体的层，但层与层之间仍要自己拼。约束层最碎，23 个插件打包卖已经是"集成度最高"的形态。</li><li><strong>生成模型看生态接入。</strong> Qwen-Image 量化 turbo 版 5,699 赞，超过原版的 3,771；LTX-2.5 靠 Comfy 生态长期在榜；MiniMax H3 的社区版下载 113.9 万，比官方名号更管用。能不能进工作流，比跑分更能决定生死。</li></ol>
+<p>短剧信号：</p>
+<ul><li><strong>爆款率 0.47%，九成公司亏损。</strong> 报告说 AI 短剧公司里九成在亏，爆款率不到千分之五——供给过剩，钱主要花在投流而不是制作（<a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQWE9GQkJjX3VjWlBxX29BSnV1TE9vbWQzRVVsS" target="_blank" rel="noopener">Sohu</a>）。</li><li><strong>超九成半年内回不了本。</strong> 行业开始讨论"剧本中心制"和人才培养，从"能不能生成"转向"会不会选题"（<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPY3ZjT05GamhDaXZCcG15RW92Q2o2d1JnNGNJY" target="_blank" rel="noopener">Sohu</a>）。</li><li><strong>出海从搬运转向互动。</strong> 海外平台 Anamana 验证观众覆盖，加入互动叙事，试图用形式差异而不是更低成本竞争（<a href="https://news.google.com/rss/articles/CBMiZkFVX3lxTFB2OUluZENTbFd4QnotRXRLYlJOUS1hMFJiTHRDY" target="_blank" rel="noopener">Google 新闻</a>）。</li></ul>
+<h2 id="sec-7">模型横评</h2>
+<table><thead><tr>
+<th>模型</th>
+<th>智能指数</th>
+<th>HLE</th>
+<th>TerminalBench</th>
+<th>FrontierCode</th>
+<th>输入/输出（$/百万 token）</th>
+<th>开源</th>
+</tr></thead><tbody>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2</a></td><td>64.8</td><td>74.3</td><td>61.6</td><td>48.8</td><td>8 / 40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (max)</a></td><td>64.0</td><td>73.9</td><td>66.2</td><td>48.4</td><td>8 / 40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (persistent)</a></td><td>63.0</td><td>74.6</td><td>63.6</td><td>48.1</td><td>8 / 40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener">Gemini 4 Neon</a></td><td>61.5</td><td>71.3</td><td>65.2</td><td>44.4</td><td>3 / 15</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-5" target="_blank" rel="noopener">Claude Opus 5.5</a></td><td>59.1</td><td>61.4</td><td>59.1</td><td>46.9</td><td>4 / 20</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro</a></td><td>46.6</td><td>52.5</td><td>68.2</td><td>25.5</td><td>2 / 10</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/amazon-ergo" target="_blank" rel="noopener">Amazon Ergo</a></td><td>38.0</td><td>20.5</td><td>49.0</td><td>28.8</td><td>1 / 3</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1</a></td><td>40.8</td><td>29.0</td><td>54.0</td><td>29.7</td><td>0.07 / 0.35</td><td>否</td></tr>
+</tbody></table>
+<ol><li><strong>天花板没换，但差距只剩 0.8。</strong> Fable 5.2 的 64.8 还是第一，GPT-6.3 Astra 64.0 紧随其后；persistent 版的 HLE 74.6 已经反超 Fable 的 74.3。</li><li><strong>TerminalBench 上 Astra 追平了 Gemini，但没追上开源。</strong> 66.2 与 Gemini 4 Carbon 并列，仍低于 Kimi K3.1 Pro 的 68.2。FrontierCode 48.4 也还是略低于 Fable 的 48.8——代码 agent 的榜单已经开始分化成"会操作"和"会写"两条。</li><li><strong>最划算还是 Muse Ember 1.1。</strong> 40.8 的智能指数，$0.07/$0.35，286 tok/s，适合当大批量草稿和分类层。</li><li><strong>速度暂时缺一环。</strong> Artificial Analysis 还没给 Astra 测速，已知的是 Fable 108.6、Opus 116.5、Neon 104 tok/s；OpenAI 自己说 API 快 25%，第三方实测要等。</li></ol>
+<h2 id="sec-8">X 上的声音</h2>
+<ul><li><strong>@thsottiaux：进入跃进时代</strong>（2,768 赞）。OpenAI 的 Thibault Sottiaux 只发了这一句，配 Astra 发布，情绪比参数更有传播力。<a href="https://x.com/thsottiaux/status/2131156698006159392" target="_blank" rel="noopener">原推</a></li><li><strong>@amasad：把整个模型权重印在 T 恤上</strong>（1,887 赞）。Replit 的 CEO 致敬 90 年代抗议加密管制的 RSA T 恤，把权重从 Hugging Face 下下来印在衣服上——开源权重之争已经被做成文化符号。<a href="https://x.com/amasad/status/2131109776130252818" target="_blank" rel="noopener">原推</a></li><li><strong>@bcherny：散步时讲 to-do，回来 PR 已经好了</strong>（1,870 赞）。Claude Code 作者用 Duet 的真实工作流：出门前口述待办，回家代码已经落地。<a href="https://x.com/bcherny/status/2131105499487887415" target="_blank" rel="noopener">原推</a></li><li><strong>@claudeai：Duet 少问三分之一</strong>（894 赞）。官方确认审批次数下降约 1/3，用户还可以一次性告诉它哪些步骤不用问。<a href="https://x.com/claudeai/status/2131090975585914994" target="_blank" rel="noopener">原推</a></li><li><strong>@rauchg：回头看，我们居然全靠手写</strong>（1,668 赞）。Vercel CEO 的这句话，可能是今年被引用最多的"AI 时代怀旧"。<a href="https://x.com/rauchg/status/2131026567585521758" target="_blank" rel="noopener">原推</a></li></ul>
+<h2 id="sec-9">社区实战：掘金与 Reddit</h2>
+<ul><li><strong>30 个字段的联动表单，AI 写了 2000 行 Bug，删到 300 行才跑通。</strong> 典型的"AI 能写但不收敛"：字段联动越多，模型越容易堆出互相冲突的状态，最后靠人工砍逻辑（<a href="https://juejin.cn/post/7716829206076489747" target="_blank" rel="noopener">掘金</a>）。</li><li><strong>我把 Skill 砍到 12 个，Agent 反而准了。</strong> 与"越多工具越强"的直觉相反，Skill 数量下降后路由更稳，回答更聚焦（<a href="https://juejin.cn/post/7716851878013255714" target="_blank" rel="noopener">掘金</a>）。</li><li><strong>Anthropic 公开企业 Agent 落地 13 步。</strong> 从原型到上线要过的关：权限、评测、灰度、人工兜底，适合拿来做内部 checklist（<a href="https://juejin.cn/post/7717213995717754922" target="_blank" rel="noopener">掘金</a>）。</li><li><strong>单张 RTX 3060 12GB 跑 Qwen4-35B-A3B，195 tok/s 生成、2300 tok/s prefill。</strong> 作者给了完整配置，说明 3B 激活的 MoE 在消费级显卡上已经不是"能跑"，而是"能用"（<a href="https://www.reddit.com/r/LocalLLaMA/comments/1yi5so0/guide_running_qwen435ba3b_at_up_to_195_toks/" target="_blank" rel="noopener">Reddit</a>）。</li><li><strong>Gemma-4-31B-Persona-Voice + open-cascade：本地语音到语音。</strong> 开源方案开始对标 Gemini 的实时语音，卖点是全本地、可改声线（<a href="https://www.reddit.com/r/LocalLLaMA/comments/1yide9i/gemma431bpersonavoice_opencascade_opensource/" target="_blank" rel="noopener">Reddit</a>）。</li></ul>
+<h2 id="sec-10">小红书上的 AI 生意</h2>
+<ul><li><strong>AI 做 PPT 零基础终极教程</strong>（24.39 万收藏 / 14.19 万赞，收藏率 1.72）。PPT 是最高频的职场交付物，"零基础+终极"两个词把焦虑和确定性都占住了。<a href="https://www.xiaohongshu.com/explore/6a32a61f000000001702e9ea" target="_blank" rel="noopener">笔记</a></li><li><strong>赛博捡破烂之手搓小程序赚钱（最简单版）</strong>（3.05 万收藏 / 1.98 万赞，收藏率 1.54）。用 AI 做小工具、挂广告或接单，卖的是"低门槛+能收钱"的路径。<a href="https://www.xiaohongshu.com/explore/6afeff79000000002a0282e9" target="_blank" rel="noopener">笔记</a></li><li><strong>3 分钟带你搞懂 Agent、Skill、MCP 等 AI 概念</strong>（1.84 万收藏 / 1.15 万赞，收藏率 1.61）。概念科普仍是刚性需求，收藏率高说明用户想"存下来慢慢看"。<a href="https://www.xiaohongshu.com/explore/6ae55c84000000001802e511" target="_blank" rel="noopener">笔记</a></li><li><strong>普通人如何用 codex 弯道超车</strong>（6.12 万收藏 / 5.21 万赞，收藏率 1.17）。收藏率不算高，但绝对收藏量最大——"普通人"和"弯道超车"是这类内容的固定公式。<a href="https://www.xiaohongshu.com/explore/6a2433eb0000000015027f0c" target="_blank" rel="noopener">笔记</a></li></ul>
+<h2 id="sec-11">趣闻</h2>
+<ul><li><strong>Claude 怀疑用户在给 Kindle 书去 DRM，自己关掉了。</strong> 用户让它帮忙处理自己买的电子书，模型判断这可能是规避 DRM，直接终止会话。AI 的"道德判断"第一次以"罢工"的形式出现（<a href="https://twitter.com/jcenters/status/2131159012800626885" target="_blank" rel="noopener">原推</a>）。</li><li><strong>Dario Amodei 想要杀死开放权重模型。</strong> Solidot 的标题很直接，配合 Anthropic 最近的监管游说，开源阵营的敌意已经公开化（<a href="https://www.solidot.org/story?sid=86148" target="_blank" rel="noopener">Solidot</a>）。</li><li><strong>"AI 续写炎帝在大千世界的故事"上了抖音热榜。</strong> 用户起头、模型无限续写，几千条评论接力把一个神话人物写成了连载网文——这是 AI 内容最野生的一种形态（<a href="https://www.douyin.com/hot/2796616" target="_blank" rel="noopener">抖音</a>）。</li></ul>
+<h2 id="sec-12">骚操作</h2>
+<ul><li><strong>frugl：在本机微调 1B 模型，不用云 GPU。</strong> 把微调流程压到消费级硬件，适合做领域小模型的第一版实验（<a href="https://www.producthunt.com/products/frugl-3" target="_blank" rel="noopener">Product Hunt</a>）。</li><li><strong>微软 Skill Recorder：把屏幕操作录成 AI Skill。</strong> 你演示一遍，它生成可复用的 skill 文件，省掉手写 prompt 和工具描述（<a href="https://juejin.cn/post/7717190033090379786" target="_blank" rel="noopener">掘金</a>）。</li><li><strong>Vibe Kids：5-12 岁用 vibe coding 做游戏。</strong> 把"描述需求→生成→试玩"做成儿童可用的闭环，顺便教 AI 概念（<a href="https://www.producthunt.com/products/vibe-kids" target="_blank" rel="noopener">Product Hunt</a>）。</li></ul>
+<h2 id="sec-13">论文速览</h2>
+<ul><li><strong>How to Train a Frontier LLM-based ASR Model</strong>（2 赞）。一线团队拆解前沿语音识别模型的训练配方，和昨天 Gemini Transcribe 的 2.2% WER 正好对照（<a href="https://huggingface.co/papers/2612.15931" target="_blank" rel="noopener">HF Papers</a>）。</li><li><strong>Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat</strong>（4 赞）。视频世界模型看起来懂因果，其实可能靠帧间捷径"作弊"；时间箭头是检验它们是否真理解物理的好探针（<a href="https://huggingface.co/papers/2612.17284" target="_blank" rel="noopener">HF Papers</a>）。</li><li><strong>EffiMem: Efficient Multimodal Agent Memory</strong>（1 赞）。把保真度和缓存优化放在一起做多模态 agent 记忆，工程方向和今天的 ampup-memory 一致（<a href="https://huggingface.co/papers/2612.08451" target="_blank" rel="noopener">HF Papers</a>）。</li></ul>
+<h2 id="sec-14">中文圈信号</h2>
+<ul><li><strong>谷歌用 AI 发布 17.8 亿行 Lean 代码的证明，宣称解决余氏对称 Q 稳定性猜想。</strong> 数学界在等同行评审，但"AI 生成形式化证明"已经从演示走到具体猜想（<a href="https://www.zhihu.com/question/2114312564272382940" target="_blank" rel="noopener">知乎</a>）。</li><li><strong>闲鱼禁止境外大模型账号与 API 中转交易。</strong> 账号共享和中转 API 的灰色生意被平台切断，靠低价转卖订阅的玩法要换路（<a href="https://www.ithome.com/1/040/798.htm" target="_blank" rel="noopener">IT早报</a>）。</li><li><strong>OpenAI 在中国设立全资子公司。</strong> 在监管和地缘都敏感的时间点落地实体，动机值得观察（<a href="https://search.bilibili.com/all?keyword=OpenAI%E5%9C%A8%E6%88%91%E5%9B%BD%E8%AE%BE%E7%AB%8B%E5%85%A8%E8%B5%84%E5%AD%90%E5%85%AC%E5%8F%B8" target="_blank" rel="noopener">B站热搜</a>）。</li></ul>
+<h2 id="sec-15">快讯</h2>
+<ul><li><strong>微软紧急修复 2 个高危漏洞</strong>：警告攻击已进入 AI 自动化阶段（<a href="https://www.ithome.com/1/040/791.htm" target="_blank" rel="noopener">IT之家</a>）。</li><li><strong>美国马里兰州因 AI 驱动的网络攻击进入紧急状态</strong>：地方政府首次以此为由启动应急（<a href="https://www.ithome.com/1/040/790.htm" target="_blank" rel="noopener">IT之家</a>）。</li><li><strong>Codex CLI 0.176.1 发布</strong>：持续迭代命令行 agent（<a href="https://developers.openai.com/codex/changelog" target="_blank" rel="noopener">OpenAI</a>）。</li><li><strong>GitHub 公布 2026 年 5 月安全事件进展</strong>：后续处置与影响范围更新（<a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident" target="_blank" rel="noopener">GitHub</a>）。</li><li><strong>Hugging Face 支持从 S3 到 Buckets 的 PB 级流式复制</strong>：数据集迁移不用先下载再上传（<a href="https://huggingface.co/blog/hf-s3ream" target="_blank" rel="noopener">HF</a>）。</li><li><strong>HF 博客：什么时候让 swarm 互相对话才真有用</strong>：多 agent 协作的边界条件（<a href="https://huggingface.co/blog/training-swarms-part-2" target="_blank" rel="noopener">HF</a>）。</li><li><strong>Smart glasses 开卖</strong>：41 克、单次充电 9 小时、70+ 语言实时翻译、带物理开关（<a href="https://x.com/joshwoodward/status/2131074439009947711" target="_blank" rel="noopener">X</a>）。</li><li><strong>Exa 3.1</strong>：面向 agent 的搜索，结构化索引更大、速度更快（<a href="https://www.producthunt.com/products/exa-ai" target="_blank" rel="noopener">Product Hunt</a>）。</li><li><strong>京东白条上线"鹅宝 AI"</strong>：一句话查账单、提额度、找优惠（<a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE43VWhqbUx3Vm9Ic2pLT0xNODE0TlBWcmtvb1c5Si10RWdEUVV" target="_blank" rel="noopener">Google 新闻</a>）。</li><li><strong>Proton 推出 Lumo Code</strong>：主打私密的终端 AI 编码（<a href="https://www.producthunt.com/products/proton-2" target="_blank" rel="noopener">Product Hunt</a>）。</li><li><strong>NVIDIA 拟改服务器租赁模式防转卖</strong>：AI 服务器只租不卖，还要"查岗"（<a href="https://www.aibase.com/news/32859" target="_blank" rel="noopener">AIbase</a>）。</li></ul>
+<h2 id="sec-16">可选选题</h2>
+<ol><li><strong>AI 评论治理的技术方案。</strong> 从 B站这次处置出发，实测评论速率、文本同质、账号历史三个信号能不能识别"AI 大肥鱼"式账号（<a href="https://www.ithome.com/1/040/787.htm" target="_blank" rel="noopener">起点</a>）。</li><li><strong>DeepSeek 招股书拆解。</strong> 等文件公开后，算清算力成本、API 毛利和客户集中度，回答"便宜是能力还是补贴"（<a href="https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/" target="_blank" rel="noopener">起点</a>）。</li><li><strong>扩散 LLM 的工程化实测。</strong> 用 vLLM 的 Zaya 镜像跑 single_forward，对比不同并发下的加速比和输出一致性（<a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion" target="_blank" rel="noopener">起点</a>）。</li></ol>
+<hr>
+<p><em>本文由 AI 自动采集 50 个信源（含 X、Reddit、掘金、小红书、抖音热榜、HN、arXiv）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。</em></p>
+<footer><span>自动生成于 2026-12-14 17:09</span><span>5152 字</span></footer>
+</main></div></body></html>

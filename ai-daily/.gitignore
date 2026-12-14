@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+credentials.json
+browser-profile/
+playwright/.auth/
+data/
+state.json
