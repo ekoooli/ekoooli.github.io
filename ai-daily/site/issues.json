@@ -1,6 +1,12 @@
 {
   "issues": [
     {
+      "date": "2026-12-15",
+      "title": "谷歌把免费 Agent 塞进 Gemini，DeepSeek 用 1M 上下文做 Computer Use｜AI 日报 12-15",
+      "words": 6397,
+      "url": "2026-12-15.html"
+    },
+    {
       "date": "2026-12-14",
       "title": "OpenAI 的数学证明通过了 Lean，500 篇论文被查出用随机数造数据｜AI 日报 12-14",
       "words": 5022,
