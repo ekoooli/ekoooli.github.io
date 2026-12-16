@@ -39,6 +39,13 @@ class PagesPublishTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_public_tree(root)
 
+    def test_validation_rejects_linuxdo_browser_profile(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "browser-profile-linuxdo").mkdir()
+            with self.assertRaises(ValueError):
+                validate_public_tree(root)
+
     def test_validation_allows_project_without_private_runtime_data(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

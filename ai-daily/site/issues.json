@@ -1,6 +1,12 @@
 {
   "issues": [
     {
+      "date": "2026-12-16",
+      "title": "谷歌把判断做成 API，Qwen 把 35B 压成 3B 激活｜AI 日报 12-16",
+      "words": 6420,
+      "url": "2026-12-16.html"
+    },
+    {
       "date": "2026-12-15",
       "title": "谷歌把免费 Agent 塞进 Gemini，DeepSeek 用 1M 上下文做 Computer Use｜AI 日报 12-15",
       "words": 6397,

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 PUBLIC_DIR = "ai-daily"
-PRIVATE_PATHS = {"browser-profile", "credentials.json", "data", "state.json"}
+PRIVATE_PATHS = {"browser-profile", "browser-profile-linuxdo", "credentials.json", "data", "state.json"}
 SENSITIVE_PATTERNS = (
     ("loopback address", re.compile("127\\.0\\.0\\.1(?::\\d+)?")),
     ("artifact localhost URL", re.compile(r"localhost:\d+/a/")),
@@ -74,14 +74,15 @@ def publish(source, checkout, push=False):
     for name in ("README.md", "PROMPT.md", "credentials.example.json"):
         shutil.copy2(source / name, public / name)
     (public / ".gitignore").write_text(
-        "__pycache__/\n*.py[cod]\ncredentials.json\nbrowser-profile/\nplaywright/.auth/\ndata/\nstate.json\n",
+        "__pycache__/\n*.py[cod]\ncredentials.json\nbrowser-profile/\nbrowser-profile-linuxdo/\nplaywright/.auth/\ndata/\nstate.json\n",
         encoding="utf-8",
     )
     for name in ("articles", "scripts"):
         copy_tree(source / name, public / name)
-    xhs_script = public / "scripts" / "xhs.py"
-    if xhs_script.exists():
-        xhs_script.unlink()
+    for local_script in ("xhs.py", "linuxdo.py"):
+        target = public / "scripts" / local_script
+        if target.exists():
+            target.unlink()
 
     site = public / "site"
     site.mkdir(parents=True, exist_ok=True)

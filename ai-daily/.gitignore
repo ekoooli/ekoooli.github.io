@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 credentials.json
 browser-profile/
+browser-profile-linuxdo/
 playwright/.auth/
 data/
 state.json

@@ -7,10 +7,12 @@
 ```bash
 cd ~/ai-daily
 python3 scripts/xhs.py collect                      # 小红书（无头静默；失败就跳过）
-python3 -I scripts/collect.py --window 36           # 50 个信源
+python3 scripts/linuxdo.py collect                  # linux.do（真实 Chrome 离屏窗口；失败跳过）
+python3 -I scripts/collect.py --window 36           # 50+ 个信源
 ```
 
 - 小红书需要登录态（见下方「小红书」）。失败/未登录时静默跳过，不影响其它源。
+- linux.do 有 Cloudflare，用真实 Chrome 离屏窗口读取每日热门话题（见下方「linux.do」）；失败同样跳过。
 - 主采集若 `[src] fail` 超过 8 个源、或 `clusters` < 30，重跑一次 `--window 48`；仍异常在文末注明。
 - 每天把 digest 另存 `data/digest-YYYY-MM-DD.json`。
 
@@ -22,7 +24,7 @@ python3 -I scripts/collect.py --window 36           # 50 个信源
 | 英文媒体/专栏 | Techmeme、The Verge AI、Ars Technica AI、Simon Willison、Import AI、TLDR AI、The Rundown、One Useful Thing、Latent Space、AI Valley、MarkTechPost |
 | **X / 播客** | follow-builders 中央 feed（26 位 builder 的推文 + 播客），无需 key |
 | 中文媒体 | 量子位、InfoQ、爱范儿、雷锋网、钛媒体、少数派、极客公园、36氪（Google News site 查询） |
-| **中文社区** | V2EX、掘金（RSS + 热榜）、牛客、知乎热榜、B站热搜、微博热搜、IT之家、Solidot、头条 |
+| **中文社区** | V2EX、linux.do、掘金（RSS + 热榜）、牛客、知乎热榜、B站热搜、微博热搜、IT之家、Solidot、头条 |
 | **短视频/种草** | 抖音热榜（直连 API）、小红书（需登录） |
 | **AI 短剧 / 视频图像** | Google 新闻「AI 短剧」「文生视频/文生图」关键词；HF `pipeline_tag` 取 text-to-video / text-to-image 热度 |
 | **话题检索** | HN 关键词（agent harness / MCP / subagent / agent memory / claude skill / hook）、GitHub topic（mcp、ai-agents、claude-code、agent-memory、subagents、claude-plugins、claude-hooks） |
@@ -35,6 +37,16 @@ python3 -I scripts/collect.py --window 36           # 50 个信源
 2. **可选：官方 OAuth**。`credentials.json` 里配 `client_id` / `client_secret` 时优先走官方接口。
 
 已知坑：Reddit 限制每账号 app 数量，报 `Max clients have been reached` 就是撞上限——删旧应用，或干脆不配。
+
+### linux.do（无需登录）
+
+```bash
+python3 scripts/linuxdo.py collect    # 真实 Chrome 离屏窗口，约 10-30 秒
+```
+
+- linux.do 前面有 Cloudflare，纯 HTTP 和 headless 浏览器都会吃 429/403；脚本用本机 Chrome + 持久化资料目录 `browser-profile-linuxdo/` 过校验。
+- 只取公开接口 `/top.json?period=daily`（50 条每日热门），记录标题、链接、点赞/回复/浏览、标签；`collect.py` 会按 AI 关键词（标题或标签）过滤后并入聚类与 `community_voice`。
+- 资料目录仅留在本机，公开发布时被排除；`scripts/linuxdo.py` 也不进入公开副本。
 
 ### 小红书（需要人工登录一次）
 
@@ -62,6 +74,7 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 | `model_leaderboard` | `top` / `open_weights` / `best_value`，含 `scores`（HLE、TerminalBench、GPQA、AIME、FrontierCode、Tau2、Omniscience） | **模型横评** |
 | `cn_dev` | 掘金/牛客技术文章 | **社区实战** |
 | `community_voice` | V2EX/少数派/热榜"人味"条目 | 趣闻/骚操作 |
+| `linuxdo` | linux.do 每日热门话题（点赞/回复/浏览/标签） | **社区实战** / 趣闻 / 骚操作 |
 | `reddit` | 各 subreddit 24h 高分帖 | **社区实战** |
 | `xhs` | 小红书笔记（含 collects / collect_ratio） | **小红书上的 AI 生意** |
 | `new_models` / `trending_models` | HF 新上架/热门 | 焦点 |
@@ -92,7 +105,7 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 
 **X 上的声音（3-5 条）**：从 `x_posts` 挑有信息量或反差感的，写明作者、赞数、原推链接，一句"为什么值得看"。空话转发不要。播客有料带一条。
 
-**社区实战（3-5 条）**：从 `cn_dev`（掘金）、`community_voice`、`reddit` 挑有具体做法或数字的，写清解决了什么问题、做法、边界。
+**社区实战（3-5 条）**：从 `cn_dev`（掘金）、`community_voice`（V2EX、少数派、linux.do、热榜）、`linuxdo`、`reddit` 挑有具体做法或数字的，写清解决了什么问题、做法、边界。
 
 **小红书上的 AI 生意（2-4 条）**：按 `collect_ratio`（收藏/点赞）选，优先 ≥1.5 且 `collects` ≥3000。写清工具组合、步骤、赚什么（时间/流量/服务费/信息差）、门槛。
 
@@ -127,7 +140,7 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 ## X 上的声音
 - 3-5 条，带 x.com 原推链接与赞数
 
-## 社区实战：掘金与 Reddit
+## 社区实战：掘金、linux.do 与 Reddit
 - 3-5 条，带原文链接
 
 ## 小红书上的 AI 生意
@@ -153,7 +166,7 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 
 ---
 
-*本文由 AI 自动采集 50 个信源（含 X、Reddit、掘金、小红书、抖音热榜、HN、arXiv）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。*
+*本文由 AI 自动采集 50+ 个信源（含 X、Reddit、掘金、linux.do、小红书、抖音热榜、HN、arXiv）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。*
 ```
 
 写作要求：
@@ -203,7 +216,7 @@ python3 -I scripts/render.py articles/YYYY-MM-DD.md --history state.json
 1. `publish_artifact(file_path=site/YYYY-MM-DD.html, title="AI 日报 YYYY-MM-DD")`，不传 id，新建 Magpie artifact；
 2. 更新 `state.json` 的 `issues`（倒序，同日期替换），登记 date、title、words、Pages URL `https://blog.crayon.homes/ai-daily/YYYY-MM-DD.html`，Magpie artifact 的地址另存为 `artifact_url`；
 3. 再渲染当期 HTML 和归档页；
-4. 在 GitHub Pages 仓库 `ekoooli/ekoooli.github.io` 的 `gh-pages` 分支，把公开项目与文章同步到 `ai-daily/`：本机 `scripts/`、`PROMPT.md`、`credentials.example.json`、`articles/` 和 `site/`，不包含真实凭据、`browser-profile/`、`data/` 原始抓取数据、`state.json` 或本机日志；公开归档状态位于 `site/issues.json`；
+4. 在 GitHub Pages 仓库 `ekoooli/ekoooli.github.io` 的 `gh-pages` 分支，把公开项目与文章同步到 `ai-daily/`：本机 `scripts/`（公开副本排除 `xhs.py`、`linuxdo.py`）、`PROMPT.md`、`credentials.example.json`、`articles/` 和 `site/`，不包含真实凭据、`browser-profile/`、`browser-profile-linuxdo/`、`data/` 原始抓取数据、`state.json` 或本机日志；公开归档状态位于 `site/issues.json`；
 5. 确认 Git diff 仅包含 `ai-daily/` 下的预期公开文件后，提交 `docs(ai-daily): publish YYYY-MM-DD issue` 并推送 `gh-pages`。若克隆、同步或 diff 检查异常，停止推送并保留本机发布结果，收尾注明失败；
 6. 站点入口为 `https://blog.crayon.homes/ai-daily/`，单期为 `https://blog.crayon.homes/ai-daily/YYYY-MM-DD.html`。
 

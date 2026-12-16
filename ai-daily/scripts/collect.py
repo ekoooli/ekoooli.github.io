@@ -961,6 +961,51 @@ def fetch_xhs(window_h=36):
     return items[:40]
 
 
+def fetch_linuxdo(window_h=36):
+    """读取 scripts/linuxdo.py 抓好的 linux.do 每日热门话题（真实 Chrome 过 Cloudflare）。
+    没跑过/被拦截时静默返回空，不影响其它源。"""
+    p = BASE / "data" / "linuxdo-latest.json"
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    gen = parse_time(d.get("generated_at") or "")
+    if gen and (now_utc() - gen) > timedelta(hours=window_h + 6):
+        print("  ! linux.do 数据已过期（超过窗口），跳过", file=sys.stderr)
+    cutoff = now_utc() - timedelta(hours=window_h)
+    items = []
+    for it in d.get("items", []) or []:
+        title = (it.get("title") or "").strip()
+        if not title:
+            continue
+        tags = [str(t) for t in (it.get("tags") or []) if t]
+        tag_text = " ".join(tags)
+        title_ai = has_ai_keyword(title)
+        tags_ai = has_ai_keyword(tag_text)
+        if not (title_ai or tags_ai):
+            continue
+        ts = parse_time(it.get("last_posted_at") or it.get("created_at") or "")
+        if ts and ts < cutoff:
+            continue
+        likes = int(it.get("likes") or 0)
+        replies = int(it.get("replies") or 0)
+        views = int(it.get("views") or 0)
+        snippet = ((("标签：" + "、".join(tags[:4]) + "；") if tags else "")
+                   + f"{likes} 赞 / {replies} 回复 / {views} 浏览")
+        items.append({
+            "title": title,
+            "url": it.get("url") or f"https://linux.do/t/{it.get('id')}",
+            "snippet": snippet,
+            "ts": ts.isoformat() if ts else "",
+            "source": "linux.do", "tier": 3, "lang": "zh", "cat": "community",
+            "platform": "linux.do", "heat": float(likes + replies * 2 + min(views, 20000) / 50),
+            "likes": likes, "replies": replies, "views": views, "tags": tags,
+            "ai_tags": bool(tags_ai),
+        })
+    items.sort(key=lambda x: -x["heat"])
+    return items[:30]
+
+
 def fetch_radar_brief():
     """交叉校验：ai-news-radar 已发布的当日精选（第三方，可失败）。"""
     data = json.loads(fetch("https://news.learnprompt.pro/data/daily-brief.json", timeout=20))
@@ -1222,6 +1267,7 @@ def main():
             "podcasts": ex.submit(fetch_builders_podcasts),
             "douyin": ex.submit(fetch_douyin),
             "reddit": ex.submit(fetch_reddit, window_h),
+            "linuxdo": ex.submit(fetch_linuxdo, window_h),
             "hn_topics": ex.submit(fetch_hn_topics, window_h),
             "gh_topics": ex.submit(fetch_github_topics),
             "media_models": ex.submit(fetch_media_models),
@@ -1262,6 +1308,8 @@ def main():
     builders_x = results["builders_x"]
     podcasts = results["podcasts"]
     reddit = results["reddit"]
+    linuxdo = results["linuxdo"]
+    items.extend(linuxdo)
     xhs = fetch_xhs(window_h)
     hn_topics = results["hn_topics"]
     gh_topics = results["gh_topics"]
@@ -1276,7 +1324,7 @@ def main():
     for it in items:
         if it["source"] in REQUIRE_KEYWORD and not has_ai_keyword(it["title"]):
             continue
-        if it["cat"] in AI_CATEGORIES or has_ai_keyword(it["title"]):
+        if it["cat"] in AI_CATEGORIES or has_ai_keyword(it["title"]) or it.get("ai_tags"):
             kept.append(it)
 
     groups = cluster(kept)
@@ -1325,7 +1373,7 @@ def main():
 
     seen = [c["title"] for c in hacks]
     usage_sources = {"TLDR AI", "The Rundown AI", "One Useful Thing", "AI Valley",
-                     "Simon Willison", "V2EX", "少数派"}
+                     "Simon Willison", "V2EX", "少数派", "linux.do"}
     for it in kept:
         if len(hacks) >= 12:
             break
@@ -1353,7 +1401,9 @@ def main():
 
     community_voice = pool(
         sorted([i for i in kept if i["source"] in {"V2EX", "少数派"} or i["cat"] == "hotlist"],
-               key=lambda i: -float(i.get("heat") or 0)), 14)
+               key=lambda i: -float(i.get("heat") or 0)), 10) + pool(
+        sorted([i for i in kept if i["source"] == "linux.do"],
+               key=lambda i: -float(i.get("heat") or 0)), 6)
     fun_raw = pool([i for i in kept if i["source"] == "Google新闻趣闻"], 12)
     usage_posts = pool([i for i in kept if i["source"] in usage_sources], 16)
     cn_dev = pool([i for i in kept if i["source"] == "掘金"
@@ -1407,6 +1457,8 @@ def main():
         "cn_dev": cn_dev,
         "x_posts": builders_x[:20],
         "podcasts": podcasts,
+        "linuxdo": [dict(as_card(it), likes=it["likes"], replies=it["replies"],
+                          views=it["views"], tags=it["tags"]) for it in linuxdo[:20]],
         "reddit": reddit[:20],
         "xhs": xhs,
         "agent_stack": agent_stack,
