@@ -21,6 +21,8 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 SITE = BASE / "site"
 
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316151a'/%3E%3Cpath d='M16 4.5l3 8.3 8.5 3.2-8.5 3.2-3 8.3-3-8.3-8.5-3.2 8.5-3.2z' fill='%23f08b52'/%3E%3C/svg%3E"
+
 CSS = """
 :root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
 @media (prefers-color-scheme:dark){
@@ -259,6 +261,7 @@ def render_day(src, history_file, hub_url, public=False):
         issues = public_issues(issues)
     page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <title>{html.escape(title)}</title><style>{CSS}</style></head><body>
 <div class="layout">
 {sidebar(date, toc, issues, hub_url, date)}
@@ -288,6 +291,7 @@ def render_hub(history_file, public=False):
 <div class="w">{it.get('words','')} 字</div></div>""")
     page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <title>AI 日报 · 归档</title><style>{CSS}</style></head><body>
 <div class="layout" style="grid-template-columns:1fr">
 <main>
