@@ -1,6 +1,6 @@
 # 每日 AI 日报 · 生产流程
 
-目标：产出 **4500-6500 字**、技术从业者向的 AI 情报文章。覆盖：硬情报（焦点）、速查（工具与模型）、横评（智能+分项+费用）、一线声音（X/播客）、社区实战（掘金/Reddit）、人味（趣闻/骚操作）。
+目标：产出 **4500-6500 字**、技术从业者向的 AI 情报文章。覆盖：硬情报（焦点）、速查（工具与模型）、横评（智能+分项+费用）、一线声音（X/播客）、**Agent 工程师补给（多 Agent/Bot/基础进阶/面试/实战）**、**AI 人物雷达（言论/行动/技巧/趣事）**、社区实战（掘金/Reddit）、人味（趣闻/骚操作）。
 
 ## 1. 采集
 
@@ -28,6 +28,8 @@ python3 -I scripts/collect.py --window 36           # 50+ 个信源
 | **短视频/种草** | 抖音热榜（直连 API）、小红书（需登录） |
 | **AI 短剧 / 视频图像** | Google 新闻「AI 短剧」「文生视频/文生图」关键词；HF `pipeline_tag` 取 text-to-video / text-to-image 热度 |
 | **话题检索** | HN 关键词（agent harness / MCP / subagent / agent memory / claude skill / hook）、GitHub topic（mcp、ai-agents、claude-code、agent-memory、subagents、claude-plugins、claude-hooks） |
+| **Agent 工程师补给** | `fetch_agent_learning`：Google News 查 AI Agent 入门/多 Agent 协同/Bot 开发/面试题/踩坑经验；GitHub Search 查面试仓库、multi-agent、agent memory、chatbot framework、agent 教程；HN Algolia 查一线实践讨论。结果按 `basic / advanced / interview / bot / practice` 分桶，每桶混排 news / GitHub / HN |
+| **AI 人物雷达** | `fetch_people_radar`：Google News 近 7 天按姓名检索，当前名单含 土豆姐、Tibo（Thibault Sottiaux）、xQc、Sam Altman、Andrej Karpathy、Dario Amodei、Demis Hassabis、Yann LeCun、李飞飞、Jensen Huang、Boris Cherny、Peter Steinberger、Simon Willison；再加 follow-builders 的 X 原帖（`x_posts` 取前 30 条） |
 | 论文/模型 | HF daily papers、HF trending、OpenRouter、Artificial Analysis、GitHub Search/Trending、Show HN、Product Hunt |
 | 社区英文 | Reddit（默认免鉴权存档 API；可选 OAuth） |
 
@@ -57,7 +59,7 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 
 - 登录态在 `browser-profile/`，通常撑几周；`collect` 报"未登录/安全限制"就重跑 `login`。
 - 数据取自搜索接口返回：`likes / collects / comments / shares / collect_ratio`，链接带 `xsec_token`。
-- 关键词在 `scripts/xhs.py` 顶部 `KEYWORDS`，默认 AI 工具 / 副业 / 变现 / 提示词 / 工作流。
+- 关键词在 `scripts/xhs.py` 顶部 `KEYWORDS`，默认 AI 工具 / 副业 / 变现 / 提示词 / 工作流 / AI Agent / AI 面试 / AI 工程师。
 - 建议小号，每天 1-2 次，别提频。
 
 ## 2. digest 字段地图
@@ -65,7 +67,9 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 | 字段 | 内容 | 用在文章哪一节 |
 |---|---|---|
 | `top` | 聚类打分后的事件 | 焦点事件 |
-| `x_posts` | 26 位 builder 推文（赞/转/原推链接） | **X 上的声音** |
+| `x_posts` | follow-builders 精选 builder 推文（最多 30 条，赞/转/原推链接） | **X 上的声音** |
+| `agent_learning` | `basic` / `advanced` / `interview` / `bot` / `practice` 五桶；每桶混排 Google News、GitHub、HN，含标题、链接、来源、摘要/星数/时间 | **Agent 工程师补给站** |
+| `people_radar` | Google News 人物检索：`person`、标题、来源、链接、时间；覆盖 土豆姐、Tibo、xQc 等 13 人，x_posts 另供 X 原帖 | **AI 人物雷达** |
 | `podcasts` | Latent Space 等新集 | X 节或快讯 |
 | `agent_stack` | 9 个分层：harness / mcp / skill / subagent / memory / hook / workflow / plugin | **工具与模型速查** |
 | `media_models` | `video` / `image` / `audio` 生成模型（likes、下载量、HF 链接） | **工具与模型速查** |
@@ -107,6 +111,10 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 
 **社区实战（3-5 条）**：从 `cn_dev`（掘金）、`community_voice`（V2EX、少数派、linux.do、热榜）、`linuxdo`、`reddit` 挑有具体做法或数字的，写清解决了什么问题、做法、边界。
 
+**Agent 工程师补给站（4-6 条，新增）**：从 `agent_learning` 五个桶挑，至少覆盖 3 类（基础/进阶/面试/Bot/实战）。基础知识先讲清概念、适用任务和不适用；进阶/实战写架构、工具调用、记忆、评测或踩坑；面试题写成“问题 → 答题骨架 → 易错点”，注明是编辑归纳而非泄题；Bot 与多 Agent 可补 `agent_stack.bot` / `multi_agent`。优先用 GitHub 原仓库、官方文档、HN 原帖；Google News 聚合标题只作线索，打开原文核验，CSDN/营销号不得单独作为技术结论依据。观点挂来源，自己的归纳明确标注；没有合适内容就少写，不编造。
+
+**AI 人物雷达（3-5 条，新增）**：从 `people_radar` 与 `x_posts` 选，写清是谁、说了/做了什么、一句为什么值得看。每天尽量轮换，不要只盯 Sam Altman/Karpathy；土豆姐、Tibo、xQc 等出圈创作者和女性研究者/工程师/主播都要有露出机会，但不凑数。优先人物原话、原视频/原帖；媒体转述必须写明，并和网友吐槽、编辑判断分开。技巧必须能照着做或能验证，趣事要有据可查。
+
 **小红书上的 AI 生意（2-4 条）**：按 `collect_ratio`（收藏/点赞）选，优先 ≥1.5 且 `collects` ≥3000。写清工具组合、步骤、赚什么（时间/流量/服务费/信息差）、门槛。
 
 **趣闻（1-3 条）**：真正"出洋相/出圈/翻车"的。宁缺毋滥，没有就写一句说明。
@@ -140,8 +148,14 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 ## X 上的声音
 - 3-5 条，带 x.com 原推链接与赞数
 
+## AI 人物雷达
+- 3-5 条：来自 `people_radar` 与 `x_posts`；覆盖研究者、工程师、公司一号位、AI 创作者/主播（如土豆姐、Tibo、xQc），写清言论、行动、技巧或趣事，带链接
+
 ## 社区实战：掘金、linux.do 与 Reddit
 - 3-5 条，带原文链接
+
+## Agent 工程师补给站
+- 4-6 条：至少覆盖基础概念、进阶架构/多 Agent、Bot、面试题拆解、工程经验中的 3 类；带来源链接；编辑归纳的答题骨架和判断须标明
 
 ## 小红书上的 AI 生意
 - 2-4 条，按收藏率选，带笔记链接
@@ -166,7 +180,7 @@ python3 scripts/xhs.py collect    # 默认无头静默，约 1-2 分钟
 
 ---
 
-*本文由 AI 自动采集 50+ 个信源（含 X、Reddit、掘金、linux.do、小红书、抖音热榜、HN、arXiv）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。*
+*本文由 AI 自动采集 50+ 个信源（含 X、Reddit、掘金、linux.do、小红书、抖音热榜、HN、arXiv、Agent 知识与人物雷达）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。*
 ```
 
 写作要求：
@@ -224,4 +238,4 @@ python3 -I scripts/render.py articles/YYYY-MM-DD.md --history state.json
 
 ## 6. 收尾
 
-5-8 行汇报：日期、源成功/失败数、焦点、速查表条数、横评最突出结论、短剧条数、X 最高赞、小红书条数、字数、链接数、本期与归档地址。连续失败的源、小红书登录失效都要点出来。
+5-8 行汇报：日期、源成功/失败数、焦点、速查表条数、横评最突出结论、Agent 补给站条数与覆盖桶、人物雷达条数与最出圈的一条、短剧条数、X 最高赞、小红书条数、字数、链接数、本期与归档地址。连续失败的源、小红书登录失效都要点出来。

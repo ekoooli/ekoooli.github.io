@@ -550,6 +550,217 @@ def apply_star_delta(records, snapshot=BASE / "data" / "repo-stars.json"):
     return records
 
 
+# ---------------------------------------------------------------- Agent 工程师补给 / 名人雷达
+# 每日不只追"发布了什么"，还要补工程知识、面试题、踩坑经验，以及出圈人物的动向。
+AGENT_LEARNING_QUERIES = [
+    ("basic", "zh", "AI Agent 入门 教程"),
+    ("basic", "zh", "Agent 工程师 基础 MCP Skill"),
+    ("basic", "en", "AI agent tutorial fundamentals"),
+    ("advanced", "zh", "多 Agent 协同 架构"),
+    ("advanced", "zh", "多智能体 协作 实践"),
+    ("advanced", "en", "multi-agent orchestration architecture"),
+    ("advanced", "en", "agentic engineering best practices"),
+    ("interview", "zh", "AI Agent 面试题"),
+    ("interview", "zh", "Agent 工程师 面试"),
+    ("interview", "en", "AI engineer agent interview questions"),
+    ("interview", "en", "LLM agent interview questions"),
+    ("bot", "zh", "聊天机器人 Bot 开发 教程"),
+    ("bot", "en", "build AI agent bot tutorial"),
+    ("practice", "zh", "Agent 开发 经验 踩坑"),
+    ("practice", "en", "AI agent production lessons"),
+]
+
+AGENT_GH_QUERIES = [
+    ("basic", "agent tutorial in:name,description stars:>200"),
+    ("advanced", "multi-agent in:name,description stars:>200"),
+    ("advanced", "agent memory in:name,description stars:>100"),
+    ("interview", "agent interview in:name,description stars:>50"),
+    ("interview", "llm interview in:name,description stars:>50"),
+    ("interview", "ai engineer interview in:name,description stars:>50"),
+    ("bot", "chatbot framework in:name,description stars:>500"),
+    ("bot", "discord bot in:name,description stars:>500"),
+    ("practice", "agent examples in:name,description stars:>100"),
+    ("practice", "agentic workflow in:name,description stars:>100"),
+]
+
+AGENT_HN_QUERIES = [
+    "multi-agent", "agentic engineering", "agent memory", "agent orchestration",
+    "agent runtime", "chatbot framework", "AI engineer interview",
+]
+
+# 姓名 -> [(Google News 查询词, 语言)]。不局限在 AI builder 名单，兼顾大佬、工程师与出圈创作者。
+PEOPLE_WATCHLIST = {
+    "土豆姐": [("土豆姐 AI", "zh"), ("土豆姐 提示词", "zh")],
+    "Tibo（Thibault Sottiaux）": [("Tibo OpenAI", "en"), ("Thibault Sottiaux", "en")],
+    "xQc": [("xQc AI", "en"), ("xQc 编程", "zh")],
+    "Sam Altman": [("Sam Altman AI", "en")],
+    "Andrej Karpathy": [("Andrej Karpathy", "en")],
+    "Dario Amodei": [("Dario Amodei", "en")],
+    "Demis Hassabis": [("Demis Hassabis", "en")],
+    "Yann LeCun": [("Yann LeCun AI", "en")],
+    "李飞飞": [("Fei-Fei Li AI", "en"), ("李飞飞 AI", "zh")],
+    "Jensen Huang": [("Jensen Huang AI", "en"), ("黄仁勋 AI", "zh")],
+    "Boris Cherny": [("Boris Cherny", "en")],
+    "Peter Steinberger": [("Peter Steinberger AI", "en")],
+    "Simon Willison": [("Simon Willison AI", "en")],
+}
+
+
+def _gnews_fetch(query, lang="zh", days=14, limit=8):
+    """Google News RSS 查询并归一化，复用给 Agent 知识与人物雷达。"""
+    if lang == "zh":
+        params = "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+    else:
+        params = "&hl=en-US&gl=US&ceid=US:en"
+    full_query = f"{query} when:{days}d"
+    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(full_query) + params
+    cutoff = now_utc() - timedelta(days=days + 1)
+    out = []
+    for it in parse_feed(fetch(url, timeout=15)):
+        ts = it.get("ts")
+        if isinstance(ts, str):
+            ts = parse_time(ts)
+        if ts and ts < cutoff:
+            continue
+        title, plat = it["title"], "Google News"
+        parts = re.split(r"\s+-\s+", title)
+        if len(parts) >= 2 and 2 <= len(parts[-1]) <= 30:
+            title, plat = " - ".join(parts[:-1]), parts[-1]
+        out.append({
+            "title": title[:180], "url": it["url"], "source": plat,
+            "snippet": (it.get("snippet") or "")[:320],
+            "ts": ts.isoformat() if ts else "",
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def fetch_agent_learning():
+    """多 Agent 协同 / Bot / Agent 工程师基础知识、进阶、面试题与实战经验。
+
+    三路互补：Google News（中文教程/面试与英文最佳实践）、GitHub（可运行的
+    教程、面试仓库、框架与示例）、HN（一线工程讨论）。返回带 kind 的候选池，
+    写作时按当天可用性筛选，不要求每个子类每天都有新内容。
+    """
+    out = []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {ex.submit(_gnews_fetch, q, lang, 21, 6): (kind, q, lang)
+                for kind, lang, q in AGENT_LEARNING_QUERIES}
+        for fut, (kind, q, lang) in futs.items():
+            try:
+                for it in fut.result(timeout=40):
+                    text = (it.get("title", "") + " " + it.get("snippet", "")).lower()
+                    if not any(w in text for w in (
+                            "agent", "智能体", "multiagent", "multi-agent", "chatbot",
+                            "chat bot", "聊天机器人", "机器人", " bot ", "bot开", "bot 开",
+                            "llm", "大模型", "mcp", "面试", "claude", "codex")):
+                        continue
+                    out.append({**it, "kind": kind, "source_type": "news", "query": q})
+            except Exception as e:
+                print(f"  ! agent learning news {q}: {e}", file=sys.stderr)
+
+    since = (now_utc() - timedelta(days=365)).strftime("%Y-%m-%d")
+    for kind, q in AGENT_GH_QUERIES:
+        try:
+            items = _gh_search(f"{q} pushed:>{since}", per_page=4)
+        except Exception as e:
+            print(f"  ! agent learning gh {q}: {e}", file=sys.stderr)
+            continue
+        for it in items:
+            out.append({
+                "kind": kind, "source_type": "github",
+                "title": it.get("full_name") or "", "url": it.get("html_url") or "",
+                "source": "GitHub", "desc": (it.get("description") or "")[:260],
+                "stars": it.get("stargazers_count", 0),
+                "lang": it.get("language") or "",
+                "ts": it.get("pushed_at") or "", "query": q,
+            })
+
+    cutoff = int((now_utc() - timedelta(days=21)).timestamp())
+    for q in AGENT_HN_QUERIES:
+        try:
+            u = ("https://hn.algolia.com/api/v1/search?"
+                 f"query={urllib.parse.quote(q)}&tags=story"
+                 f"&numericFilters=created_at_i%3E{cutoff},points%3E3&hitsPerPage=5")
+            data = json.loads(fetch(u, timeout=20))
+        except Exception as e:
+            print(f"  ! agent learning HN {q}: {e}", file=sys.stderr)
+            continue
+        for h in data.get("hits", []):
+            if not h.get("title"):
+                continue
+            out.append({
+                "kind": "practice", "source_type": "hn",
+                "title": strip_html(h["title"])[:180],
+                "url": h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}",
+                "source": "Hacker News", "points": int(h.get("points") or 0),
+                "comments": int(h.get("num_comments") or 0),
+                "ts": h.get("created_at") or "", "query": q,
+            })
+
+    seen, uniq = set(), []
+    for it in out:
+        key = re.sub(r"\W+", "", (it.get("title") or "").lower())[:100]
+        if not key or not it.get("url") or key in seen:
+            continue
+        seen.add(key)
+        uniq.append(it)
+    buckets = {"basic": [], "advanced": [], "interview": [], "bot": [], "practice": []}
+    for it in uniq:
+        buckets.setdefault(it["kind"], []).append(it)
+    for k, rows in buckets.items():
+        # 每个子类混排三种来源，避免 GitHub 星数把中文教程和 HN 踩坑全挤掉。
+        groups = {}
+        for r in rows:
+            groups.setdefault(r.get("source_type") or "news", []).append(r)
+        for r in groups.get("news", []):
+            r["_sort"] = (parse_time(r.get("ts")) or datetime(1970, 1, 1, tzinfo=timezone.utc)).timestamp()
+        for st, g in groups.items():
+            if st == "news":
+                g.sort(key=lambda x: -(x.get("_sort") or 0))
+            else:
+                g.sort(key=lambda x: (-(x.get("stars") or x.get("points") or 0),
+                                      -(parse_time(x.get("ts")) or datetime(1970, 1, 1, tzinfo=timezone.utc)).timestamp()))
+        picked, order = [], ("news", "github", "hn")
+        while len(picked) < 12 and any(groups.get(st) for st in order):
+            for st in order:
+                if groups.get(st) and len(picked) < 12:
+                    picked.append(groups[st].pop(0))
+        for r in picked:
+            r.pop("_sort", None)
+        buckets[k] = picked
+    return buckets
+
+
+def fetch_people_radar():
+    """追踪 AI 名人、工程师与出圈创作者的言论/动作/技巧/趣事。
+
+    不直接抓 X 全站（没有登录态会限流），用 Google News 的近期检索补
+    follow-builders 名单之外的 土豆姐、xQc 等人物；X 原帖仍由
+    fetch_builders_x 提供，二者在 digest 中分开保留、都由来源链接兜底。
+    """
+    jobs = [(person, q, lang) for person, qs in PEOPLE_WATCHLIST.items() for q, lang in qs]
+    out, seen = [], set()
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = {ex.submit(_gnews_fetch, q, lang, 7, 8): (person, q) for person, q, lang in jobs}
+        for fut, (person, q) in futs.items():
+            try:
+                rows = fut.result(timeout=40)
+            except Exception as e:
+                print(f"  ! people radar {person}: {e}", file=sys.stderr)
+                continue
+            for it in rows:
+                key = re.sub(r"\W+", "", (it.get("title") or "").lower())[:100]
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                out.append({**it, "person": person, "query": q, "kind": "person"})
+    out.sort(key=lambda x: parse_time(x.get("ts") or "") or datetime(1970, 1, 1, tzinfo=timezone.utc),
+             reverse=True)
+    return out[:60]
+
+
 def fetch_aa_models():
     """Artificial Analysis 的模型库（智能指数/价格/上下文/速度/是否开源权重）。
     数据内嵌在页面的 Next.js flight payload 里，按记录切块抽取。"""
@@ -640,11 +851,13 @@ AGENT_BUCKETS = {
     "harness": ["harness", "scaffold", "agent runtime"],
     "mcp": ["mcp", "model context protocol"],
     "skill": ["skill", "claude skill", "agent skill"],
-    "subagent": ["subagent", "sub-agent", "multi-agent"],
+    "subagent": ["subagent", "sub-agent", "multi-agent", "多智能体", "多 agent"],
     "memory": ["memory", "context engineering", "memory layer"],
     "hook": ["hook", "guardrail"],
     "workflow": ["workflow", "pipeline", "orchestration"],
     "plugin": ["plugin", "extension", "marketplace"],
+    "bot": ["chatbot", "chat bot", "bot framework", "discord bot", "slack bot", "聊天机器人"],
+    "multi_agent": ["multi-agent system", "agent swarm", "a2a", "agent-to-agent"],
 }
 
 
@@ -665,7 +878,8 @@ def fetch_hn_topics(window_h):
     cutoff = int((now_utc() - timedelta(hours=max(window_h, 48))).timestamp())
     out = []
     for q in ["agent harness", "MCP server", "subagent", "agent memory",
-              "claude skill", "agent workflow", "LLM hook"]:
+              "claude skill", "agent workflow", "LLM hook", "multi-agent",
+              "chatbot framework", "agent orchestration"]:
         try:
             u = (f"https://hn.algolia.com/api/v1/search?query={urllib.parse.quote(q)}"
                  f"&tags=story&numericFilters=created_at_i%3E{cutoff},points%3E10&hitsPerPage=6")
@@ -708,6 +922,8 @@ def fetch_github_topics():
         "subagent": "topic:subagents stars:>100",
         "plugin": "topic:claude-plugins stars:>100",
         "hook": "topic:claude-hooks stars:>30",
+        "multi_agent": "topic:multi-agent stars:>100 pushed:>2026-11-01",
+        "bot": "topic:chatbot stars:>300 pushed:>2026-11-01",
     }
     out, seen = [], set()
     for bucket, q in queries.items():
@@ -731,7 +947,7 @@ def fetch_github_topics():
                 "lang": it.get("language") or "",
             })
     out.sort(key=lambda x: -x["stars"])
-    return out[:40]
+    return out[:60]
 
 
 def build_leaderboard(models, top_n=12):
@@ -1271,6 +1487,8 @@ def main():
             "hn_topics": ex.submit(fetch_hn_topics, window_h),
             "gh_topics": ex.submit(fetch_github_topics),
             "media_models": ex.submit(fetch_media_models),
+            "agent_learning": ex.submit(fetch_agent_learning),
+            "people_radar": ex.submit(fetch_people_radar),
         }
         results = {}
         for key, fut in futures.items():
@@ -1314,6 +1532,8 @@ def main():
     hn_topics = results["hn_topics"]
     gh_topics = results["gh_topics"]
     media_models = results["media_models"]
+    agent_learning = results["agent_learning"]
+    people_radar = results["people_radar"]
     leaderboard = build_leaderboard(aa_models) if aa_models else {}
     gh_ai = [g for g in gh
              if has_ai_keyword((g.get("desc") or "") + " " + (g.get("repo") or ""))]
@@ -1455,13 +1675,15 @@ def main():
         "fun_raw": fun_raw,
         "usage_posts": usage_posts,
         "cn_dev": cn_dev,
-        "x_posts": builders_x[:20],
+        "x_posts": builders_x[:30],
         "podcasts": podcasts,
         "linuxdo": [dict(as_card(it), likes=it["likes"], replies=it["replies"],
                           views=it["views"], tags=it["tags"]) for it in linuxdo[:20]],
         "reddit": reddit[:20],
         "xhs": xhs,
         "agent_stack": agent_stack,
+        "agent_learning": agent_learning,
+        "people_radar": people_radar,
         "media_models": media_models,
         "ai_drama": ai_drama,
     }
