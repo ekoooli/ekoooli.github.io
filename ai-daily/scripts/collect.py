@@ -72,6 +72,8 @@ FEEDS = [
      2, "zh", "media"),
     ("36氪", ("https://news.google.com/rss/search?q=site%3A36kr.com+AI"
               "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"), 2, "zh", "cnmedia"),
+    # AI 热点聚合站；它已对多源去重、编排，放 tier 3，作为线索补充而不压过一手信源
+    ("AIHOT 精选", "https://aihot.news/feed.xml", 3, "zh", "digest"),
     # 趣闻/翻车向：专门捞"AI 出洋相/网友整活"这类高传播低门槛内容
     ("Google新闻趣闻", ("https://news.google.com/rss/search?q=AI+%E7%BF%BB%E8%BD%A6+OR+AI+%E4%B9%8C%E9%BE%99"
                         "+OR+AI+%E6%95%B4%E6%B4%BB+OR+AI+%E9%AC%BC%E7%95%9C+OR+AI+%E7%A6%BB%E8%B0%B1"
@@ -158,6 +160,8 @@ def _fetch_once(url, timeout):
         "User-Agent": UA,
         "Accept": "application/rss+xml, application/atom+xml, application/json, text/html, */*",
         "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+        # AIHOT 的 RSS/API 只返回压缩内容，没有这个头会 406 compression_required
+        "Accept-Encoding": "gzip",
     })
     with urllib.request.urlopen(req, timeout=timeout) as r:
         try:
