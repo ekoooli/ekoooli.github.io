@@ -1,0 +1,19 @@
+{
+  "site": "https://blog.crayon.homes/near-edge/",
+  "updated": "2026-12-23T08:30:00+08:00",
+  "articles": [
+    {
+      "date": "2026-12-23",
+      "title": "当指标成为目标：为什么越认真优化，数字越可能背叛你",
+      "summary": "从客服看板、AI 评测到单元测试，理解 Goodhart 定律不是一句“人会作弊”，而是四种关于代理、反馈与优化的失效机制。",
+      "url": "2026-12-23.html",
+      "difficulty": 3,
+      "reading_minutes": 15,
+      "concepts": [
+        "古德哈特定律",
+        "代理指标",
+        "卢卡斯批判"
+      ]
+    }
+  ]
+}
