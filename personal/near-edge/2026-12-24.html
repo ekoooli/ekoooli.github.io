@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="低出生体重儿中，吸烟母亲的孩子反而死亡率更低？从这道流行病学悖论出发，理解“对撞变量”：为什么控制或筛选一个共同结果，会让本来无关的原因显出相关性，以及什么时候该控制、什么时候不该。">
+  <meta property="og:title" content="控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起">
+  <meta property="og:description" content="低出生体重儿中，吸烟母亲的孩子反而死亡率更低？从这道流行病学悖论出发，理解“对撞变量”：为什么控制或筛选一个共同结果，会让本来无关的原因显出相关性，以及什么时候该控制、什么时候不该。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://blog.crayon.homes/personal/near-edge/2026-12-24.html">
+  <link rel="canonical" href="http://blog.crayon.homes/personal/near-edge/2026-12-24.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="近界" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <title>控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起 · 近界</title>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="layout">
+  <aside class="side" aria-label="站点导航">
+  <a class="brand" href="index.html" aria-label="近界首页">
+    <span class="brand-mark" aria-hidden="true">近</span>
+    <span><strong>近界</strong><small>每天越过一小步认知边界</small></span>
+  </a>
+  <p class="side-date">2026-12-24 · 第 002 期</p>
+  <nav class="adjacent" aria-label="前后篇">
+    <a class="adj-link" href="2026-12-23.html" rel="prev"><span class="adj-dir">← 前一篇</span><span>当指标成为目标：为什么越认真优化，数字越可能背叛你</span></a>
+    <span class="adj-link adj-empty"><span class="adj-dir">后一篇 →</span><span>前方是新的边界</span></span>
+  </nav>
+  <section class="recent-block">
+    <h4>最近文章</h4>
+    <ul class="recent-list"><li><a class="cur" aria-current="page" href="2026-12-24.html"><span class="recent-date">12-24</span><span class="recent-title">控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</span></a></li>
+<li><a href="2026-12-23.html"><span class="recent-date">12-23</span><span class="recent-title">当指标成为目标：为什么越认真优化，数字越可能背叛你</span></a></li></ul>
+    <a class="all-link" href="history.html">全部历史 · 2 篇 <span>→</span></a>
+  </section>
+  <section class="toc-block">
+  <h4>本文目录</h4>
+  <nav aria-label="本文目录"><ul><li><a href="#_1">一个太顺手的动作</a></li>
+<li><a href="#_2">低体重儿里的反常数字</a></li>
+<li><a href="#_3">机制：两条箭头在同一个结果上相撞</a></li>
+<li><a href="#_4">一个可以手算的例子</a></li>
+<li><a href="#_5">新冠检测：一个更近的真实案例</a></li>
+<li><a href="#_6">换个场景看：报警之后的原因解释</a></li>
+<li><a href="#_7">边界：不是所有控制都错</a></li>
+<li><a href="#_8">带回工作：四个能立刻做的检查</a></li>
+<li><a href="#_9">结语</a></li></ul></nav>
+</section>
+</aside>
+  <main id="content">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow">第 002 期 · 2026 年 12 月 24 日</p>
+        <h1>控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</h1>
+        <p class="deck">低出生体重儿中，吸烟母亲的孩子反而死亡率更低？从这道流行病学悖论出发，理解“对撞变量”：为什么控制或筛选一个共同结果，会让本来无关的原因显出相关性，以及什么时候该控制、什么时候不该。</p>
+        <div class="meta" aria-label="文章信息">
+          <span>阅读约 15 分钟</span>
+          <span title="难度 3/5">难度 <span class="dots">●●●○○</span> 适中</span>
+          <span>约 3,063 字</span>
+        </div>
+      </header>
+      <div class="prose">
+        <h2 id="_1">一个太顺手的动作</h2>
+<p>做用户分析时，你大概见过这样的流程：发现“使用了新功能”和“次月续费”看起来相关，怀疑是“团队规模”在背后同时影响二者，于是把团队规模放进回归、做分层，或者只比较规模相同的用户。看到两个变量相关，先找一找有没有第三个变量在背后捣乱，这是对付混杂（confounding）的标准动作。</p>
+<p>直觉接着说：那多控制几个变量，总不会更差吧？</p>
+<p>不一定。有些被控制、被筛选的变量不是两个变量的共同原因，而是它们的共同结果。这时，同一个“控制住”的动作，会把本来没有关系的东西强行绑到一起。</p>
+<h2 id="_2">低体重儿里的反常数字</h2>
+<p>先看一个真实存在的悖论。围产医学里，医生曾观察到：出生体重偏低的婴儿中，母亲孕期吸烟的婴儿，死亡率反而低于母亲不吸烟的婴儿。只盯着“低出生体重”这一层看，吸烟似乎像是有保护作用。<a href="#ref-3">3</a></p>
+<p>把它和整体放在一起看就更怪了：1991 年美国的数据里，吸烟母亲生下的婴儿，低出生体重和婴儿死亡的风险都更高；可偏偏在低出生体重儿中，吸烟母亲的孩子死亡率更低（相对率 0.79）。<a href="#ref-2">2</a></p>
+<p>一个有害因素为什么在“高风险人群”里看起来像保护因素？当时并存着多种猜测，其中一种是吸烟对低体重儿有某种好处。另一种解释则用因果图说明：即使吸烟没有任何益处，只在低出生体重儿里比较，也会产生负相关。<a href="#ref-2">2</a></p>
+<p>换成更直白的说法：低体重是一个入口，但走进这个入口的原因不止一个。如果母亲吸烟，低体重可能主要来自吸烟本身；如果不吸烟却仍然低体重，就更可能是因为存在先天缺陷等本身也会提高死亡风险的因素。于是，在“低体重”这个共同的房间里，不吸烟组反而集中了更多高危背景，吸烟看起来就变得“安全”了。<a href="#ref-2">2</a></p>
+<p>关键在于，被“控制”的出生体重，恰好是一个共同结果。</p>
+<h2 id="_3">机制：两条箭头在同一个结果上相撞</h2>
+<p>画一张最简单的图。设：</p>
+<ul>
+<li><code>X</code> 是某个原因，比如母亲孕期吸烟；</li>
+<li><code>Y</code> 是另一个原因，比如影响婴儿存活的先天问题；</li>
+<li><code>L</code> 是二者的共同结果，比如低出生体重。</li>
+</ul>
+<p>可以写成 <code>X → L ← Y</code>：箭头从两边指向 <code>L</code>，在 <code>L</code> 处“相撞”。这样的变量叫<strong>对撞变量</strong>（collider）；只在它之上或之内做分析所产生的假相关，叫<strong>碰撞偏倚</strong>（collider bias）。<a href="#ref-4">4</a></p>
+<p>在整个人群里，<code>X</code> 和 <code>Y</code> 可以是独立的两件事：一个婴儿的母亲吸烟，不会让另一个婴儿更容易有先天缺陷。只看 <code>L=1</code>（低出生体重）这一层时，情况不一样了：能进入这一层的，要么是 <code>X</code> 起了作用，要么是 <code>Y</code> 起了作用，或者两者同时。已知一个婴儿已经进入低体重层，如果他没有暴露于 <code>X</code>，那么他因为 <code>Y</code> 而进入这一层的可能性就变高；反过来也一样。于是，<code>X</code> 和 <code>Y</code> 在这一层里呈现出负相关。</p>
+<p>这就是<strong>解释消除</strong>（explaining away）：结果已经发生，两个相互独立的原因中的一个被排除，另一个的概率就上升。</p>
+<p>统计上，“控制”不只是把变量作为一列放进模型。只保留 <code>L=1</code> 的人、按 <code>L</code> 分层、拿 <code>L</code> 做匹配，甚至只保留 <code>L</code> 的后代变量，都可能产生同样的效果。<a href="#ref-4">4</a></p>
+<h2 id="_4">一个可以手算的例子</h2>
+<p>假设三个二值变量：<code>X</code> 与 <code>Y</code> 各自独立地有一半概率为 1，<code>L</code> 表示“至少有一个是 1”。在全样本里：</p>
+<ul>
+<li><code>X=1</code> 的人中，<code>Y=1</code> 的比例是 1/2；</li>
+<li><code>X=0</code> 的人中，<code>Y=1</code> 的比例也是 1/2。</li>
+</ul>
+<p>二者无关。现在只看 <code>L=1</code> 的人。可能的组合只剩下 <code>(X,Y)=(1,1)、(1,0)、(0,1)</code>，三种比重相同：</p>
+<ul>
+<li>在 <code>X=1</code> 中，<code>Y=1</code> 的比例是 1/2；</li>
+<li>在 <code>X=0</code> 中，<code>Y=1</code> 的比例是 1。</li>
+</ul>
+<p>筛选之后，<code>X</code> 与 <code>Y</code> 变成了明显的负相关。没有谁伪造数据，也没有哪条因果边被改动；改变的是样本进入分析的条件。</p>
+<p>这也让碰撞偏倚和常说的幸存者偏差区分开来：幸存者偏差提醒你失败者被漏掉了；碰撞偏倚更进一步——哪怕留下来的数据全都真实、完整，只要“进入样本”同时受了 <code>X</code> 和 <code>Y</code> 的影响，样本内部的关系也会变形。</p>
+<h2 id="_5">新冠检测：一个更近的真实案例</h2>
+<p>2020 年，Griffith 等人在 <em>Nature Communications</em> 上系统讨论了这种风险。疫情期间，大量观察性研究所用的样本是“做过检测的人”“住院病人”或“自愿填问卷的人”。这些样本的进入过程与许多因素有关。例如，在只收住院病人的研究里，任何会增加住院可能性的因素，在缺少交互作用时，都可能与“感染新冠”呈现出负相关。<a href="#ref-1">1</a></p>
+<p>他们检查了英国生物银行（UK Biobank）的数据：与整个队列相比，去做了新冠检测的人，在遗传、行为、心血管、人群特征和体型等指标上都有明显的选择痕迹。研究还以一个“吸烟对新冠感染有保护作用”的已发表观察结果为起点做模拟：在因果效应为零的假设下，只靠选择机制就能制造出不同方向和幅度的虚假关联；在他们设定的简化情景里，约 40% 的参数组合能仅凭偏差产生两倍的保护或风险关联。<a href="#ref-1">1</a></p>
+<p>这里最关键的教训是双重的。第一，非随机样本里的关联不能直接当成总体里的因果效应。第二，这不意味着那个观察结果一定是错的：它只是说，样本选择本身就能制造出同样大小的信号；要判断真假，需要问“谁会进入这个样本”。</p>
+<h2 id="_6">换个场景看：报警之后的原因解释</h2>
+<p>设一台服务只有两个独立的故障源：缓存失效（<code>X</code>）或数据库慢查询（<code>Y</code>），它们都会点亮同一个报警（<code>L</code>）。报警响了，如果检查发现缓存没失效，你自然会更怀疑数据库；反过来也一样。这属于解释消除，在贝叶斯推理里可以是完全理性的推断。<a href="#ref-4">4</a></p>
+<p>哪里像？都是“已知共同结果”让两个原因互相挤占概率；哪里不像？排障时，<code>X → L ← Y</code> 这张图是系统设计告诉你的，方向是已知的；而在观察数据里，谁是原因、谁是结果、有没有未测量的第三件事，都需要另外的假设。你不能因为“筛选后相关变了”，就断定某一个方向才是真的。</p>
+<h2 id="_7">边界：不是所有控制都错</h2>
+<p>如果到此得出“别控制变量”，就又走偏了。</p>
+<p><strong>共同原因要控制，共同结果要小心。</strong> 混杂变量（<code>X ← U → Y</code>）是共同原因，控制它可以减少偏差；<code>X → M → Y</code> 中的 <code>M</code> 是中介，控制它只是在问“排除这条通路之后还剩多少直接作用”，问题本身变了。对撞变量是共同结果，控制它会让原本不相关的路径打开。<a href="#ref-4">4</a> 而且偏差的方向不固定：它可能凭空造出关联，也可能削弱、放大甚至翻转原本存在的关联。<a href="#ref-1">1</a></p>
+<p><strong>同一个变量可以同时扮演多种角色。</strong> 在吸烟—出生体重—婴儿死亡的关系里，出生体重既受暴露影响，又与结局共享其他原因；它不能只看作暴露的产物，也不是死亡之外一个无关的指标。在整体效应的估计里，按它分层可能引入新的偏倚；即使想估计直接效应，如果存在同时影响出生体重和死亡的未测量因素，调整它仍可能不可靠。<a href="#ref-2">2</a> Whitcomb 等人的模拟还显示，当出生体重与死亡之间本身存在较强的未测量共同原因时，这种分层偏差足以把“提高风险的因素”翻成“看起来有保护作用”。<a href="#ref-3">3</a></p>
+<p><strong>筛选不等于错误。</strong> 如果你要回答的问题本来就是“在已上线项目中……”，限定样本就是你的问题边界；错的是把这一层的结论说成总体效应。按结局分组的研究设计本身也可以合理；风险来自进入样本的条件同时与暴露和结局（或它们的原因）相关。<a href="#ref-1">1</a><a href="#ref-4">4</a> 随机化也一样：随机分配能消除混杂，却不能让“只分析完成随访的人”自动无偏；如果是否留下同时与处理和结果有关，随机试验同样会出现筛选偏倚。<a href="#ref-4">4</a></p>
+<p><strong>它不是不可处理。</strong> Griffith 等人的建议是：如果样本嵌套在一个有代表性的“母样本”里，可以用逆概率加权按选择概率把样本权重拉回；也可以用敏感性分析估算，需要多强的选择效应才足以解释观察到的关联。还有一种低成本的侦察：找一个已知不可能影响结局、却可能影响是否被纳入样本的特征，在筛选后的样本里检查它与结局的关联；如果它以超出预期的幅度偏离零，说明样本选择正在把无关的东西连起来。<a href="#ref-1">1</a> 最好的办法是在设计阶段就规划好抽样，让退出、未检测、未参与的人也有信息可查。</p>
+<h2 id="_8">带回工作：四个能立刻做的检查</h2>
+<ol>
+<li><strong>先问这个变量站在因果图的哪里。</strong> 它发生在 <code>X</code> 之前、在 <code>X</code> 与 <code>Y</code> 之间，还是可能在 <code>X</code>、<code>Y</code> 之后？三个位置对应混杂、中介、对撞，处理方式不同。<a href="#ref-4">4</a> 如果画不出这张图，至少把假设写下来；别把软件能自动加进模型的协变量当成已证实的混杂。</li>
+<li><strong>列出“谁不在数据里”。</strong> 未提交的模型、未续费的用户、未到医院的人、失访者、没通过审核的项目。如果“是否进入数据”同时受暴露和结果影响，分析样本里的相关就可能被塑形。<a href="#ref-1">1</a><a href="#ref-4">4</a></li>
+<li><strong>至少报告宽窄两个样本。</strong> 在全样本与筛选后样本上各算一次关联，再问差异有多大、选择机制会怎样解释它。差异本身不能证明因果，但能提醒你结论有多依赖筛选。</li>
+<li><strong>给 AI 评测做同样的检查。</strong> 如果一个 Agent 评测只统计“测试流程完整跑完”的轨迹，那么“使用了某个工具”（可能引发超时）和“任务成功”（影响有没有继续跑）都可能决定这条轨迹是否留在样本里。这时，只有“跑完”的轨迹里，工具使用与成功呈负相关，未必说明工具让人变差。要一起报告被排除的比例、失败轨迹的去向，并保留一个不按结果筛选的完整样本。</li>
+</ol>
+<h2 id="_9">结语</h2>
+<p>“相关不等于因果”是一句正确的结论，但它没有说完下一步：我们大部分时候并不是站在全样本上看相关，而是在看一个经过问卷、检测、审核、留存层层过滤后的子集。每一次“只看这些人”，都是在对一个变量做条件化。碰撞偏倚的提醒不是让你看见相关就喊“对撞”，而是每次给出相关时，也说明条件化发生在哪里、谁被排除在外。</p>
+<p>下一次你想把某个变量放进模型“控制掉”时，不妨先停一秒：它是两个原因的共同原因，还是它们共同造成的结果？数据不会替我们回答这个问题；决定数据能说明什么的，是那些让样本进入和离开分析的规则。</p>
+      </div>
+      <section class="quiz" id="check">
+  <p class="eyebrow">理解检验</p>
+  <h2>先回答，再看答案</h2>
+  <p class="quiz-intro">合上文章，用自己的话回答这三个问题。能解释“为什么”，比记住术语更重要。</p>
+  <ol class="questions">
+    <li>
+      <details>
+        <summary><span class="q-number">01</span><span>在对撞结构 X → L ← Y 中，X 与 Y 本来独立。为什么只保留 L=1 的人，会让 X 与 Y 表现为负相关？请用“解释消除”和文中“至少一个为 1”的例子说明。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>因为只看 L=1 时，样本已经被限制在两个原因至少发生一个的子集里。若已知 X=1，Y 就不再是进入这一层的必要条件；若 X=0，则只能是 Y 让 L 发生。在文中例子里，L=1 的子集只剩 (1,1)、(1,0)、(0,1) 三种等可能组合：X=1 时 Y=1 占 1/2，X=0 时 Y=1 占 1，于是出现负相关。这是条件化打开 X → L ← Y 路径的结果，不代表 X 与 Y 有因果联系。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">02</span><span>一个数据团队发现，在“已上线”的项目中，采用某新框架与项目延期呈负相关。若“是否上线”同时受框架选择和延期（以及项目难度等未测因素）影响，而团队想估计该框架对延期的总体影响，应该把“是否上线”当控制变量放进模型吗？为什么？</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>不应该。若框架选择与延期共同影响“是否上线”，那么“是否上线”是二者的共同结果（或与共同结果有关），属于对撞变量；只在已上线项目中比较等于对撞它，会把原本不存在的路径打开，使相关性被削弱、放大甚至反向。如果团队的问题本来就只是“已上线项目内部”的关系，那么限定样本回答的是另一个问题，不能把结果当成总体效应。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">03</span><span>某 AI 评测只统计“测试流程完整跑完”的 Agent 轨迹，报告称使用某工具与任务失败呈负相关。请设计两项检查，判断这是否可能由碰撞偏倚造成。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>先问哪些因素同时影响“测试流程跑完”和“任务失败”（如工具引发超时、任务难度、评测是否继续），再看只统计跑完的轨迹是否同时按这两个因素筛选了样本。检查可以包括：(1) 报告被排除轨迹的数量和去向，比较使用该工具与未使用时被排除的比例；如果可能，在有代表性的全样本或更宽的样本上重算关联；(2) 看是否存在覆盖全部提交的母样本，可用选择概率做逆概率加权或敏感性分析，估算需要多强的选择效应才能解释报告中的关联。单靠“筛选前后数字不同”不能判定因果方向，但这些检查能暴露结论对筛选的依赖。</p></div>
+      </details>
+    </li>
+  </ol>
+</section>
+      <section class="references" id="references">
+  <p class="eyebrow">延伸阅读</p>
+  <h2>参考来源</h2>
+  <p class="source-note">正文里的数字方括号对应下表。优先选用原始论文、官方资料或可追溯的一手报道。</p>
+  <ol><li id="ref-1"><a href="https://www.nature.com/articles/s41467-020-19478-2" target="_blank" rel="noopener noreferrer">Gareth J. Griffith et al., “Collider bias undermines our understanding of COVID-19 disease risk and severity”, Nature Communications 11, 5749 (2020)</a> <span class="source-kind">论文</span></li><li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/16931543/" target="_blank" rel="noopener noreferrer">Sonia Hernández-Díaz, Enrique F. Schisterman &amp; Miguel A. Hernán, “The birth weight ‘paradox’ uncovered?”, American Journal of Epidemiology 164(11): 1115–1120 (2006)</a> <span class="source-kind">论文</span></li><li id="ref-3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2743120/" target="_blank" rel="noopener noreferrer">Brian W. Whitcomb, Enrique F. Schisterman, Neil J. Perkins &amp; Robert W. Platt, “Quantification of collider-stratification bias and the birthweight paradox”, Paediatric and Perinatal Epidemiology 23(5): 394–402 (2009)</a> <span class="source-kind">论文</span></li><li id="ref-4"><a href="https://miguelhernan.org/whatifbook" target="_blank" rel="noopener noreferrer">Miguel A. Hernán &amp; James M. Robins, “Causal Inference: What If”, online book, Chapters 6 and 8</a> <span class="source-kind">书籍</span></li></ol>
+</section>
+      <nav class="bottom-nav" aria-label="前后篇导航"><a class="bottom-nav-card" href="2026-12-23.html" rel="prev"><span class="adj-dir">← 前一篇</span><strong>当指标成为目标：为什么越认真优化，数字越可能背叛你</strong></a><span class="bottom-nav-card bottom-nav-empty align-right">前方是新的边界</span></nav>
+      <footer class="site-foot">
+        <span>近界 · 在已知与未知之间，搭一小段脚手架。</span>
+        <a href="history.html">查看全部历史 →</a>
+      </footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>
