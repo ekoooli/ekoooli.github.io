@@ -1,6 +1,12 @@
 {
   "issues": [
     {
+      "date": "2026-12-24",
+      "title": "754B 模型把推理走两遍，Anthropic 的 Agent 监管露出 85% 缺口",
+      "words": 6497,
+      "url": "2026-12-24.html"
+    },
+    {
       "date": "2026-12-23",
       "title": "30B 模型也上 1M 上下文，AI 安全开始管到 Agent 的每一步",
       "words": 6037,
