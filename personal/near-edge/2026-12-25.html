@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="一项研究里，接种流感疫苗的老人连流感季前的死亡风险都低得多。这个不该出现的“保护”正是阴性对照要追的信号：如何用一个本不该受影响的结果，检验观察性结论是否被偏倚带偏？">
+  <meta property="og:title" content="流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护">
+  <meta property="og:description" content="一项研究里，接种流感疫苗的老人连流感季前的死亡风险都低得多。这个不该出现的“保护”正是阴性对照要追的信号：如何用一个本不该受影响的结果，检验观察性结论是否被偏倚带偏？">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://blog.crayon.homes/personal/near-edge/2026-12-25.html">
+  <link rel="canonical" href="http://blog.crayon.homes/personal/near-edge/2026-12-25.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="近界" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <title>流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护 · 近界</title>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="layout">
+  <aside class="side" aria-label="站点导航">
+  <a class="brand" href="index.html" aria-label="近界首页">
+    <span class="brand-mark" aria-hidden="true">近</span>
+    <span><strong>近界</strong><small>每天越过一小步认知边界</small></span>
+  </a>
+  <p class="side-date">2026-12-25 · 第 003 期</p>
+  <nav class="adjacent" aria-label="前后篇">
+    <a class="adj-link" href="2026-12-24.html" rel="prev"><span class="adj-dir">← 前一篇</span><span>控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</span></a>
+    <span class="adj-link adj-empty"><span class="adj-dir">后一篇 →</span><span>前方是新的边界</span></span>
+  </nav>
+  <section class="recent-block">
+    <h4>最近文章</h4>
+    <ul class="recent-list"><li><a class="cur" aria-current="page" href="2026-12-25.html"><span class="recent-date">12-25</span><span class="recent-title">流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</span></a></li>
+<li><a href="2026-12-24.html"><span class="recent-date">12-24</span><span class="recent-title">控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</span></a></li>
+<li><a href="2026-12-23.html"><span class="recent-date">12-23</span><span class="recent-title">当指标成为目标：为什么越认真优化，数字越可能背叛你</span></a></li></ul>
+    <a class="all-link" href="history.html">全部历史 · 3 篇 <span>→</span></a>
+  </section>
+  <section class="toc-block">
+  <h4>本文目录</h4>
+  <nav aria-label="本文目录"><ul><li><a href="#_1">报表里多出来的“好处”</a></li>
+<li><a href="#_2">阴性对照：问一个本该没有答案的问题</a></li>
+<li><a href="#_3">它为什么会亮灯，也为什么会误报</a></li>
+<li><a href="#ai">把探针带回代码和 AI 评测</a></li>
+<li><a href="#_4">结语</a></li></ul></nav>
+</section>
+</aside>
+  <main id="content">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow">第 003 期 · 2026 年 12 月 25 日</p>
+        <h1>流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</h1>
+        <p class="deck">一项研究里，接种流感疫苗的老人连流感季前的死亡风险都低得多。这个不该出现的“保护”正是阴性对照要追的信号：如何用一个本不该受影响的结果，检验观察性结论是否被偏倚带偏？</p>
+        <div class="meta" aria-label="文章信息">
+          <span>阅读约 15 分钟</span>
+          <span title="难度 3/5">难度 <span class="dots">●●●○○</span> 适中</span>
+          <span>约 2,832 字</span>
+        </div>
+      </header>
+      <div class="prose">
+        <h2 id="_1">报表里多出来的“好处”</h2>
+<p>假设你收到一张月报：采用新代码评审清单的团队，线上事故率明显更低。一个自然的怀疑是，本来更成熟、更有余力、愿意打磨流程的团队，才更可能采用它。你做了能想到的调整，结论还在，但心里仍不踏实：那些没有写进表里的差异怎么办？</p>
+<p>这不是“再跑一次回归，多塞几个控制变量”的扩展。有些选择过程不在表里，甚至根本没有被测量；而回归只能用你手里已有的变量去调整。阴性对照换了个方向：它不要求你宣称“全都控制住了”，而是设计一个本应无关的结果，让没被控制住的偏倚自己留下痕迹。<a href="#ref-1">1</a></p>
+<p>现实中有比这更奇怪的版本。一项观察性研究追踪了 72,527 名 65 岁及以上的老人，比较接种与未接种流感疫苗者的死亡风险。结果，在流感季开始之前，接种组的死亡相对风险就已经只有未接种组的 0.39；流感季中是 0.56，流感季结束后是 0.74。<a href="#ref-2">2</a></p>
+<p>因肺炎住院的相对风险也呈现同一种次序：流感季前是 0.72，季中是 0.82，季后是 0.95。<a href="#ref-2">2</a></p>
+<p>“在流感季前保护得最多”说不通。流感疫苗若要降低死亡风险，通常得通过预防流感这条路径；当流感还没流行时，这条路径几乎没有理由产生这么大的作用。更可能的解释是：会主动去打疫苗的老人，原本就更健康、更常做健康管理，也更可能及时就医。研究里用诊断代码调整过，却没能消除这个差距。<a href="#ref-2">2</a></p>
+<p>这里先别跳到“流感疫苗没用”。研究说的是：这一组观察性估计受到偏倚影响，甚至流感季前已经存在的差距，就足以解释季中看到的“保护”。同一个研究团队还把伤害或创伤住院作为对照结果；综述总结这个经典例子时指出，流感疫苗接种甚至与这类住院的较低风险相关，相对风险约为 0.83。<a href="#ref-3">3</a></p>
+<p>一种本不该预防创伤的疫苗，看起来连创伤住院都“预防”了。这个不该出现的效应，就是一根很有用的探针。</p>
+<h2 id="_2">阴性对照：问一个本该没有答案的问题</h2>
+<p>实验室里早就在用这种办法。研究者想检验某种细胞因子是否帮助中性粒细胞杀死细菌，可以做一个“没有中性粒细胞”的对照实验：机制中被假定必需的中性粒细胞被拿掉了，如果细菌仍然死得更快，说明可能有污染物、其他毒性或别的意外差异，而不是那个假设机制在起作用。<a href="#ref-1">1</a></p>
+<p>做线上实验的人对相近的惯例不陌生：把同一个版本随机分给两组做 A/A 测试，两组本该没有系统性差异；指标反复不一致时，要先检查分流、埋点和口径。它和阴性对照共享“验证一个应该为零的东西”的思路，但依据不同：A/A 组之间的同质性来自随机分配，阴性对照的“无效应”只能由机制知识来担保。</p>
+<p>流行病学把同样的思路搬进观察数据，叫作<strong>阴性对照</strong>。最常用的是阴性对照结果：找一个<strong>不可能被当前暴露因果影响</strong>的结果，同时它又<strong>会像主结局一样，受到同一批未测混杂因素的扭曲</strong>。如果按分析主结局的相同方法去分析它，仍然看到暴露与它相关，就提示“偏倚的机器”还在运转。</p>
+<p>它的逻辑可以画得很简单。设 A 是暴露，Y 是主结局，U 是没测到的混杂因素：可能 U 同时让人更愿意接受 A，也让人更不容易出现 Y。再选一个阴性对照结果 N，让 U 同样影响 N，但没有 A → N 的因果边。此时，如果观察到 A 与 N 也相关，就多了一个理由怀疑 A–Y 的关联并不干净。<a href="#ref-1">1</a></p>
+<p>方向反过来，也有<strong>阴性对照暴露</strong>：找一个不会导致 Y、但与 A 共享同类混杂因素的变量 B。比如在流感疫苗的例子中，破伤风疫苗不会导致流感住院，但接种破伤风疫苗的人可能同样更注重健康管理；如果“破伤风疫苗”这个不该有效的暴露也和流感住院负相关，就提示健康行为这一路混杂没有被去掉。<a href="#ref-1">1</a></p>
+<p>阴性对照也可以查回忆偏差这类更隐蔽的歪曲。一项关于多发性硬化与童年感染史的自报研究里，研究者还问了骨折、扁桃体切除、脑震荡等没有合理机制与该病相关的经历；结果这些“本不该有关”的经历，在患者组中也被报告得更多。提示问题的方向是：并非每个相关都来自真实因果，回忆本身的差异也可能制造出信号。<a href="#ref-1">1</a></p>
+<p>无论是结果还是暴露，关键都不是“找个无关指标”。它必须和主分析共享那台制造偏倚的机器。原始论文用 <strong>U-comparable</strong> 来形容这种可比性：阴性对照结果和主结局要受尽可能相同的一套未测混杂因素影响；只有“不应当有因果作用”这一条，还不够。<a href="#ref-1">1</a></p>
+<p>举个反例：想判断“新版搜索是否提高复购”，你随手挑用户的血型作为阴性对照结果，发现它和新版使用无关。这个空白几乎说明不了什么。血型既不会让勤快的用户更爱用新版搜索，也没有理由像“消费意愿”那样影响复购；它根本没有经过同一套选择机器的筛选。<strong>阴性对照不是找一个和 A 无关的变量，而是找一个“会被同样偏倚扭曲、却不会真的被 A 引起”的变量。</strong></p>
+<p>所以，设计阴性对照不能等数据出来再挑。要先写下：主结果最怕哪一种偏倚？它从哪些变量进入？哪个结果也会经过这些变量，却不会被处理改变？答不上来，那只是“无关结果”，不是对照。还要在分析前把结果写下来，免得试过十个指标后，只留下最符合故事的那一个。<a href="#ref-4">4</a></p>
+<h2 id="_3">它为什么会亮灯，也为什么会误报</h2>
+<p>这个思路的吸引力在于，它把“我控制得够不够”变成了一个可以观察的问题。但阴性对照不是自动测谎仪。</p>
+<p>首先，<strong>它只能提示偏倚，不负责找出是哪一种</strong>。看到接种者既少死亡、也少创伤住院，并不能仅凭这块表确定是健康志愿者效应、就医习惯、地区差异，还是其他选择机制。它能说的是：这个分析里要么有偏倚，要么我们的对照假设不成立。<a href="#ref-1">1</a></p>
+<p>其次，<strong>没有关联也不等于没问题</strong>。如果选择的对照结果只能碰到主结果的一部分混杂因素，剩下那条路径仍可能作祟；样本太小、测量太粗，也会让本来存在的偏倚看起来消失。反之，如果对照结果另有自己的混杂路径，它也可能亮起假警报。因此“阴性对照完美可比”多半只是近似，需要领域知识来论证，不能靠一个 p 值来认证。<a href="#ref-1">1</a><a href="#ref-3">3</a></p>
+<p>最后，<strong>它通常不告诉你偏差有多大</strong>。知道“有一个不该有的效应”不等于能算出主结果里有多少是偏差。要校正它，往往需要更多假设或专门的模型；一篇 JAMA 的评论就提醒，阴性对照一般用来发现偏倚，而不是直接估计其大小。<a href="#ref-4">4</a></p>
+<p>这个限制很扫兴，却很重要：阴性对照是一件让结论接受质疑的工具，不是给结论发免检印章。</p>
+<p>值得注意的是，即使做了随机试验，也不意味着任何分析都有豁免权。意向治疗分析的目标来自随机分配；可如果你只分析按计划服药的人、比较实际接受的治疗，或者有大量失访，随机化也挡不住随后产生的选择与测量问题。阴性对照结果同样可以被用来检查这些更窄的问题；但前提仍是机制上讲得通、分析前就定好。<a href="#ref-4">4</a></p>
+<h2 id="ai">把探针带回代码和 AI 评测</h2>
+<p>回到开头的新评审清单，你可以在工具上线前就去查：这些团队在采用清单之前，线上事故率是不是已经更低？如果更低，说明“后来更少”里至少混着本来就不同；如果看起来差不多，也不能据此给清单发合格证，因为历史事故率不一定抓住本期的选择机制。<a href="#ref-1">1</a><a href="#ref-3">3</a></p>
+<p>再看 AI 评测。假设团队改了一版工具调用策略，声称它提高了复杂任务的成功率。可以事先在同一个评测流程里盯住一个按宣称机制不该被这条策略改变的结果，例如完全不需要工具调用的单步知识题正确率。它同样会受到模型版本、题目筛选和评分规则变化的影响。如果它也随主指标一起大幅上升，别急着把功劳全归给策略：可能模型换了、题目漏了、过滤规则也改了。但只有当“这条策略真的不影响它”的机制判断成立，它才是阴性对照；否则它只是另一个被策略改善的指标。若它没有变化，也只是这一盏警报没响，不能替代随机对照、留出任务和独立评审。</p>
+<p>哪里像实验室的对照？你都在做一次“拿掉假设中的有效成分，看看结果还在不在”的检查。哪里不像？实验室能主动造出没有中性粒细胞的培养皿，观察性研究却只能沿着已有的数据去类比；它的“无效应”是机制上的承诺，而不是实验者能亲手保证的条件。跨学科借用的是一个反问：如果主效应是真的，这个效应该不该出现？如果它无论如何都不该出现，却出现了，先检查尺子，再谈结论。</p>
+<h2 id="_4">结语</h2>
+<p>阴性对照最值得带走的，不是“再做一张表”，而是把因果假设写清楚到可供反驳：这个结果本应不能被我的改动影响；如果它也变了，我的分析可能哪里错了。它不能替你把偏倚算清，也不能把观察数据变成随机试验；但它能拦住那种只盯着漂亮主结果、却不问前提什么时候会失效的自信。</p>
+      </div>
+      <section class="quiz" id="check">
+  <p class="eyebrow">理解检验</p>
+  <h2>先回答，再看答案</h2>
+  <p class="quiz-intro">合上文章，用自己的话回答这三个问题。能解释“为什么”，比记住术语更重要。</p>
+  <ol class="questions">
+    <li>
+      <details>
+        <summary><span class="q-number">01</span><span>一项研究发现，接种流感疫苗的老年人在流感季开始前，死亡风险就明显低于未接种者。为什么这个“保护”反而让人怀疑研究结论？请说明阴性对照结果要满足的两个条件。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>流感疫苗要通过预防流感来降低死亡风险，但在流感季开始前，它缺少这条因果路径；如果这时接种组仍然明显更健康，就提示两组还在其他方面不可比。一个合格的阴性对照结果要满足：(1) 不可能受该暴露的因果影响；(2) 与主结局共享同类的偏倚来源或混杂结构。研究者按同样方式分析它，若仍观察到关联，就亮起了偏倚警报。但这是对偏倚的提示，不是对疫苗效果的直接判决。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">02</span><span>一个团队发现，使用新版搜索的用户年度退货率更低，怀疑年轻用户更愿意使用新版。他们选了“用户生日所在的月份”作为阴性对照结果，发现新版使用与它无关。这个选择能有力支持“没有年龄混杂”吗？为什么？</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>不能。生日月份虽然不太可能受“是否使用新版搜索”影响，却也没有理由与造成搜索使用和退货差异的同一批混杂因素紧密相连。它不是一个有用的阴性对照：即使它没有关联，也不能告诉我们年龄、消费习惯等因素是否仍影响着主结果。有效的阴性对照必须“像主结果那样会被同一套歪曲机制影响”，而不只是随便找一个无关变量。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">03</span><span>某公司发现，采用新代码评审清单的团队线上事故率更低，但采用者可能原本就是更成熟的团队。请设计一个阴性对照检查，说明它为什么符合要求，并说明即使检查没有发现关联，最多能得出什么结论。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>可以在清单采用前选定一个历史窗口，把采用者与未采用者在采用前的同类事故率作为阴性对照结果，按后续同样的分组与调整方式比较。清单尚未采用，不可能逆向造成过去的差异；但若团队成熟度同时影响采用和事故率，这批人的历史事故率也应已经不同。若是，就不能把后续差异直接归给清单。若没有关联，最多说明这项对照没有测到足以解释结果的偏倚证据；它不能证明团队完全可比，不能证明清单有效，也不能排除这项对照未覆盖的偏倚。</p></div>
+      </details>
+    </li>
+  </ol>
+</section>
+      <section class="references" id="references">
+  <p class="eyebrow">延伸阅读</p>
+  <h2>参考来源</h2>
+  <p class="source-note">正文里的数字方括号对应下表。优先选用原始论文、官方资料或可追溯的一手报道。</p>
+  <ol><li id="ref-1"><a href="https://pubmed.ncbi.nlm.nih.gov/20335814/" target="_blank" rel="noopener noreferrer">Marc Lipsitch, Eric Tchetgen Tchetgen &amp; Ted Cohen, “Negative Controls: A Tool for Detecting Confounding and Bias in Observational Studies”, Epidemiology 21(3): 383–388 (2010)</a> <span class="source-kind">论文</span></li><li id="ref-2"><a href="https://pubmed.ncbi.nlm.nih.gov/16368725/" target="_blank" rel="noopener noreferrer">Lisa A. Jackson et al., “Evidence of bias in estimates of influenza vaccine effectiveness in seniors”, International Journal of Epidemiology 35(2): 337–344 (2006)</a> <span class="source-kind">论文</span></li><li id="ref-3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8118596/" target="_blank" rel="noopener noreferrer">Xu Shi, Wang Miao &amp; Eric Tchetgen Tchetgen, “A Selective Review of Negative Control Methods in Epidemiology”, Current Epidemiology Reports 7(4): 190–202 (2020)</a> <span class="source-kind">论文</span></li><li id="ref-4"><a href="https://pubmed.ncbi.nlm.nih.gov/28027378/" target="_blank" rel="noopener noreferrer">Benjamin F. Arnold &amp; Ayse Ercumen, “Negative Control Outcomes”, JAMA 316(24): 2597–2598 (2016)</a> <span class="source-kind">分析 / 报道</span></li></ol>
+</section>
+      <nav class="bottom-nav" aria-label="前后篇导航"><a class="bottom-nav-card" href="2026-12-24.html" rel="prev"><span class="adj-dir">← 前一篇</span><strong>控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</strong></a><span class="bottom-nav-card bottom-nav-empty align-right">前方是新的边界</span></nav>
+      <footer class="site-foot">
+        <span>近界 · 在已知与未知之间，搭一小段脚手架。</span>
+        <a href="history.html">查看全部历史 →</a>
+      </footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>
