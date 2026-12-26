@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="新泽西提高最低工资，经济学家却没法把餐厅随机分成两组。把处理组和对照组的各自变化再相减，双重差分用“本来会怎样”的假设替代随机对照，也把自己押在平行趋势上。">
+  <meta property="og:title" content="涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”">
+  <meta property="og:description" content="新泽西提高最低工资，经济学家却没法把餐厅随机分成两组。把处理组和对照组的各自变化再相减，双重差分用“本来会怎样”的假设替代随机对照，也把自己押在平行趋势上。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://blog.crayon.homes/personal/near-edge/2026-12-26.html">
+  <link rel="canonical" href="http://blog.crayon.homes/personal/near-edge/2026-12-26.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="近界" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <title>涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样” · 近界</title>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="layout">
+  <aside class="side" aria-label="站点导航">
+  <a class="brand" href="index.html" aria-label="近界首页">
+    <span class="brand-mark" aria-hidden="true">近</span>
+    <span><strong>近界</strong><small>每天越过一小步认知边界</small></span>
+  </a>
+  <p class="side-date">2026-12-26 · 第 004 期</p>
+  <nav class="adjacent" aria-label="前后篇">
+    <a class="adj-link" href="2026-12-25.html" rel="prev"><span class="adj-dir">← 前一篇</span><span>流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</span></a>
+    <span class="adj-link adj-empty"><span class="adj-dir">后一篇 →</span><span>前方是新的边界</span></span>
+  </nav>
+  <section class="recent-block">
+    <h4>最近文章</h4>
+    <ul class="recent-list"><li><a class="cur" aria-current="page" href="2026-12-26.html"><span class="recent-date">12-26</span><span class="recent-title">涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”</span></a></li>
+<li><a href="2026-12-25.html"><span class="recent-date">12-25</span><span class="recent-title">流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</span></a></li>
+<li><a href="2026-12-24.html"><span class="recent-date">12-24</span><span class="recent-title">控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</span></a></li>
+<li><a href="2026-12-23.html"><span class="recent-date">12-23</span><span class="recent-title">当指标成为目标：为什么越认真优化，数字越可能背叛你</span></a></li></ul>
+    <a class="all-link" href="history.html">全部历史 · 4 篇 <span>→</span></a>
+  </section>
+  <section class="toc-block">
+  <h4>本文目录</h4>
+  <nav aria-label="本文目录"><ul><li><a href="#_1">上线后变好了，然后呢</a></li>
+<li><a href="#_2">新泽西的一次“自然实验”</a></li>
+<li><a href="#_3">四个平均数，三次相减</a></li>
+<li><a href="#_4">起点不同可以，趋势不能各走各的</a></li>
+<li><a href="#_5">另一个学科里的前身：霍乱与两条水管</a></li>
+<li><a href="#_6">别让“双重差分”变成四个字的护身符</a></li>
+<li><a href="#_7">带回你的下一次“上线”</a></li></ul></nav>
+</section>
+</aside>
+  <main id="content">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow">第 004 期 · 2026 年 12 月 26 日</p>
+        <h1>涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”</h1>
+        <p class="deck">新泽西提高最低工资，经济学家却没法把餐厅随机分成两组。把处理组和对照组的各自变化再相减，双重差分用“本来会怎样”的假设替代随机对照，也把自己押在平行趋势上。</p>
+        <div class="meta" aria-label="文章信息">
+          <span>阅读约 15 分钟</span>
+          <span title="难度 3/5">难度 <span class="dots">●●●○○</span> 适中</span>
+          <span>约 2,898 字</span>
+        </div>
+      </header>
+      <div class="prose">
+        <h2 id="_1">上线后变好了，然后呢</h2>
+<p>假设你负责的团队刚上线一套新的代码评审清单：缺陷率从每千行 12 个降到 8 个，下降了三分之一。周报里很容易写一句“措施有效”。但老板只要多问一句：如果这套清单不上线，缺陷率会不会也降？</p>
+<p>至少还有几种别的可能：这周发版少了、新编译器本来就在减少缺陷、大家因为季度考核才临时认真起来。自然的补救是再找一组没上清单的团队：看他们同期降了多少。假如他们也从 12 降到 9，那么你的“功劳”就只剩 1 个缺陷；假如他们没变，结论看起来更稳。</p>
+<p>这个“先看各自变了多少，再相减”的动作，就是<strong>双重差分</strong>（difference-in-differences，DID）的直觉。它的口气听起来只是小学算术，实际却要回答一个很重的反事实问题：<strong>没有这项改动时，处理组本来会变成什么样？</strong></p>
+<h2 id="_2">新泽西的一次“自然实验”</h2>
+<p>1992 年 4 月 1 日，美国新泽西州把最低时薪从 4.25 美元提高到 5.05 美元；隔河的宾夕法尼亚州没有改。经济学家 David Card 和 Alan Krueger 抓住这个政策变化，在政策生效前后各调查了一次新泽西与宾州东部的快餐店，共 410 家。他们统计每店的全职当量就业：全职人员算一个，兼职人员按一半折算。<a href="#ref-1">1</a></p>
+<p>调查时，新泽西每店平均 20.4 个全职当量，宾州是 23.3 个。新泽西的起点已经更低。若只比较工资上调后的两地差距，或者只看新泽西自己的前后变化，都可能把原本就存在的差异、共同的景气变化一起算进去。</p>
+<p>Card 和 Krueger 比较的是变化之差。他们的简单双重差分估计给出：相对于宾州，新泽西快餐店在调薪后每店多出约 2.76 个全职当量，约为 13%（t 统计量约 2.03）。用作者的话说，没有发现最低工资上调减少就业的迹象。<a href="#ref-1">1</a></p>
+<p>这个结果和“最低工资上涨、用工成本上升、雇主少招人”的常见教科书预测并不一致，所以它很有名，也一直有争议；它不是关于最低工资的最终定论。<a href="#ref-2">2</a> 但作为一道方法题，它非常清楚：<strong>它不是只说“新泽西后来怎样”，而是找一个未受政策影响的地方，猜“如果新泽西也维持原状，会怎样变”。</strong></p>
+<h2 id="_3">四个平均数，三次相减</h2>
+<p>写成式子，设处理组的前后均值为 <code>T前</code>、<code>T后</code>，对照组为 <code>C前</code>、<code>C后</code>：</p>
+<p><code>双重差分 = (T后 − T前) − (C后 − C前)</code></p>
+<p>四个平均数，三次减法。第一个括号是处理组观察到的变化；它混合了政策效果、季节因素、经济环境和其他共同冲击。第二个括号是同一时期对照组的变化，用来估计那些“不做政策也会发生”的变化。留下多少，就把它当作政策的额外增量。</p>
+<p>拿开头的假想数据算：处理组从 12 降到 8，变化是 −4；对照组从 12 降到 9，变化是 −3。前后对比似乎很有成果，双重差分却只留下 −1。换成常见的百分比也一样：处理组 10% 降到 8% 是 −2 个百分点，对照组 6% 降到 5% 是 −1 个百分点，双重差分就是 −1 个百分点。</p>
+<p>这就是双重差分所说的“反事实替代”：处理组的“本来会怎样”无法直接看到，于是借对照组在同期的变化来代表它。式子里没有假定两组必须一样好、一样大、同样富裕；它假定的是<strong>假如没有政策，两组的结果本会沿着可比的轨迹变化</strong>。这就是<strong>平行趋势</strong>（parallel trends）。<a href="#ref-2">2</a></p>
+<p>实际跑回归时，常见写法是同时放入“是否属于处理组”“是否在政策后”以及两者的乘积，盯住交互项的系数。软件能把系数算出来，却不能替你验证平行趋势；决定这个数字能不能叫作因果效应的，仍是设计和对趋势的论证。<a href="#ref-2">2</a></p>
+<h2 id="_4">起点不同可以，趋势不能各走各的</h2>
+<p>新泽西和宾州在调整前相差约 3 个全职当量。这个差距本身并不否定双重差分：只要差距是稳定的，前后相减就会把它消掉。真正致命的是：新泽西本来就会比宾州增得快，或者它同时遇上了只属于自己的冲击。</p>
+<p>平行趋势不是要求两组的水平相等，而是要求<strong>变化的反事实相等</strong>：假如新泽西没有提高最低工资，它在政策后的平均变化，应当等于宾州在那段时期实际发生的变化。另一个容易漏掉的假设是“没有提前反应”：政策虽然 4 月生效，如果企业早在公告时就先改了用工计划，政策前的基线已经被污染。对照地区若被溢出影响——例如工人跨州通勤、门店迁址、最低工资上涨带动邻州市场变化——也不是合格的对照。最后，两地观察到的样本、指标和统计口径还要基本一致；若政策导致一批店关门，而这些店直接消失在样本里，就业的变化会被藏掉。<a href="#ref-2">2</a></p>
+<p>这也划出了 DID 真正能消掉什么：它扣掉的是不随时间变化的地区差异，例如某个州长期更习惯某种用工方式；它扣不掉恰好在政策期间发生、又只落在处理地区的另一项冲击。如果同一时期新泽西还出台了另一项只影响当地的劳动法规，那么“额外变化”里就未必只有最低工资。回归里多控制几个协变量，不会自动消除这种随时间改变的差异。</p>
+<p>用政策前更早的几期数据画曲线、做“预趋势检验”，是很常见的检查。如果两组在政策前已经渐行渐远，标准双重差分的解释就站不住。但如果前几期看起来平行，也不能宣布假设已获证明：差异可能太小、噪声太大而没有检出来；看到了再决定是否继续分析，也会带来额外的统计偏差。<a href="#ref-3">3</a></p>
+<p>这些检查是在评估假设的可信度，不是在给假设发证书。</p>
+<p>Card 和 Krueger 还做了一个内部检查：在新泽西，政策前已经支付至少 5 美元、基本不受新最低工资影响的餐厅，同期就业变化和宾州餐厅很接近；这为“共同的非政策趋势”添了一点佐证。<a href="#ref-1">1</a> 它仍然只是佐证，不是平行趋势的保证书。</p>
+<p>教材还把这类检查叫“证伪”：同一结果换一个不该受影响的组，或同一组换一个不该受影响的结果。如果这些地方也冒出与本该为零的效应不符的差异，其他解释就更可疑。它和阴性对照相似的地方在于：能挑出问题，不等于已经把问题修好；没有发现异常，也不能写成因果证明。<a href="#ref-2">2</a></p>
+<h2 id="_5">另一个学科里的前身：霍乱与两条水管</h2>
+<p>这种比较并非经济学独有。1854 年的伦敦霍乱中，Lambeth 水厂已经把取水口移到了城市上游较干净的水域，Southwark and Vauxhall 水厂仍在污染河段取水。John Snow 比较两家水厂用户的霍乱死亡率从 1849 年到 1854 年的变化，并把供水差异与死亡分布对照起来。教材把这类分析看作双重差分的早期前身。<a href="#ref-2">2</a></p>
+<p>哪里像？两边都在问：经历了某件事的那组变了多少？没有经历、却面对同一时代变化的那组又变了多少？相减之后的差异，才更像事件本身的作用。哪里不像？Snow 没有随机分配水厂，不能仅凭两条曲线就把所有差异归给水；居民地势、职业和居住环境等都可能混在里面。他需要回到街巷核验数据、解释为什么这些比较仍站得住。后世的 DID 把这些前提写成了可审查的假设，并没有把历史故事变成自动的因果证明。<a href="#ref-2">2</a></p>
+<h2 id="_6">别让“双重差分”变成四个字的护身符</h2>
+<p>最简单的 DID 只有一组处理、一个政策前时期和一个政策后时期；它拿两组各自的变化比较。现实常常更复杂：同一个政策在地市之间分批落地，有些地方早一年，有些晚两年；有些地方实施后又取消。近年计量研究提醒，如果这时仍把处理状态当 0/1 变量，顺手跑一个同时控制地区和时间的回归，回归可能拿“已经处理过的地方”作为后来处理者的对照，再按效果大小给各个比较加权；政策效应随时间不同时，权重甚至会变成负数，系数可能和每一条真实效果都反号。<a href="#ref-3">3</a></p>
+<p>这不是说 DID 不能用，而是说：<strong>二乘二的公式很清楚，不代表任何表都能套二乘二公式。</strong> 处理时点不齐时，要用适合该设计的估计量和分组比较，检查处理前趋势，并对平行趋势偏离做敏感性分析。<a href="#ref-3">3</a></p>
+<p>同样要记住它的边界。DID 估的是这一组处理者、政策后的平均效果，不会自动告诉你别的城市、别的时期会怎样。如果能把政策随机分配，随机实验一般更可靠；DID 是没法随机化时的设计，不是随机化的替代品。Card 和 Krueger 的调查衡量了最低工资对快餐店就业的影响，也不能单独回答最低工资对所有行业、所有地区、长期来说意味着什么。<a href="#ref-1">1</a><a href="#ref-2">2</a></p>
+<h2 id="_7">带回你的下一次“上线”</h2>
+<p>下次看到“上线后指标变好了”，你可以按四步把反事实写出来：</p>
+<ol>
+<li><strong>先说清处理发生在谁、什么时候。</strong> “所有人都在用”往往没有干净对照；分批上线、地区试点或外部政策变动，才更容易比较。</li>
+<li><strong>选一个没被同一事变影响的对照组。</strong> 它不必起点相同，但假若没有政策，它的变化趋势应当能代表处理组。把“为什么可比”写出来，而不是只写“我们挑了一个邻市”。</li>
+<li><strong>画出政策前更长的多期曲线。</strong> 看水平差异不致命，看趋势是否已经分叉；再看有没有提前反应、同期其他冲击、定义或样本构成的变化。</li>
+<li><strong>解释“额外变化”对应谁的效应。</strong> DID 数字不是天然的一般规律。换一组人、换一个季节，结论可能真的变化。</li>
+</ol>
+<p>一件事发生了，结果也变了，这只是开始。双重差分教我们先把“即使什么也没做，本来会怎样”摆到桌上，再问眼前这点差额够不够资格算作效果。真正的谨慎，不是找到一个更大的数字，而是诚实地承认：我们用来当反事实的那一组，究竟是靠什么在替未发生的另一种可能说话。</p>
+      </div>
+      <section class="quiz" id="check">
+  <p class="eyebrow">理解检验</p>
+  <h2>先回答，再看答案</h2>
+  <p class="quiz-intro">合上文章，用自己的话回答这三个问题。能解释“为什么”，比记住术语更重要。</p>
+  <ol class="questions">
+    <li>
+      <details>
+        <summary><span class="q-number">01</span><span>“四组平均数、三次相减”得到的是什么？请用处理组和对照组的前后均值写出双重差分，并解释它为什么能扣掉两组共有的时间变化。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>双重差分 =（处理组后均值 − 处理组前均值）−（对照组后均值 − 对照组前均值）。四个单元格的均值产生两个随时间的变化，再把这两个变化相减。第一个括号是处理组观察到的全部变化；第二个括号用对照组同期的变化，估计若没有政策时也会发生的季节、行情等共同变化。如果无政策时两组本会按平行趋势变化，那么两者之差就是政策给处理组在政策后带来的平均效果。它估计的是处理组在政策后的效果，不是所有地区、所有年份的普遍效果。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">02</span><span>某次最低工资调整前，处理地区的快餐店平均就业是 20.4 人，对照地区是 23.3 人。有人因此认为两组起点不同，不能做双重差分。这个反对对吗？请区分“水平不同”与“趋势不同”，并说明平行趋势假设真正要求什么。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>不对。双重差分比较的是变化，不是起点；稳定的地区差异会先通过前后相减被抵消，20.4 与 23.3 的起始差距本身并不使方法失效。平行趋势假设要求：假如处理地区没有实施政策，它的结果变化会与对照地区观察到的变化相同。两组可以起点不同，但反事实的变化趋势要相同。如果起点差异还意味着不同的增长轨迹，或政策期间只有一组受到其他冲击，假设才会失效。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">03</span><span>某公司只在 A、B 两市上线新版结算页，C、D 两市没有上线，手里有上线前后各 8 周的数据。请写出如何用双重差分评估，至少列出两项必须做的检查，并说明若 A、B 在上线前相对 C、D 已呈不同趋势，结论该怎样解读。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>先算（A、B 上线后 − 上线前）−（C、D 上线后 − 上线前），并确保两边采用同一指标、同样的时间窗口、同样的数据纳入规则。检查至少包括：看上线前足够长的多期数据，判断两组在政策前是否已有不同趋势；排查同期的其他冲击、溢出和样本构成变化，例如 C、D 是否使用了同一支付通道或受相同营销活动影响。若上线前趋势已经不同，平行趋势假设可疑，不能直接把双重差分结果当因果效果；应考虑更干净的对照组、敏感性分析或改变设计。即使上线前趋势看似平行，也只是支持性证据，不是证明。</p></div>
+      </details>
+    </li>
+  </ol>
+</section>
+      <section class="references" id="references">
+  <p class="eyebrow">延伸阅读</p>
+  <h2>参考来源</h2>
+  <p class="source-note">正文里的数字方括号对应下表。优先选用原始论文、官方资料或可追溯的一手报道。</p>
+  <ol><li id="ref-1"><a href="https://davidcard.berkeley.edu/papers/njmin-aer.pdf" target="_blank" rel="noopener noreferrer">David Card &amp; Alan B. Krueger, “Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania”, American Economic Review 84(4): 772–793 (1994)</a> <span class="source-kind">论文</span></li><li id="ref-2"><a href="https://mixtape.scunning.com/09-difference_in_differences" target="_blank" rel="noopener noreferrer">Scott Cunningham, “Difference-in-Differences Fundamentals”, Causal Inference: The Remix, chapter 9 (online book, accessed 2026)</a> <span class="source-kind">书籍</span></li><li id="ref-3"><a href="https://arxiv.org/abs/2201.01194" target="_blank" rel="noopener noreferrer">Jonathan Roth, Pedro H. C. Sant’Anna, Alyssa Bilinski &amp; John Poe, “What’s Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature”, Journal of Econometrics 235(2): 2218–2244 (2023)</a> <span class="source-kind">论文</span></li></ol>
+</section>
+      <nav class="bottom-nav" aria-label="前后篇导航"><a class="bottom-nav-card" href="2026-12-25.html" rel="prev"><span class="adj-dir">← 前一篇</span><strong>流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</strong></a><span class="bottom-nav-card bottom-nav-empty align-right">前方是新的边界</span></nav>
+      <footer class="site-foot">
+        <span>近界 · 在已知与未知之间，搭一小段脚手架。</span>
+        <a href="history.html">查看全部历史 →</a>
+      </footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>
