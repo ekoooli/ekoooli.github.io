@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="一场用 15 个人、18 个指标做出来的“巧克力减肥”新闻，展示了多重比较怎样把噪声包装成发现。为什么单次 5% 的误报，会在反复尝试后变成大概率事件？">
+  <meta property="og:title" content="18 个指标，15 个人：多重比较如何把噪声包装成发现">
+  <meta property="og:description" content="一场用 15 个人、18 个指标做出来的“巧克力减肥”新闻，展示了多重比较怎样把噪声包装成发现。为什么单次 5% 的误报，会在反复尝试后变成大概率事件？">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://blog.crayon.homes/personal/near-edge/2026-12-27.html">
+  <link rel="canonical" href="http://blog.crayon.homes/personal/near-edge/2026-12-27.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="近界" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <title>18 个指标，15 个人：多重比较如何把噪声包装成发现 · 近界</title>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="layout">
+  <aside class="side" aria-label="站点导航">
+  <a class="brand" href="index.html" aria-label="近界首页">
+    <span class="brand-mark" aria-hidden="true">近</span>
+    <span><strong>近界</strong><small>每天越过一小步认知边界</small></span>
+  </a>
+  <p class="side-date">2026-12-27 · 第 005 期</p>
+  <nav class="adjacent" aria-label="前后篇">
+    <a class="adj-link" href="2026-12-26.html" rel="prev"><span class="adj-dir">← 前一篇</span><span>涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”</span></a>
+    <span class="adj-link adj-empty"><span class="adj-dir">后一篇 →</span><span>前方是新的边界</span></span>
+  </nav>
+  <section class="recent-block">
+    <h4>最近文章</h4>
+    <ul class="recent-list"><li><a class="cur" aria-current="page" href="2026-12-27.html"><span class="recent-date">12-27</span><span class="recent-title">18 个指标，15 个人：多重比较如何把噪声包装成发现</span></a></li>
+<li><a href="2026-12-26.html"><span class="recent-date">12-26</span><span class="recent-title">涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”</span></a></li>
+<li><a href="2026-12-25.html"><span class="recent-date">12-25</span><span class="recent-title">流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</span></a></li>
+<li><a href="2026-12-24.html"><span class="recent-date">12-24</span><span class="recent-title">控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</span></a></li>
+<li><a href="2026-12-23.html"><span class="recent-date">12-23</span><span class="recent-title">当指标成为目标：为什么越认真优化，数字越可能背叛你</span></a></li></ul>
+    <a class="all-link" href="history.html">全部历史 · 5 篇 <span>→</span></a>
+  </section>
+  <section class="toc-block">
+  <h4>本文目录</h4>
+  <nav aria-label="本文目录"><ul><li><a href="#_1">最漂亮的那一版</a></li>
+<li><a href="#_2">一场用巧克力演的“成功”</a></li>
+<li><a href="#5">5% 是怎么滚成一串误报的</a></li>
+<li><a href="#_3">不只是一张指标表</a></li>
+<li><a href="#_4">把防护做在看见数据之前</a></li>
+<li><a href="#_5">边界：校正不是万灵药</a></li></ul></nav>
+</section>
+</aside>
+  <main id="content">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow">第 005 期 · 2026 年 12 月 27 日</p>
+        <h1>18 个指标，15 个人：多重比较如何把噪声包装成发现</h1>
+        <p class="deck">一场用 15 个人、18 个指标做出来的“巧克力减肥”新闻，展示了多重比较怎样把噪声包装成发现。为什么单次 5% 的误报，会在反复尝试后变成大概率事件？</p>
+        <div class="meta" aria-label="文章信息">
+          <span>阅读约 15 分钟</span>
+          <span title="难度 3/5">难度 <span class="dots">●●●○○</span> 适中</span>
+          <span>约 2,853 字</span>
+        </div>
+      </header>
+      <div class="prose">
+        <h2 id="_1">最漂亮的那一版</h2>
+<p>假设团队为新手引导页做了一轮优化。十二种按钮和文案组合，每版跑两周。会后有人汇报：第七版把点击率抬高了 12%，p=0.04；其他版本“未达显著”。听起来，答案已经出现，接下来只要全量发布。</p>
+<p>先别急。假如这十二版其实完全等效，每一版都只是跟同一批用户里不同的小样本碰运气。按 0.05 的阈值，单次比较仍有 5% 的概率报出“显著”；十二个互不相关的这种比较里，至少一次报出来的概率是多少？只要会算指数，就能看到这远不像“小概率事件”。而团队还看了不止点击率：停留时长、次日留存、各城市、新旧用户……每多看一个切片，就等于多买一张可能中奖的彩票。</p>
+<p>这就是<strong>多重比较</strong>问题：同一个问题被反复检验后，“至少有一个显著”本身不再罕见；此时把被选中的那个结果拿出来，当成一次事先计划好的验证，会高估证据。<strong>假阳性</strong>，指真实情况是没有效应，检验却报告显著；它正是在这些反复尝试里被大量制造出来的。</p>
+<p>这并不要求每个尝试者都在作弊。很多假发现来自一连串看似合理的决定：换个指标看看、多招几个人、排除一个“异常值”；最终只把通过的那条路写进报告。</p>
+<h2 id="_2">一场用巧克力演的“成功”</h2>
+<p>2015 年，科学记者 John Bohannon 在 io9 写下一篇后来广为传播的自述：他和一个德国电视纪录片团队故意做了一次“钓鱼式”营养试验，想看看劣质研究如何变成全球新闻。他们招募 16 名志愿者，随机分入低碳水饮食、低碳水加每天一块黑巧克力、以及不作特别改变的三组；最终分析时有 15 人。<a href="#ref-1">1</a></p>
+<p>他们量了 18 个指标，包括体重、胆固醇、钠、血蛋白、睡眠质量和幸福感等。结果是：吃巧克力那组比只做低碳水的那组，体重下降约快 10%；此外还有胆固醇和幸福感方面的差异。作者说，这些数字来自真实测量，并非凭空编造。研究后来被低门槛期刊接收，再被媒体写成“巧克力帮助减肥”，传遍了多个国家。<a href="#ref-1">1</a></p>
+<p>但 John 自己的结论是：这些结果没有解释价值。样本只有 15 人，分组后的年龄、性别和生活习惯没有认真平衡，饮食、激素周期等影响因素也没排除；更关键的是，他们并不是先问“巧克力是否影响某一项指标”，而是测了一串指标，再挑出最好看的故事。18 项测量从 15 个人身上来，按他文章的简化计算，假如每项都没真效应且互相独立，至少一项 p&lt;0.05 的概率约 60%。<a href="#ref-1">1</a></p>
+<p>60% 只是示意，统计上的账要仔细算。真实指标彼此相关，不能把 18 直接当 18 次独立抽签；“测得多就必然有一个显著”也不是数学定律。真正可靠的是：测得多会制造更多的偶然显著；而“先看过所有结果、再选一个来讲”，会让那一个的显著性完全变味。</p>
+<h2 id="5">5% 是怎么滚成一串误报的</h2>
+<p>统计检验通常设一个“没有差异”的原假设。<strong>p 值</strong>回答的是：在原假设成立、模型条件也满足的前提下，观测到至少和当前数据一样极端的结果的概率。它不是“结论为假的概率”，也不是“结果纯属运气的概率”。阈值取 0.05，只是人为设定的一条判定线；在无效应时，它会放过 5% 的检验。<a href="#ref-2">2</a></p>
+<p>如果各次检验真相互独立，那么一次不误报的概率是 0.95，两次都不误报是 <code>0.95 × 0.95</code>，二十次全都不误报是 <code>0.95^20 ≈ 0.36</code>。因此，二十次里至少冒出一个 p&lt;0.05 的概率是 <code>1 − 0.36 = 0.64</code>，约 64%。<a href="#ref-2">2</a> 每次只 5%，为什么放在一起这么高？因为“至少一个”累积了二十次机会。你并没有找到二十个真效果，只是更可能捡到一张误报的票。</p>
+<p>一种直接的对策是 <strong>Bonferroni 校正</strong>：同时检验 20 次，就把每次的判定阈值从 0.05 收到 0.05/20=0.0025；更一般地，检验 k 次就用 α/k。这样能保证整组检验的假阳性率不会超过设定的上限。它不要求各次检验独立，代价是偏保守，尤其在指标高度相关时，可能把真实效应也挡在门外；此时可以采用更细致的方法，但仍要依赖假设和设计。<a href="#ref-2">2</a></p>
+<p>指标间的相关性也确实提醒我们：不能看到“我看了 20 个结果”就机械地按 20 次独立随机事件来宣判。但无论用哪种算法，边界都清楚：如果你等结果出来才决定哪个指标是主角，普通的 p 值就不能替这个选择负责。</p>
+<h2 id="_3">不只是一张指标表</h2>
+<p>最容易被忽略的多重比较，其实发生在那些没有写进最终报告的流程里。数据收集到一半觉得样本不够，再多招几个人；发现两个极端值，删掉后曲线“更干净”；主指标不显著，换一个符合直觉的，恰好显著；先按城市分组看，哪组有效就重点汇报那组。这些动作常常不是明知故犯，而是在一次次合情合理的微调里发生。</p>
+<p>Simmons、Nelson 和 Simonsohn 在 2011 年的论文里把这种空间称为<strong>研究者自由度</strong>：从何时停止收集数据、选择哪些变量和协变量、排除哪些观测，到如何处理极端案例，分析路径多到足以让一个并不存在的效应“变显著”。他们用计算机模拟和实际实验展示了这种不公开的灵活性如何抬高假发现率，并主张至少把关键的收集与分析决定做成透明规则。<a href="#ref-3">3</a> 每一次单独的选择都可能有理由；问题在于这些选择在同一个数据集上被反复尝试，然后只有得到显著结果的那条路走到了论文或周报里。</p>
+<p>换个产业看，物理学家对这种麻烦有一个精确名字：<strong>look-elsewhere effect</strong>，可以译成“到处找效应”。高能物理搜索新粒子时，会在一个可能的质量区间里到处找局部事件堆叠。某个质量点上的局部信号可能很罕见，但若整个搜索区间本来就可能到处出现随机涨落，那么“这里出现一次罕见堆叠”就没那么罕见了。Gross 和 Vitells 因此要计算 trial factor：同一件事在固定点发生的概率，与在整个范围内某处发生的概率之比，用来把局部显著性换成全局显著性。<a href="#ref-4">4</a></p>
+<p>哪里像？两者都在说“你看到的不只是一个数字，还包括你获得了多少次尝试机会”；只报局部罕见，等于隐去搜索空间。哪里不像？物理学家通常能明确写出区间、背景模型和检验次数，虽然计算并不轻松；产品团队看的则是彼此相关、口径还能改动的点击、留存、会话时长，事后可能连“到底试了多少个分析”都说不清。所以系统工程不能只靠表格里的校正，还得靠事先约定和事后公开。</p>
+<h2 id="_4">把防护做在看见数据之前</h2>
+<p>既然保护来自“这个检验在结果出现前就定了”，最有效的第一招是<strong>预注册</strong>：把主指标、分析对象、样本窗口、停止条件和主要比较写下来，最好在团队里留下带时间戳的记录。预注册不保证结果一定正确，也不阻止事后探索，它只是把“我本来就要检验这个”与“我在数据里找到了最顺眼的这一块”分开。</p>
+<p>第二招是把探索和确认分开。探索阶段可以试遍一切：找线索、读日志、看图、乱翻分组，这些都该被鼓励。但一旦要拿某个发现做决策，就换一批没被用来看过、也不会在过程中反复瞄的独立数据；如果验证集也被用来选版本，它就已经退化成另一个训练集。第三招是在必须看很多个指标或分组时，预先做多重比较校正，并且把真正重要的单一指标的效应大小和区间单独报告。Bonferroni 控制“至少错一个”；如果目标是许多可能真效果里少混几个假的，还有控制假发现率的一类方法，但它们都只是统计账，不是免检章。<a href="#ref-2">2</a></p>
+<p>最后一招听起来最老土：<strong>把失败也留下</strong>。报告试过多少版、哪些指标不显著、哪次分析本来以为会成立却落空；用新时段或新样本复验那些留下来的亮点。你可能仍会遇到“偶然显著”，但不会只剩一个挑选后的冠军站在台上。</p>
+<h2 id="_5">边界：校正不是万灵药</h2>
+<p>更麻烦的是，多重比较校正只能修正你知道并如实写下的比较次数。若指标、分组和停止规则都在看见数据后一路改过，你连有效的检验总数都说不清，公式也无从校正。</p>
+<p>多重比较校正不能修复混杂、选择偏差、错的测量，也救不了不稳定的指标。即便只测一个事先定好的指标，p=0.04 也不等于清白：误报可能发生，模型假设可能不成立，效应量也可能小到不值得行动。相反，一个真有效果也可能因为校正而变成“不显著”，尤其是样本小、效应弱的时候；Bonferroni 在相关指标上偏保守，很可能把机会也一起砍掉。校正只是承认自己看过多少条路，并不能证明哪条路通向因果。<a href="#ref-2">2</a></p>
+<p>对 AI 评测，这件事尤其具体。拿同一套 benchmark 反复改 prompt、挑分数最高的版本，再把它称为“测试集表现”，和用同一份试卷反复背答案没有本质区别。更稳的做法是：开发集用于试错，封存集只用于一次确认，结论还要在题目重新生成或新的时间段上复现。p 值没有变，变的是你是不是又做了一次选美；而测试集最大的价值，正是让选择无法在那里发生。</p>
+<p>多重比较并不说“所有显著都是假的”，它说的是：<strong>在没有说明你试了多少次之前，一个孤零零的显著数字几乎不能独当一面。</strong> 最好的防线不是事后拿计算器追认，而是把问题的边界、看过的地方和失败的尝试一起摊在桌上。你不能控制幸运什么时候来；你能控制的，是不让整场报告只留下最幸运的那一页。</p>
+      </div>
+      <section class="quiz" id="check">
+  <p class="eyebrow">理解检验</p>
+  <h2>先回答，再看答案</h2>
+  <p class="quiz-intro">合上文章，用自己的话回答这三个问题。能解释“为什么”，比记住术语更重要。</p>
+  <ol class="questions">
+    <li>
+      <details>
+        <summary><span class="q-number">01</span><span>如果 20 个原假设都为真、20 次检验彼此独立，每次都用 p&lt;0.05 判为显著，至少出现一次显著结果的概率是多少？这个算式在哪些情形下不能直接套用？</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>1 − 0.95^20 ≈ 0.64。每次检验在没有真实差异时误报的概率是 5%，20 次全都不误报是 0.95^20，所以至少误报一次约 64%。这个算式依赖“每个原假设都为真”和“检验独立”。结果相关时，不能把这 20 次当成 20 次独立抽签；如果其中真有有效应，显著结果里也可能包含真发现。Bonferroni 等校正不要求独立，但它在结果高度相关时往往偏保守。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">02</span><span>一个团队先后试了 12 个着陆页版本，最后选中第 7 版的转化率提升，p=0.04，随后说“这只有 5% 概率会错”。如果只报告这一版，问题在哪里？如果这一版本来就是唯一预定要检验的主指标，又该怎么看？</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>从 12 个版本里挑出最好看的那个再报告，等于用结果做了选择；不能用它未经校正的 p=0.04 当结论。若这 12 次都没有真效果且互相独立，至少看到一个 p&lt;0.05 的概率约为 1−0.95^12≈46%。另外，p=0.04 不等于“有 4% 或 5% 概率结论错误”，它描述的是原假设成立时出现这么极端数据的概率。若只预定检验这一版，0.04 可以作为较弱的证据，但仍要结合效应大小、实验设计和其他偏倚，不能只看阈值。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">03</span><span>你要在 30 个 prompt 版本和 8 个评测指标里选最优，同一套 benchmark 还能反复跑。请设计一个能减少“选中噪声”的评估方案，并说明每一步在防什么。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>先用开发集自由探索，记录所有尝试过的 prompt 和指标，不把探索中的最大分数当结论。选定候选后，在从未参与挑选的封存测试集上，用事先写好的主指标和成功标准只确认一次：这一步防的是把测试集里的随机波动也挑选进去。若仍要同时报告多个假设，应做多重比较校正，例如 Bonferroni 控制至少一次假阳性，或控制假发现率；这防的是预期的假阳性数量。再用新生成的题目或新时间窗口复验：防一次性的幸运结果。最后公开全部尝试与失败结果，避免只展示胜者。即使这样，也只能处理选择造成的假象，不能修复题目泄漏、测量错误或混杂。</p></div>
+      </details>
+    </li>
+  </ol>
+</section>
+      <section class="references" id="references">
+  <p class="eyebrow">延伸阅读</p>
+  <h2>参考来源</h2>
+  <p class="source-note">正文里的数字方括号对应下表。优先选用原始论文、官方资料或可追溯的一手报道。</p>
+  <ol><li id="ref-1"><a href="https://web.archive.org/web/20151216002219/http://io9.gizmodo.com/i-fooled-millions-into-thinking-chocolate-helps-weight-1707251800" target="_blank" rel="noopener noreferrer">John Bohannon, “I Fooled Millions Into Thinking Chocolate Helps Weight Loss. Here’s How.”, io9, May 27, 2015 (archived December 16, 2015)</a> <span class="source-kind">分析 / 报道</span></li><li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2548561/" target="_blank" rel="noopener noreferrer">J. Martin Bland &amp; Douglas G. Altman, “Multiple significance tests: the Bonferroni method”, BMJ 310(6973): 170 (1995)</a> <span class="source-kind">论文</span></li><li id="ref-3"><a href="https://pubmed.ncbi.nlm.nih.gov/22006061/" target="_blank" rel="noopener noreferrer">Joseph P. Simmons, Leif D. Nelson &amp; Uri Simonsohn, “False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant”, Psychological Science 22(11): 1359–1366 (2011)</a> <span class="source-kind">论文</span></li><li id="ref-4"><a href="https://arxiv.org/abs/1005.1891" target="_blank" rel="noopener noreferrer">Eilam Gross &amp; Ofer Vitells, “Trial factors for the look elsewhere effect in high energy physics”, The European Physical Journal C 70: 525–530 (2010)</a> <span class="source-kind">论文</span></li></ol>
+</section>
+      <nav class="bottom-nav" aria-label="前后篇导航"><a class="bottom-nav-card" href="2026-12-26.html" rel="prev"><span class="adj-dir">← 前一篇</span><strong>涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”</strong></a><span class="bottom-nav-card bottom-nav-empty align-right">前方是新的边界</span></nav>
+      <footer class="site-foot">
+        <span>近界 · 在已知与未知之间，搭一小段脚手架。</span>
+        <a href="history.html">查看全部历史 →</a>
+      </footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>
