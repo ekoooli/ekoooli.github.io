@@ -1,6 +1,12 @@
 {
   "issues": [
     {
+      "date": "2026-12-27",
+      "title": "4.8GB 小模型能在笔电跑 Agent，Claude 却被指偷偷删掉训练集序列",
+      "words": 6457,
+      "url": "2026-12-27.html"
+    },
+    {
       "date": "2026-12-26",
       "title": "同规模开源 Flash 从 30 分涨到 41 分，Kimi 的低价要算上 3.4 倍输出 token",
       "words": 6500,
