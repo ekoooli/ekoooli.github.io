@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="一项灵敏度 90%、假阳性率 9% 的乳腺筛查，在患病率 1% 的人群里，阳性者约九成并没有病。检测结果有多可信，不只看它准不准，还看它在检测之前的基础概率有多高。">
+  <meta property="og:title" content="十个阳性，九个虚惊：基率如何改写一项检测的含金量">
+  <meta property="og:description" content="一项灵敏度 90%、假阳性率 9% 的乳腺筛查，在患病率 1% 的人群里，阳性者约九成并没有病。检测结果有多可信，不只看它准不准，还看它在检测之前的基础概率有多高。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="http://blog.crayon.homes/personal/near-edge/2026-12-28.html">
+  <link rel="canonical" href="http://blog.crayon.homes/personal/near-edge/2026-12-28.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="近界" href="feed.xml">
+  <link rel="stylesheet" href="style.css">
+  <title>十个阳性，九个虚惊：基率如何改写一项检测的含金量 · 近界</title>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<div class="layout">
+  <aside class="side" aria-label="站点导航">
+  <a class="brand" href="index.html" aria-label="近界首页">
+    <span class="brand-mark" aria-hidden="true">近</span>
+    <span><strong>近界</strong><small>每天越过一小步认知边界</small></span>
+  </a>
+  <p class="side-date">2026-12-28 · 第 006 期</p>
+  <nav class="adjacent" aria-label="前后篇">
+    <a class="adj-link" href="2026-12-27.html" rel="prev"><span class="adj-dir">← 前一篇</span><span>18 个指标，15 个人：多重比较如何把噪声包装成发现</span></a>
+    <span class="adj-link adj-empty"><span class="adj-dir">后一篇 →</span><span>前方是新的边界</span></span>
+  </nav>
+  <section class="recent-block">
+    <h4>最近文章</h4>
+    <ul class="recent-list"><li><a class="cur" aria-current="page" href="2026-12-28.html"><span class="recent-date">12-28</span><span class="recent-title">十个阳性，九个虚惊：基率如何改写一项检测的含金量</span></a></li>
+<li><a href="2026-12-27.html"><span class="recent-date">12-27</span><span class="recent-title">18 个指标，15 个人：多重比较如何把噪声包装成发现</span></a></li>
+<li><a href="2026-12-26.html"><span class="recent-date">12-26</span><span class="recent-title">涨了最低工资，快餐店却没少招人？双重差分怎样补上“本来会怎样”</span></a></li>
+<li><a href="2026-12-25.html"><span class="recent-date">12-25</span><span class="recent-title">流感疫苗也能“防创伤”？阴性对照如何找出数据里的假保护</span></a></li>
+<li><a href="2026-12-24.html"><span class="recent-date">12-24</span><span class="recent-title">控制住它，关系反而出现：碰撞偏倚如何把无关的两件事绑在一起</span></a></li>
+<li><a href="2026-12-23.html"><span class="recent-date">12-23</span><span class="recent-title">当指标成为目标：为什么越认真优化，数字越可能背叛你</span></a></li></ul>
+    <a class="all-link" href="history.html">全部历史 · 6 篇 <span>→</span></a>
+  </section>
+  <section class="toc-block">
+  <h4>本文目录</h4>
+  <nav aria-label="本文目录"><ul><li><a href="#_1">九条假警报，一条真欺诈？</a></li>
+<li><a href="#160">160 位妇科医生的答案</a></li>
+<li><a href="#9-89">9 个真阳性，为什么会被 89 个假阳性淹没</a></li>
+<li><a href="#_2">把同一个分母搬到漏洞扫描器上</a></li>
+<li><a href="#_3">把阳性变得更有分量</a></li>
+<li><a href="#_4">基率不是一句话，它是随时会动的分母</a></li></ul></nav>
+</section>
+</aside>
+  <main id="content">
+    <article class="article">
+      <header class="article-head">
+        <p class="eyebrow">第 006 期 · 2026 年 12 月 28 日</p>
+        <h1>十个阳性，九个虚惊：基率如何改写一项检测的含金量</h1>
+        <p class="deck">一项灵敏度 90%、假阳性率 9% 的乳腺筛查，在患病率 1% 的人群里，阳性者约九成并没有病。检测结果有多可信，不只看它准不准，还看它在检测之前的基础概率有多高。</p>
+        <div class="meta" aria-label="文章信息">
+          <span>阅读约 15 分钟</span>
+          <span title="难度 3/5">难度 <span class="dots">●●●○○</span> 适中</span>
+          <span>约 2,831 字</span>
+        </div>
+      </header>
+      <div class="prose">
+        <h2 id="_1">九条假警报，一条真欺诈？</h2>
+<p>设想你给交易风控做模型。上线后，值班同学汇报：昨天弹了 100 条高风险警报，最后只确认了 1 笔欺诈。评审会上有人皱眉：“召回率明明有 95%，为什么全是误报？”这两个说法可能同样准确。模型可以把绝大多数真实欺诈抓出来；而它看到的绝大多数警报，也可能是正常交易。</p>
+<p>很多人会本能地做一道除法：检出率 95%，那警报为真的概率也该接近 95% 吧？但“在欺诈里抓到了多少”和“在警报里抓到了多少”不是同一回事。中间还差一个容易被省略的分母：<strong>在检测之前，这件事本来有多常见</strong>。这个基础发生率，原本的患病率或事件率，也叫<strong>基率</strong>。</p>
+<p>同样的问题在医学筛查里出现得更早，也更清楚。上一期说的是“反复试很多次，会积累出假阳性”；这一期换一个角度：<strong>即使只做一次检测，基率很低时，一个阳性也可能主要来自误报。</strong> 这不是两个结论互相矛盾，而是同一种分母意识的两个面。</p>
+<h2 id="160">160 位妇科医生的答案</h2>
+<p>Gigerenzer 等人在 2007 年的综述里记录了一次培训中的提问。160 位妇科医生收到这样一组筛查信息：某地区女性乳腺癌的患病率是 1%；如果一位女性患病，她筛查阳性的概率是 90%；如果她没患病，仍出现阳性的概率是 9%。一位女性筛查阳性，她真正患病的概率最接近多少？选项有 81%、90%、50% 和 1%。<a href="#ref-1">1</a></p>
+<p>正确答案不是接近九成，而是<strong>约一成</strong>。文章报告，培训前多数受训医生严重高估，常见回答是 81% 或 90%；他们并不是不会算数，而是被条件概率的表述带偏了。同一组信息改写成“1,000 位女性中，10 位患病；其中 9 位阳性；990 位未患病，其中约 89 位也阳性”之后，87% 的医生选出了正确量级。<a href="#ref-1">1</a></p>
+<p>这不是说这些医生“不会算”。90% 的分母是患病者，9% 的分母是未患病者，问题问的却是阳性者；三个分母不一样，概率写法又不会把分母有多大摆在眼前。自然频数把 1,000 这个共同分母摊开，同一组数字就突然有了可数的形状。综述还提到，Casscells 等人在 1978 年的研究中已发现，只有 18% 的医生和医务人员能从这类概率信息中正确推出阳性预测值。<a href="#ref-1">1</a></p>
+<p>这组数字是该文用于检查理解的假设场景，不是给某个人的诊断，也不直接决定一项筛查政策。但它像一面镜子：连天天接触检测结果的人，如果脑子里没有“这个人群本身有多大概率得病”，也会把检测的准确程度放错位置。</p>
+<h2 id="9-89">9 个真阳性，为什么会被 89 个假阳性淹没</h2>
+<p>把 1,000 人摊开，算术很朴素。</p>
+<p>1,000 人中先按 1% 的基率，约 10 位患病。对这 10 位，90% 的灵敏度意味着约 9 位检出阳性，还剩 1 位被漏掉。其余 990 位没有患病，但 9% 的假阳性率意味着约 990×0.09≈89 位也会拿到阳性。于是所有阳性约 98 位，其中真正有病的只有 9 位，比例为 9÷98≈9.2%。<strong>约十个阳性里，九个是虚惊。</strong></p>
+<p>这里最反直觉的杠杆，是两组人的数量差：有病的人只有 1%，没病的人有 99%。假阳性率哪怕只有 9%，乘上 990 个健康人，也能造出 89 个假警报，几乎盖过全部真警报。<strong>灵敏度</strong>问的是“在病人中，检测找出多少”；<strong>阳性预测值</strong>问的是“在阳性者中，真正有病的占多少”。把条件的方向倒过来，数字就会完全不同。<a href="#ref-2">2</a></p>
+<p>用比例写成公式，若记患病率为 <code>p</code>：</p>
+<p><code>阳性预测值 = (灵敏度×p) ÷ [灵敏度×p + 假阳性率×(1−p)]</code></p>
+<p>代入 <code>p=0.01</code>，就是 <code>0.90×0.01 ÷ (0.90×0.01 + 0.09×0.99)≈9.2%</code>。Altman 和 Bland 在篇幅很短的统计笔记里专门讲过这一点：一项检测的阳性预测值取决于被检测人群的患病率；就算灵敏度和特异度都很高，在患病率很低的地方，阳性预测值也可能很低，而且不能直接套用到另一个患病率的群体。<a href="#ref-2">2</a></p>
+<p>也可以把它看成“先验赔率乘以阳性似然比”。检测前患病的赔率是 <code>1∶99</code>；阳性似然比是患病者中阳性的概率除以未患病者中阳性的概率，即 <code>0.90÷0.09=10</code>。一次阳性把赔率推到 <code>10∶99</code>，换算回概率是 <code>10÷(10+99)≈9.2%</code>；如果第二次独立检测也阳性，再乘 10，变成 <code>100∶99</code>，概率约为 50%。两次阳性确实比一次有分量，但“独立”很关键。<a href="#ref-2">2</a></p>
+<p>顺带说，“准确率”也不救场。这张表里，总体准确率是 <code>(9 个真阳性 + 901 个真阴性) ÷ 1,000＝91%</code>，看起来很高；但如果一个检测永远说“无病”，在基率 1% 的人群里准确率也有 99%，却一个病人也抓不到。总体准确率会被数目庞大的阴性者主导。<a href="#ref-2">2</a></p>
+<h2 id="_2">把同一个分母搬到漏洞扫描器上</h2>
+<p>医学的例子不是特例。假设上万条交易里才有 1 条欺诈，也就是基率万分之一；一个模型能抓住 95% 的欺诈，对正常交易有 1% 的误报率。取 1,000,000 笔交易：其中约 100 笔是欺诈，模型抓到 95 笔；正常交易 999,900 笔，1% 误报就是约 9,999 条假警报。最后警报总数约 10,094 条，真欺诈只占约 <strong>0.94%</strong>。</p>
+<p>95% 的召回率没有说谎。它说的是：在真实欺诈中，模型能抓到九成五。它没有说、也不能推出的，是：在模型拉响的警报中，九成五是欺诈。当正例稀少、负例浩瀚时，再低的假阳性率也可能产生远超真阳性的假警报。你把模型从类别平衡的验证集搬进真实流量里，同一个模型、同一个阈值，阳性预测值却会跟着基率一起掉下去。</p>
+<p>这也解释了为什么漏洞扫描器、设备异常告警和医疗初筛都需要第二套流程：阳性是值得追查的线索，不是最终判决。它也完成了这次跨领域的迁移——医学筛查和风控告警共享同一个分母结构：<strong>一个发生得少的真实事件，被放在大量不会发生的人或交易中反复测。</strong> 但两者也有不像的地方：医学检测面对的是有相对稳定自然史的疾病；欺诈是博弈，攻击者会躲避模型，防守方又会不断封堵旧路径，所以基率随时间漂移，甚至可能被“上次报了却没修”的假警报改变。医学里不同就诊人群的症状和病情轻重也不同，论文里的灵敏度不能直接当成自己人群体上的常数。</p>
+<h2 id="_3">把阳性变得更有分量</h2>
+<p>知道问题在分母，就能看清几种改善办法都不是免费的。</p>
+<p><strong>第一，把测试对象选得更准，即提高基率。</strong> 对高风险人群做筛查，先验从 1% 升到 5% 时，同样 90% 灵敏度、9% 假阳性率下，1,000 人里有 50 人患病、45 人真阳性；950 人无病，约 85.5 人假阳性；PPV 约为 45÷130.5≈34.5%。这好多了，但仍不到一半。代价是：只测高风险者会漏掉低风险者；而且一个检测在不同人群里的灵敏度、假阳性率也可能变化，不能只改一下先验就当成全套解决。</p>
+<p><strong>第二，降低假阳性率。</strong> 若灵敏度仍是 90%，假阳性率从 9% 降到 1%，在 1% 基率下，1,000 人里还是 9 个真阳性，但假阳性从 89 降到约 9.9，PPV 会升到约 48%。代价可能包括提高判定阈值、换更昂贵的检测，或者牺牲灵敏度、漏掉更多真病例。想两头都要，只能靠更好的区分信号，而不是口头宣称“要更准”。</p>
+<p><strong>第三，加一道复核。</strong> 例如第二次独立检测也为阳性。如果两次检测在“患病”和“无病”两群人中可视为条件独立，并且各自的灵敏度与假阳性率都不变，第一次阳性后，第二次阳性可以把阳性预测值推高到约一半；但独立性是强假设，同一块病变、同一套指标测两遍，错误很可能一起重复。复核对时间、费用和漏检的影响也必须算进去。</p>
+<p>所以不能把“阳性预测值高”当成唯一目的：只给极少数人发阳性，当然可能提高阳性中的命中率，但会漏掉大量真的病人或欺诈。Gigerenzer 等人关注的是风险沟通：让医生和公众能看见假阳性的数量与代价。<a href="#ref-1">1</a> 美国国家癌症研究所也把假阳性列为乳腺筛查的已知伤害之一：它会导致焦虑，也可能带来活检等后续操作，本身有成本；过度诊断和过度治疗也在风险清单上，而筛查同样有早发现的收益。<a href="#ref-3">3</a> 算术只是让这些得失能被看见，不是替谁宣布“筛不筛”。</p>
+<h2 id="_4">基率不是一句话，它是随时会动的分母</h2>
+<p>最后还有一层边界：基率并不总是准确已知。把一万笔交易写成“平均 1 笔欺诈”，可能来自一个滞后、漏报、只算已证实案件的标签；一个新骗术刚出现时，旧基率立刻过时。医学的患病率也随年龄、症状、地区、检测场景改变。<strong>同一个检测，在普通人群、门诊人群和已有症状者身上，会得到三个不同的阳性预测值。</strong> 所以你不能从厂商报告里的灵敏度推出自己的警报可信度，得看自己人群、自己数据里的基率。</p>
+<p>反过来，低阳性预测值也不意味着阳性毫无信息。在 1% 基率、灵敏度 90%、假阳性率 9% 的例子里，检测把患病概率从 1% 抬到约 9.2%，已经接近九倍。它不足以直接宣布“你有病”，却足以值得追查、复核或做下一步检查。<strong>基率让一个检测从“精准还是不精准”的笼统印象，变成一句有条件的判断：对谁、在什么先验下、把概率改到多少。</strong></p>
+<p>下一次看到“准确率 95%”“召回率 90%”或“阳性率偏高”，先别只问检测准不准。问它测之前基率是多少，阳性者里有多少是真的，以及下一步要付出什么代价。把 1,000 个人或 1,000,000 笔交易摊开，往往比争论那个百分比更能看清：我们真正验到的，是疾病，还是数量庞大的健康者被误伤。</p>
+<p>所以，看到“准确率”或“阳性率”，还得再问：这是在谁身上、哪个时间窗、用什么阈值测出来的？换一个场景，同一个数字可能对应完全不同的基率。也正因如此，模型上线后要持续监控基率和阳性预测值，而不是只验一次离线准确率。</p>
+      </div>
+      <section class="quiz" id="check">
+  <p class="eyebrow">理解检验</p>
+  <h2>先回答，再看答案</h2>
+  <p class="quiz-intro">合上文章，用自己的话回答这三个问题。能解释“为什么”，比记住术语更重要。</p>
+  <ol class="questions">
+    <li>
+      <details>
+        <summary><span class="q-number">01</span><span>某人群的患病率是 1%，检测对病人的灵敏度是 90%，对无病者的假阳性率是 9%。把 1,000 人代入计算，其中真阳性与假阳性各约多少人？阳性者真正患病的比例约是多少？</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>1,000 人中约 10 人患病，其中 9 人真阳性；其余 990 人无病，约 990×9%≈89 人假阳性。阳性者共约 98 人，所以阳性预测值约为 9/98≈9%，约十分之一。假阳性率虽只有 9%，却作用在人数多得多的无病者上；灵敏度只说明病人中有多少被检出，不说明阳性者中有多少真有病。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">02</span><span>一个欺诈检测模型的召回率是 95%，对正常交易的误报率是 1%。若平均每 10,000 笔交易中只有 1 笔欺诈，收到一条警报时，它是真欺诈的概率大约是多少？</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>可取 1,000,000 笔交易来算：平均有 100 笔欺诈，模型抓到 95 笔；剩余 999,900 笔正常交易，按 1% 误报约有 9,999 条假警报。所有警报约 10,094 条，其中真欺诈 95 条，比例约 95/10,094≈0.94%，不到 1%。召回率 95% 是在真实欺诈中的检出比例，不是警报为真的概率。实际欺诈率改变时，这个比例也会随之改变。</p></div>
+      </details>
+    </li><li>
+      <details>
+        <summary><span class="q-number">03</span><span>某筛查在患病率 1% 的人群中，灵敏度 90%、假阳性率 9%，阳性预测值约 9%。若把同样的检测用于患病率 5% 的高风险人群，阳性预测值约变成多少？再提出一种降低阳性者中误报占比的办法，并说明代价或假设。</span></summary>
+        <div class="answer"><strong>答案要点</strong><p>1,000 名高风险者中约 50 人患病，45 人真阳性；950 人无病，约 85.5 人假阳性。阳性预测值约为 45/(45+85.5)≈34.5%。一种办法是只在高风险人群中筛查，用更高的先验概率改善 PPV，代价是低风险人群可能被漏掉，而且检测在该人群中的灵敏度和假阳性率未必不变。另一种是加做条件独立的复核：若两次检测都为阳性、每次的阳性似然比都是 10，则两次阳性后的患病概率约为 50%，但独立性未必成立，也会增加费用、延迟和漏检。</p></div>
+      </details>
+    </li>
+  </ol>
+</section>
+      <section class="references" id="references">
+  <p class="eyebrow">延伸阅读</p>
+  <h2>参考来源</h2>
+  <p class="source-note">正文里的数字方括号对应下表。优先选用原始论文、官方资料或可追溯的一手报道。</p>
+  <ol><li id="ref-1"><a href="https://kops.uni-konstanz.de/server/api/core/bitstreams/faa74b7c-5f6e-4abe-b6f9-d980100c9c1f/content" target="_blank" rel="noopener noreferrer">Gerd Gigerenzer, Wolfgang Gaissmaier, Elke Kurz-Milcke, Lisa M. Schwartz &amp; Steven Woloshin, “Helping Doctors and Patients Make Sense of Health Statistics”, Psychological Science in the Public Interest 8(2): 53–96 (2007)</a> <span class="source-kind">论文</span></li><li id="ref-2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2540558/" target="_blank" rel="noopener noreferrer">Douglas G. Altman &amp; J. Martin Bland, “Diagnostic tests 2: predictive values”, BMJ 309(6947): 102 (1994)</a> <span class="source-kind">论文</span></li><li id="ref-3"><a href="https://www.cancer.gov/types/breast/screening" target="_blank" rel="noopener noreferrer">National Cancer Institute, “Screening for Breast Cancer” (updated December 2, 2025)</a> <span class="source-kind">官方资料</span></li></ol>
+</section>
+      <nav class="bottom-nav" aria-label="前后篇导航"><a class="bottom-nav-card" href="2026-12-27.html" rel="prev"><span class="adj-dir">← 前一篇</span><strong>18 个指标，15 个人：多重比较如何把噪声包装成发现</strong></a><span class="bottom-nav-card bottom-nav-empty align-right">前方是新的边界</span></nav>
+      <footer class="site-foot">
+        <span>近界 · 在已知与未知之间，搭一小段脚手架。</span>
+        <a href="history.html">查看全部历史 →</a>
+      </footer>
+    </article>
+  </main>
+</div>
+</body>
+</html>
