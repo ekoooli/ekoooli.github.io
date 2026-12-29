@@ -1,6 +1,12 @@
 {
   "issues": [
     {
+      "date": "2026-12-29",
+      "title": "Claude Desktop 被逆向出 Umber Finch 设备检查；4B 开源模型循环四次冲到 AIME 94.6",
+      "words": 6469,
+      "url": "2026-12-29.html"
+    },
+    {
       "date": "2026-12-28",
       "title": "17 个 Agent 自己办婚礼，还训出“女儿”模型；Gemini 给密码分析上锁",
       "words": 6480,

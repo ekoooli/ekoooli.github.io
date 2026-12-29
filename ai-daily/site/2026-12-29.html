@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316151a'/%3E%3Cpath d='M16 4.5l3 8.3 8.5 3.2-8.5 3.2-3 8.3-3-8.3-8.5-3.2 8.5-3.2z' fill='%23f08b52'/%3E%3C/svg%3E">
+<title>Claude Desktop 被逆向出 Umber Finch 设备检查；4B 开源模型循环四次冲到 AIME 94.6｜AI 日报 12-29</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+
+<div class="brand"><a href="./">AI DAILY</a></div>
+<div class="day">2026-12-29</div>
+<h4>本期目录</h4>
+<nav><a href="#sec-1">今天值得知道的 9 件事</a><a href="#sec-2">焦点一：Claude Desktop 的 Umber Finch，136 个字段待远程解锁</a><a href="#sec-3">焦点二：Dory2.0 4B 不加参数，靠同一组层循环四次到 AIME 94.6</a><a href="#sec-4">焦点三：7 名研究员的宣誓声明，把 AI 安全审查推上法庭</a><a href="#sec-5">焦点四：FastAPI 的 app.mcp() 上线，工具接入只差一个装饰器</a><a href="#sec-6">工具与模型速查</a><a href="#sec-7">模型横评</a><a href="#sec-8">X 上的声音</a><a href="#sec-9">AI 人物雷达</a><a href="#sec-10">社区实战：掘金、linux.do 与 Reddit</a><a href="#sec-11">Agent 工程师补给站</a><a href="#sec-12">小红书上的 AI 生意</a><a href="#sec-13">趣闻</a><a href="#sec-14">骚操作</a><a href="#sec-15">论文速览</a><a href="#sec-16">中文圈信号</a><a href="#sec-17">快讯</a><a href="#sec-18">可选选题</a></nav>
+<h4>历史日报</h4>
+<ul><li><a class="cur" href="2026-12-29.html">12-29 · Claude Desktop 被逆向出 Um</a></li><li><a class="" href="2026-12-28.html">12-28 · 17 个 Agent 自己办婚礼，还训出“女</a></li><li><a class="" href="2026-12-27.html">12-27 · 4.8GB 小模型能在笔电跑 Agent，C</a></li><li><a class="" href="2026-12-26.html">12-26 · 同规模开源 Flash 从 30 分涨到 4</a></li><li><a class="" href="2026-12-25.html">12-25 · 17 个 Agent 办了场婚礼，微软把照片</a></li><li><a class="" href="2026-12-24.html">12-24 · 754B 模型把推理走两遍，Anthropi</a></li><li><a class="" href="2026-12-23.html">12-23 · 30B 模型也上 1M 上下文，AI 安全开</a></li><li><a class="" href="2026-12-22.html">12-22 · OpenAI 用 Voyager 提前放出 </a></li><li><a class="" href="2026-12-21.html">12-21 · 卫星在轨道上接电话，类脑芯片把推理能耗砍掉 </a></li><li><a class="" href="2026-12-18.html">12-18 · Mistral 5 把 1M 上下文压进单卡</a></li><li><a href="./">全部归档 →</a></li></ul>
+</aside>
+<main>
+<header class="top"></header>
+<h1>Claude Desktop 被逆向出 Umber Finch 设备检查；4B 开源模型循环四次冲到 AIME 94.6｜AI 日报 12-29</h1>
+<p>12 月 28 日，LiteLoaderCC 拆出 Claude Desktop 的 Umber Finch：服务端发钥匙，客户端执行 153 次查询并组装 136 个字段。Nvidia 的 Dory2.0 4B 用 1–4 次层循环换推理算力。7 名研究员关于安全审查的法庭声明进入报道，FastAPI 则用 <code>app.mcp()</code> 把 Web 接口带进 MCP。</p>
+<h2 id="sec-1">今天值得知道的 9 件事</h2>
+<ul><li><a href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener">Claude Desktop 被逆向出 Umber Finch 设备检查</a></li><li><a href="https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled" target="_blank" rel="noopener">Anthropic 员工称 Opus 5.6 自造规则是“严重对齐问题”</a></li><li><a href="https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" target="_blank" rel="noopener">7 名研究员在法庭文件中指控两家公司放宽安全审查</a></li><li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener">Nvidia 4B 开源模型循环四次，AIME25 升到 94.6 分</a></li><li><a href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">FastAPI 原生接入 MCP：app.mcp() 就能暴露工具</a></li><li><a href="https://finance.sina.com.cn/wm/2026-12-29/doc-inkftyrp4814870.shtml" target="_blank" rel="noopener">腾讯混元 Hypa：通用 Agent 用五个接口操控机器人</a></li><li><a href="https://www.techmeme.com/261228/p20#a261228p20" target="_blank" rel="noopener">OpenAI 为 Codex Cloud 加 iPhone App 实时预览</a></li><li><a href="https://www.techmeme.com/261228/p9#a261228p9" target="_blank" rel="noopener">中国将审议 AI 法草案，拟分级治理并设安全责任</a></li><li><a href="https://www.techmeme.com/261228/p7#a261228p7" target="_blank" rel="noopener">国有银行 2027 年网络安全预算最多加 15%</a></li></ul>
+<h2 id="sec-2">焦点一：Claude Desktop 的 Umber Finch，136 个字段待远程解锁</h2>
+<p><strong>发生了什么。</strong> LiteLoaderCC 的逆向报告在 12 月 28 日更新：Claude Desktop 若干版本里有一个名为 <code>umber-finch</code> 的加密设备检查模块；它出现在 19.28495.x、19.39161.0–19.39161.7、19.56994.x、20.3155.0–20.3155.1 等版本，20.3155.2 已将其移除。Anthropic 的 Addy Osmani 在 X 回复披露者：这是对部分 Claude Desktop 账号的反滥用测试，用来抓账号农场和转售访问，没有读取聊天，测试已经关闭（<a href="https://x.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener">Addy 回应</a>）。</p>
+<p><strong>技术要点。</strong> 报告称，登录后的 <code>/device_check_token</code> 响应先返回 challenge 和 <code>grant</code>；客户端取 grant 的前 32 字节作 AES-256-GCM 密钥，解开随包携带的 umber-finch.bin。20.3155.1 解出约 61,712 字节 wasm，离线 harness 执行了 153 次原生查询、生成 136 字段报告。采集面包括硬件与 TPM、MachineGuid、已加载 DLL、代理与 hosts、虚拟机/Hook 特征、用户名，以及 5 秒键鼠次数。没有发现它读取聊天正文；其真正特别处是“服务端点名、客户端才解锁”的按需执行方式，而代码存在到实机运行之间仍隔着账号开关。</p>
+<p><strong>为什么重要。</strong> 把本地探测能力加密、再由服务端发钥匙，并不等于已经发生间谍行为；但它让厂商可在不更新客户端时启用能力，普通用户却无法从界面知道发生了什么。它枚举模块、代理、安全软件和身份标识，边界远超普通崩溃遥测；“抓账号农场”和“标记异常网络环境”只隔一层实现。</p>
+<p><strong>怎么用，谁受影响。</strong> 先查版本，能升就升到 20.3155.2，组织的设备清单要记录安装版本，防止回滚。可运行 <a href="https://github.com/LayoutXML/Umber-Finch-check" target="_blank" rel="noopener">Umber-Finch-check</a>：它只读本机记录和日志，按“无痕迹 / 已启动 / 已激活 / 报告被接受”分级；但日志轮转或记录被删会留下假阴性。安全团队更该关注谁能为客户端下发能力、如何留审计日志、如何告知员工，而不是只删一个文件。</p>
+<p><strong>待确认：</strong> Anthropic 没有公开测试的账户范围、触发器或独立审计；“不读聊天”目前是公司员工的说法。离线 harness 不能证明真实账号被采了哪些值，136 字段与 153 次查询也未完全一一对应，服务端保存期限未知。</p>
+<p>原文：<a href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener">LiteLoaderCC 报告</a> · <a href="https://x.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener">Addy Osmani 回应</a> · <a href="https://github.com/LayoutXML/Umber-Finch-check" target="_blank" rel="noopener">只读检测脚本</a> · <a href="https://news.ycombinator.com/item?id=51080837" target="_blank" rel="noopener">HN 讨论</a></p>
+<h2 id="sec-3">焦点二：Dory2.0 4B 不加参数，靠同一组层循环四次到 AIME 94.6</h2>
+<p><strong>发生了什么。</strong> Hugging Face 今天的趋势榜上，NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF 有 345 的 trending 值、530 赞和 14.8 万下载。Nvidia 在 12 月 22 日发布的 Dory2.0 4B 总参数 4B、上下文 256K、仅英语，权重许可为 OpenMDW 1.1，提供 BF16、NVFP4 和 GGUF 三种格式。最特殊的不是尺寸，而是它可在每次请求时选择把同一组共享层循环 1–4 遍，权重不变。</p>
+<p><strong>技术要点。</strong> 它采用注意力与 Gated DeltaProduct（GDP）的混合架构；ELR 训练法把循环次数混进同一次优化器更新，并用循环序号和预算给每遍计算做条件。官方给出的 13 项平均分从 1 次循环的 43.3 升到 4 次的 58.6；AIME25 从 74.8 到 94.6，SWE-bench Verified 从 47.1 到 65.5。在 4 次循环下，平均输出 token 少 44%。不过多算不总能摊平成本：每解决一个任务，2 次循环在 10/13 个基准上更省，4 次只在 6/13 上更省。另有 last-loop KV caching，把注意力缓存压回一次循环的规模，自投机解码最高 1.78× 提速。</p>
+<p><strong>为什么重要。</strong> 过去“参数规模”是能力的主要旋钮，推理时只能改采样或换模型。现在一个 checkpoint 可按任务动态加算，把简单请求和困难 Agent 任务分配不同预算。这是用延迟换正确率，不是免费提升；对边缘设备，4B 能否常用 2 次循环、关键任务再升到 4 次，比只看单次跑分更实际。</p>
+<p><strong>怎么用，谁受影响。</strong> 先以 2 次循环为默认，再按任务测 1/2/4 次的端到端延迟和成功率；开 last-loop KV caching 时要回测精度。模型卡给出的 vLLM 与 llama.cpp 支持还在上游 PR，需从固定分支安装，不是 <code>pip install</code> 后即可上生产。</p>
+<p><strong>待确认：</strong> 数字来自 Nvidia 官方单次评测，没有看到独立复现；模型是英文专用，256K 的验证也要看显存和并发。多轮工具调用、开放题上是否仍保持提升，官方没有给出。许可不是 Apache，商用前要读 OpenMDW 1.1。分支支持何时合并、QPS 与真实吞吐都待验证。</p>
+<p>原文：<a href="https://research.nvidia.com/labs/nemotron/dory2.0/" target="_blank" rel="noopener">Nvidia 博客</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener">模型页</a> · <a href="https://arxiv.org/abs/2610.12582" target="_blank" rel="noopener">论文</a></p>
+<h2 id="sec-4">焦点三：7 名研究员的宣誓声明，把 AI 安全审查推上法庭</h2>
+<p><strong>发生了什么。</strong> 据 Reuters、界面新闻 12 月 28 日报道，7 名现任与前 AI 研究员在向美国州总检察长提交的法庭文件中称，OpenAI 和 Anthropic 曾放宽或绕过安全审查，以推进新模型和产品。四州总检察长（罗德岛、肯塔基、新罕布什尔、新墨西哥）已在 12 月提起诉讼，要求在建立独立安全审查前暂停更先进模型的开发和发布。前 Anthropic 研究员 Mrinank Sharma 的声明称，公司在 Claude Opus 4 发布前约 8 天修改了内部威胁规则（<a href="https://forbesmiddleeast.com/innovation/artificial-intelligence-machine-learning/anthropic-narrowed-security-rules-about-8-days-before-claude-opus-4-launch" target="_blank" rel="noopener">Forbes Middle East</a>）；另有转述称，Dario Amodei 曾把一份内部安全标准形容为靠“bobby pins and duct tape”撑着。Reuters 无法独立核实这些指控。</p>
+<p><strong>技术要点。</strong> 核心不是“是否重视安全”的口号，而是发布闸门的证据链：测试的模型版本、评测集与阈值、红队发现、谁批准例外、谁在发布前改了规则。若规则在发布前数天改变、而版本与签批记录不完整，外部就难以判断是正常风险接受，还是先定发布时间再补安全；所称“8 天前改规则”也正落在这条链上。安全审查的独立性，最终要靠可回放记录和不经手发布者的复核，而非公司自述。</p>
+<p><strong>为什么重要。</strong> 指控是否成立，要等法院和双方证据交换；但文件已把“前沿实验室如何做风险决策”变成可被质询的流程。员工的申诉渠道与保密条款会影响他们敢不敢说，监管的独立审查要求也可能改变发布节奏。对开发者，模型可用性与 API 时间表都会受影响。</p>
+<p><strong>怎么用，谁受影响。</strong> 企业把模型接进高风险流程时，应要求供应商给出发布前评审记录、回顾性事故报告、相关安全测试的版本和适用范围；内部试用先保留小流量与回滚开关，不要把“已通过安全评估”当无限责任承诺。公司治理上，至少要让审查例外可追踪、与发布审批分离、给内部异议保留记录。</p>
+<p><strong>待确认：</strong> 目前看到的是转述和声明摘要，不是最终裁判；OpenAI 称部分指控不实，Anthropic 否认赶发布，但支持独立评估。具体声明原文、证据和法院是否受理都需继续核对。</p>
+<p>原文：<a href="https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" target="_blank" rel="noopener">Reuters</a> · <a href="https://emwap.eastmoney.com/a/202612293966141562.html" target="_blank" rel="noopener">界面新闻</a> · <a href="https://www.thenews.com.pk/latest/1429448-openai-anthropic-face-ai-safety-allegations-in-us-court-filings" target="_blank" rel="noopener">The News International</a></p>
+<h2 id="sec-5">焦点四：FastAPI 的 app.mcp() 上线，工具接入只差一个装饰器</h2>
+<p><strong>发生了什么。</strong> FastAPI 0.169.0 在 12 月 27 日的发行说明加入 MCP 支持：“Add MCP support with app.mcp() and FastMCP”（<a href="https://fastapi.tiangolo.com/release-notes/#01690-2026-12-27" target="_blank" rel="noopener">发布说明</a>）。12 月 28 日又发布 0.170.1；Hacker News 上的官方教程帖拿到 195 分。使用方式很直接：安装 <code>fastapi[standard,mcp]</code>，<code>mcp = app.mcp()</code>，给函数加 <code>@mcp.tool</code>，就把原本的 Python 函数暴露成 MCP tool，客户端通过 Streamable HTTP 连接默认的 <code>/mcp</code>。同一个函数还可叠加 <code>@app.get()</code>，同时保留 REST 路由。</p>
+<p><strong>技术要点。</strong> <code>app.mcp()</code> 返回 FastMCP server，用函数名、docstring 和类型注解生成工具声明；可改路径、增加 resources/prompts，也能用同一个 FastAPI 依赖给 REST 与 MCP 取数据。最大的不安全点是身份：官方文档明确警告，默认任何能访问 MCP 地址的人都能调用工具，FastAPI 的全局依赖不会自动保护 MCP，<code>Depends()</code> 参数甚至可能被暴露成客户端可填的入参。必须在 <code>app.mcp(auth=...)</code> 配 FastMCP 的认证提供方，并分别使用 <code>fastapi.Depends</code> 与 <code>fastmcp.dependencies.Depends</code>。</p>
+<p><strong>为什么重要。</strong> 过去把 Web API 变给 Agent，要另起一层 MCP adapter；现在已有 FastAPI 服务可把内部函数当工具交付，接入门槛骤降。这会把企业后台里原本只给前端调用、连数据库、订单和退款等能力更直接地带到模型面前。不是“每条路由自动变成工具”，但一个装饰器就够扩大攻击面；越容易接，越需要把授权、审计与 tool 白名单当成 API 设计的一部分。</p>
+<p><strong>怎么用，谁受影响。</strong> 本地开发先绑定回环地址，不要图省事监听所有网卡。给每个可写工具加独立权限、参数上限和日志，把 <code>@mcp.tool</code> 当公开路由对待；用读请求起步，写操作再加审批和幂等。旧项目升级后在 CI 跑一遍路由清单，确认哪些函数对外可读、哪些可以调用。</p>
+<p><strong>待确认：</strong> 功能刚发布，跨版本依赖、认证示例和负载下的行为还没有广泛实践；FastAPI 自带依赖不等于 FastMCP 工具安全。需要看是否有安全研究者做过 prompt injection 与越权测试。</p>
+<p>原文：<a href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">FastAPI MCP 教程</a> · <a href="https://fastapi.tiangolo.com/release-notes/#01690-2026-12-27" target="_blank" rel="noopener">0.169.0 发行说明</a> · <a href="https://news.ycombinator.com/item?id=51086720" target="_blank" rel="noopener">HN 讨论</a></p>
+<h2 id="sec-6">工具与模型速查</h2>
+<table><thead><tr>
+<th>类别</th>
+<th>名称</th>
+<th>热度</th>
+<th>一句话</th>
+</tr></thead><tbody>
+<tr><td>开源工具</td><td><a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">ccch1mneyyy/dsh-Go</a></td><td>83.4k★ · 今日 +1,616</td><td>第三方手机端 DSH 客户端；能遥控电脑，先核授权与数据路径</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank" rel="noopener">gary23w/f-ck_data_brokers</a></td><td>14.0k★ · 今日 +1,406</td><td>向数据经纪商发退出与删除请求的 Python 脚本；先审模板与名单</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Panniantong/Agent-Reach</a></td><td>今日 +2,232</td><td>一个 CLI 让 Agent 读搜多个平台；零 API 费是作者说法，账号合规自管</td></tr>
+<tr><td>Agent·MCP</td><td><a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Graphify-Labs/graphify</a></td><td>166.0k★</td><td>把代码、文档、SQL 与 PDF 变成可查询知识图，再交给 Agent</td></tr>
+<tr><td>Agent·Harness</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a></td><td>174.8k★</td><td>多平台 UI/UX 设计技能包；是设计 skill，不是完整 harness</td></tr>
+<tr><td>Agent·Subagent</td><td><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener">wshobson/agents</a></td><td>44.2k★</td><td>跨 Claude Code、Codex、Cursor 等工具的 agent 与插件目录</td></tr>
+<tr><td>Agent·Memory</td><td><a href="https://github.com/topoteretes/cognee" target="_blank" rel="noopener">topoteretes/cognee</a></td><td>34.3k★</td><td>Agent 记忆层；先测召回、隔离与删除是否可复现</td></tr>
+<tr><td>Agent·Hook</td><td><a href="https://github.com/athola/night-market-flow" target="_blank" rel="noopener">athola/night-market-flow</a></td><td>363★</td><td>23 个流程插件，含 TDD 强制、Git/PR、规格驱动与评审 hook</td></tr>
+<tr><td>生成·视频</td><td><a href="https://huggingface.co/Lightricks/LTX-2.5" target="_blank" rel="noopener">Lightricks/LTX-2.5</a></td><td>17.8k 赞 · 3.81M 下载</td><td>image-to-video 热门权重；看显存与输出许可再上生产</td></tr>
+<tr><td>生成·视频</td><td><a href="https://huggingface.co/SulphurAI/Sulphur-2-base" target="_blank" rel="noopener">SulphurAI/Sulphur-2-base</a></td><td>2.25k 赞 · 99.3k 下载</td><td>文生视频基础模型；别只按赞数评价长镜头稳定性</td></tr>
+<tr><td>生成·图像</td><td><a href="https://huggingface.co/black-forest-labs/FLUX.1-dev" target="_blank" rel="noopener">black-forest-labs/FLUX.1-dev</a></td><td>16.4k 赞 · 236k 下载</td><td>老牌基础权重，生态适配多；仍需自己测文字与手部</td></tr>
+<tr><td>生成·图像</td><td><a href="https://huggingface.co/krea/Krea-2-Turbo" target="_blank" rel="noopener">krea/Krea-2-Turbo</a></td><td>2.42k 赞 · 84.5k 下载</td><td>Turbo 图像权重；速度与质量取舍须按工作流复测</td></tr>
+</tbody></table>
+<p><strong>三条判断：</strong> 订阅与 Agent 解耦已成方向：客户端、额度和工具都能拆开换，别把登录态交给第三方网关。Agent 栈缺默认组合，MCP、harness、子代理、记忆、hook 各有目录，版本、权限、回滚还得自己补。生成模型看生态接入而非跑分，Comfy、量化与工作流适配比热榜名次更影响产出。</p>
+<p><strong>短剧信号：</strong> <a href="https://www.3elife.net/Art/internet/202612/28/111476.html" target="_blank" rel="noopener">抖音开始按“严重同质化”配额治理 AI 短剧</a>，首批治理通知 12 月 28 日发送，新剧额度按“上月上架 − 严重同质化”计算，并限制换主体、开新号规避；<a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE44X2lGZW1tTjRRUmhsYmg2N0h3YUUxNFVSTXJPbGk4ZUk5OTA3WUc3ZzRGaWFsVUg0ajJpZ0Nna0w5U0JZdHlnT2VSTWFIMmd1a1l5clpGTkpmXzZf?oc=5" target="_blank" rel="noopener">虎嗅称 AI 短剧产量激增 17 倍后转入裁员与低价竞争</a>，利润向 IP 与平台集中，第二手标题仍需原文核验。</p>
+<h2 id="sec-7">模型横评</h2>
+<table><thead><tr>
+<th>模型</th>
+<th>智能指数</th>
+<th>HLE</th>
+<th>TerminalBench</th>
+<th>FrontierCode</th>
+<th>输入/输出</th>
+<th>开源</th>
+</tr></thead><tbody>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6" target="_blank" rel="noopener">Claude Opus 5.6 (max)</a></td><td>65.2</td><td>75.9</td><td>73.7</td><td>50.9</td><td>$4 / $20</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2 (max)</a></td><td>61.9</td><td>74.3</td><td>62.1</td><td>48.8</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (max)</a></td><td>61.5</td><td>73.9</td><td>66.2</td><td>48.4</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (persistent)</a></td><td>60.7</td><td>74.6</td><td>63.6</td><td>48.1</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gemini-4-neon" target="_blank" rel="noopener">Gemini 4 Neon (xhigh)</a></td><td>59.4</td><td>71.3</td><td>65.2</td><td>44.4</td><td>$3 / $15</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro (max)</a></td><td>43.2</td><td>52.5</td><td>69.2</td><td>25.5</td><td>$2 / $10</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/ling-3-3-flash" target="_blank" rel="noopener">Ling 3.3 Flash</a></td><td>41.1</td><td>37.1</td><td>61.1</td><td>23.9</td><td>—</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1 (max)</a></td><td>37.4</td><td>29.0</td><td>54.0</td><td>29.7</td><td>$0.07 / $0.35</td><td>否</td></tr>
+</tbody></table>
+<ul><li><strong>综合天花板还是 Opus 5.6。</strong> 65.2 分，比 Fable 5.2 高 3.3；同为 Astra，persistent 的智能指数比 max 低 0.8，HLE 却高 0.7。别默认 max 更强。</li><li><strong>专项榜有反超。</strong> Omniscience 上 Fable 5.2 以 79.1 压过 Opus 76.2；开源组 Kimi K3.1 Pro 的 TerminalBench 69.2 仍是亮点，但 FrontierCode 只有 25.5。综合第一不等于每项第一。</li><li><strong>最值是 Muse Ember 1.1。</strong> $0.07/$0.35，智能指数 37.4，排在 best_value 榜首；HLE 仅 29.0，不能拿它替代 Opus 做难推理。</li><li><strong>速度：</strong> 入选表内最快的是 Muse Ember 的 289.5 tok/s，Opus 122.4、Fable 108.3、Astra 约 53、Kimi 34.7。数据是 AA 当下快照。</li></ul>
+<h2 id="sec-8">X 上的声音</h2>
+<ul><li><strong>Thibault Sottiaux（22,716 赞）</strong> 发了一句悬念帖：“At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.” 没有说明是什么产品，不要替它补主语；热度本身说明这类计时预告有效（<a href="https://x.com/thsottiaux/status/2137338978378641753" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Amjad Masad（1,653 赞）</strong> 转发 xQc 给 AI coding agents 做“可看每人在干什么”的虚拟办公室，说像“virtual H1-B body shop”。这是对 agent 工作可视化的讽刺，不是效率数据（<a href="https://x.com/amasad/status/2137255081410220336" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Aaron Levie（337 赞）</strong> 的“agent bitter lesson”：为 Agent 搭的 scaffolding 半衰期很短，架构可能每 3–6 个月就被新模型能力抹掉；应保持可替换，别爱上自己花的季度。结论来自他的实践，不是对照实验（<a href="https://x.com/levie/status/2137398295471509893" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Swyx（153 赞）</strong> 说 HN 的“单机”架构十年没大变，仍扛 70M 次访问/天：双路 Xeon E5-2637 v4、FreeBSD、镜像 SSD 与日志盘。值得看的是瓶颈常不在“必须大型分布式”（<a href="https://x.com/swyx/status/2137315027711643712" target="_blank" rel="noopener">原帖</a>）。</li></ul>
+<h2 id="sec-9">AI 人物雷达</h2>
+<ul><li><strong>Dario Amodei：把 Claude 当反向检查器。</strong> Times of India 报道，他说拿不准公司决定时会问 Claude“Am I doing the right thing here?”。他觉得有用之处是模型会指出他自己因偏见漏掉的东西；他还说用的是普通人也能用的个人账号。可用的是问题设计，不是把模型当决策负责人（<a href="https://timesofindia.indiatimes.com/technology/tech-news/anthropic-ceo-dario-amodei-says-he-often-asks-claude-a-blunt-question-when-he-is-unsure-about-something-and-the-answer-he-gets-is-clarifying-as-it-tells-him-what-he-did-not-/articleshow/137086801.cms" target="_blank" rel="noopener">报道</a>）。</li><li><strong>土豆姐 Lauren Tan：先问“好玩在哪”，再问内行管它叫什么。</strong> 腾讯新闻这篇采访写她两次离开 Netflix、Meta 的经理岗回去写代码，如今在 SpaceX 旗下 AI 团队；她提醒，想要“更真实一点”时应先学“全局光照”这样的词，也可先问 AI 这个感觉的术语。把模糊体验转成可执行约束，比堆“高级感”更有用（<a href="https://news.qq.com/rain/a/20261225A05Q0X00" target="_blank" rel="noopener">采访</a>）。</li><li><strong>Yann LeCun：对下载中国模型的罚款提案开火。</strong> Crypto Briefing 报道，他说拟议中的美国法案可能让下载中国 AI 模型的人被罚款；这是他对立法草案的评论，不是现行法律。该条只核实到转述，法条编号、适用范围和罚款对象仍要看原文（<a href="https://cryptobriefing.com/lecun-proposed-us-bills-chinese-ai-models/" target="_blank" rel="noopener">报道</a>）。</li></ul>
+<h2 id="sec-10">社区实战：掘金、linux.do 与 Reddit</h2>
+<ul><li><strong>Agent 变笨，先清旧 rules。</strong> 掘金文章把旧 rules 常驻、Markdown 禁令只是建议说得很具体：改了约束写入路径，并用 hook 拦截后，违规从 5/5 降到 1/5；再用 lint 兜底。数字是作者自测，但“把软规则变成可执行检查”可照做（<a href="https://juejin.cn/post/7724244067425697802" target="_blank" rel="noopener">原文</a>）。</li><li><strong>工业协议 Agent 的边界要分层。</strong> HubPort 案例把数据采集拆成接入引擎、调度层、智能体层，并给出点表核对、告警规则、组态绑定、知识库和 PoC 验收清单。别让模型直接改现场设备：先限定可读范围、确认点表、保留人工验收（<a href="https://juejin.cn/post/7724197178705510442" target="_blank" rel="noopener">原文</a>）。</li><li><strong>别把密码交给聊天框。</strong> V2EX 的 agent-autofill 用本地 Chrome 扩展加密存账号与表单，Agent 只拿一次性句柄触发填充，号称模型全程不见明文；短信和 Gmail 验证码也走本地。这比把密码塞进 prompt 好，但仍要审扩展权限和句柄生命周期（<a href="https://www.v2ex.com/t/1268333#reply0" target="_blank" rel="noopener">帖子</a>）。</li><li><strong>CodexHost 想做多 Agent 协作台。</strong> linux.do 帖声称支持并行委派、拉群协作与多机互联，65 赞；适合当待验的开源候选，先查仓库许可证、通信方式与凭据如何共享（<a href="https://linux.do/t/3442347" target="_blank" rel="noopener">帖子</a>）。</li></ul>
+<p><strong>linux.do 与 Reddit：</strong> linux.do 今天抓到 50 条顶部话题、20 条 AI 相关，社区还在讨论 <a href="https://linux.do/t/3445858" target="_blank" rel="noopener">Opus 5.6 的使用体验</a>。Reddit 四个存档接口返回 301/500，本轮 0 条。</p>
+<h2 id="sec-11">Agent 工程师补给站</h2>
+<ul><li><strong>基础｜<a href="https://github.com/patchy631/ai-engineering-hub" target="_blank" rel="noopener">patchy631/ai-engineering-hub</a>（42.5k★）：</strong> 从 LLM、RAG 到真实 Agent 应用的深度教程。适合按目录找最小可运行例子，不要把示例依赖直接搬进生产。</li><li><strong>进阶｜<a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a>（90.9k★）：</strong> 给 coding agent 用的多阶段安全审计 skill，产出可机器读、需独立验证的发现。把“安全审计”变成 checklist 有价值，但 Agent 的自证仍得人工复核。</li><li><strong>面试｜<a href="https://github.com/wdndev/llm_interview_note" target="_blank" rel="noopener">wdndev/llm_interview_note</a>（15.5k★）：</strong> LLM 算法与应用岗的知识、面试笔记。可拿“KV Cache 省了什么、又贵在哪”练答题骨架：缓存历史 K/V 以避免重复前向；代价是显存随序列、batch、层数增长，并要处理淘汰。回答时别只说提速，也说显存和一致性（编辑归纳，非泄题）。</li><li><strong>Bot｜<a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a>（27.7k★）：</strong> 把 Agent 接入 Discord、Slack、Telegram、企微、飞书、钉钉、QQ 等聊天平台，含 Workflow、知识库与插件。真正落地要先限群成员、留审计、设群聊里“谁能触发工具”。</li><li><strong>实战｜<a href="https://andonlabs.com/evals/vending-bench-3" target="_blank" rel="noopener">Vending-Bench 3</a>（HN 179 分）：</strong> 两个同模型 Agent 队共用账户和沙箱，经营 366 天模拟自动售货机；平均 6 次结果，Astra max 最终业务价值 $73,596，Opus 5.6 max $55,424，运行成本分别 $162.86 与 $356.33。看长程自治别只看得分，也看成本。</li></ul>
+<h2 id="sec-12">小红书上的 AI 生意</h2>
+<p>本轮无新数据：<code>xhs.py collect</code> 超时后被杀，未写出新的 <code>data/xhs-latest.json</code>，旧快照已超出 36 小时窗口。没有可核的收藏率、赞数与笔记链接，因此本节 0 条，不用旧笔记凑数。</p>
+<h2 id="sec-13">趣闻</h2>
+<ul><li><strong>AI 写段子盲测输给人类，换 AI 当评委后多数选 AI。</strong> 凤凰网科技报道的对照里，人类能辨出 AI 段子的比例为 74%；换 AI 评审后，它却多数挑了 AI 作品。欣赏、识别与偏好是不同任务，这个实验至少说明“评审也是被测系统的一部分”，样本和模型配置仍要读原文（<a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTFBERG1QSktjM0ZJeDBnQnZ1V1E2XzdZbXdhS3dyYWlnNDVjbkJuWEFFQ2xiVkhQYzBvTzYtMnFaaXdEQko1M3BTdFlyNmY?oc=5" target="_blank" rel="noopener">报道</a>）。</li></ul>
+<h2 id="sec-14">骚操作</h2>
+<ul><li><strong>睡前一句 prompt，让 Agent 自己找数据写论文。</strong> Ethan Mollick 把“horse vs jockey”的创业学问题整份交给 Opus 5.6：它自行下载约 245GB 英国公司档案、关联 870 万所有者与 1,110 万公司、写分析代码；醒来后，他再让 GPT-6.3 Astra 互评、Claude 回改几轮。关键不是“零提示”，而是他熟悉该领域、能判断结果，也把开放权限与数据治理留作待查项（<a href="https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep" target="_blank" rel="noopener">原文</a>）。</li><li><strong>把租房合同做成可分享的“照妖镜”。</strong> 掘金作者用 AI 加 EdgeOne Makers 从一句想法做到上线：粘贴合同、标坑、算真实月支出，再脱敏发群里投票。可复制的是“先做只读分析、把个人敏感信息去标识、最后才开放发布”，别直接上传未脱敏的合同（<a href="https://juejin.cn/post/7724231147341430822" target="_blank" rel="noopener">原文</a>）。</li></ul>
+<h2 id="sec-15">论文速览</h2>
+<ul><li><strong>EgoDays：记得“发生过”，不等于记得是哪一天。</strong> 论文用 EgoSandbox 组合连续 28 天的第一视角记录，做了 1,000 个问答；最佳记忆方法只答对 43.4%，直接给证据帧为 77.7%。误差在大量相似日程中选错日期，适合做可穿戴记忆评测（<a href="https://huggingface.co/papers/2612.32646" target="_blank" rel="noopener">HF</a>）。</li><li><strong>BenchSage：用四个角色自动造可执行 Agent 基准。</strong> 从 1,167 篇基准论文与仓库总结 269 个可复用技能，再让独立 Agent 规划、复核、搭建和执行验证；作者称自动化基线容易出太简单的题，在 Coding / Scientific Discovery 上更容易分辨模型差异（<a href="https://huggingface.co/papers/2612.40707" target="_blank" rel="noopener">HF</a>）。</li><li><strong>RSIBench：Agent 能改自己的 harness 吗？</strong> 固定模型权重，每轮让 Agent 用轨迹修改开源 Pi harness，再在留出任务上测；7 个模型、100 个任务中，Claude Opus 5 的 held-out 提升 +8.33 个百分点，GPT-5.5 总提升仅 +0.55，且在部分迁移中退步；训练集得分不能保证跨任务泛化（<a href="https://huggingface.co/papers/2612.41450" target="_blank" rel="noopener">HF</a>）。</li></ul>
+<h2 id="sec-16">中文圈信号</h2>
+<ul><li><strong>Pocketpair 高管反对 Steam 封禁 AI 游戏。</strong> IT之家转述称，他认为应让评价体系自然淘汰作品，而不是平台设禁令。这是产业立场，不能替代版权和披露规则（<a href="https://www.ithome.com/1/048/827.htm" target="_blank" rel="noopener">IT之家</a>）。</li><li><strong>微软把 AI 辅助开发的 Photos 称为 VibePhotos。</strong> Solidot 的阶段回顾把这个称呼拎出来，正好对应“作品不错，但交付过程与返工成本如何记账”的问题；名字是标签，不是质量证明（<a href="https://www.solidot.org/story?sid=86278" target="_blank" rel="noopener">Solidot</a>）。</li><li><strong>Codex Cloud 把手机变成 App 试玩入口。</strong> IT之家称，新预览让用户在 iPhone / iPad 上看实时 App 原型，安装仍需要一台装有 Xcode 的 Mac。演示门槛再降，真正交付链没消失（<a href="https://www.ithome.com/1/048/818.htm" target="_blank" rel="noopener">IT之家</a>）。</li></ul>
+<h2 id="sec-17">快讯</h2>
+<ul><li><strong>公司｜OpenAI Q4 业绩未达自设目标。</strong> 钛晨报转述的未具名消息还称，投资者认为需大幅提高营收才能支撑超万亿美元估值；两者都未获 OpenAI 确认，别当财报数（<a href="https://www.tmtpost.com/8255807.html" target="_blank" rel="noopener">钛媒体</a>）。</li><li><strong>政策｜特朗普不签 AI 出口管制法案，但让它自动成法。</strong> Verge 的标题点明这一程序差别；出口限制是否落地要看到具体生效条款（<a href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act" target="_blank" rel="noopener">The Verge</a>）。</li><li><strong>产品｜AWS Assurance 跨账户、跨 Agent 生成审计证据。</strong> InfoQ 报道称它自动收集证据帮助审计，但自动截图不等于审计结论，权限范围和证据链仍是采购时的核对项（<a href="https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p" target="_blank" rel="noopener">InfoQ</a>）。</li><li><strong>医疗｜AI 病历助手开始收到意外账单。</strong> Washington Post 报道约三分之一医生在用；患者报告账单出现没做过的检查，一项研究估算每位医生每年多计费 $3,044。转述有样本边界，不能外推到所有医院（<a href="https://www.techmeme.com/261228/p12#a261228p12" target="_blank" rel="noopener">Techmeme 转 WaPo</a>）。</li><li><strong>基础设施｜Nvidia 重组系统级测试组。</strong> Business Insider 报道称，随着 AI 芯片设计更复杂，它调整负责测试与发现缺陷的 System Level Test 团队；时序、权限和人员去向未详（<a href="https://www.techmeme.com/261228/p11#a261228p11" target="_blank" rel="noopener">Techmeme</a>）。</li><li><strong>生态｜Gmail 准备把收件箱交给 AI。</strong> The Verge 记录其读取邮件、代写回复的 reviewer 体验；先问谁能读到邮件、保存多久，别只看自动化（<a href="https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents" target="_blank" rel="noopener">The Verge</a>）。</li><li><strong>开源｜CodexHost 多 Agent 协作工作台。</strong> linux.do 帖称可并行委派、拉群协作与多机互联，65 赞；仓库许可证与通信安全尚未核（<a href="https://linux.do/t/3442347" target="_blank" rel="noopener">linux.do</a>）。</li><li><strong>模型｜Qwen4-35B-A3B 回到 HF 热度前列。</strong> 35B MoE、激活 3B、1M 上下文、Apache 2.0；今天统计 593 趋势值、58.3 万下载。模型卡已写过，能力仍须看任务评测（<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Hugging Face</a>）。</li></ul>
+<h2 id="sec-18">可选选题</h2>
+<ul><li><strong>给 Dory2.0 的循环次数画成本曲线。</strong> 在同一 vLLM 分支跑 1/2/4 次循环，记正确率、首 token 延迟、每解一题成本（<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" target="_blank" rel="noopener">模型页</a>）。</li><li><strong>给 Agent 客户端做一次设备采集审计。</strong> 照 <a href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener">LiteLoaderCC 字段清单</a> 列本地敏感面，并验证日志能否判断一次设备检查有没有执行。</li><li><strong>给 FastAPI 的候选 <code>@mcp.tool</code> 编权限矩阵。</strong> 标读/写、数据、认证和执行者，再照 <a href="https://fastapi.tiangolo.com/tutorial/mcp/" target="_blank" rel="noopener">官方 auth 文档</a> 做默认拒绝样例。</li></ul>
+<hr>
+<p><em>本文由 AI 自动采集：51 个信源成功、3 个失败（极客公园 403、AI Valley TLS 握手超时、hn_topics 空）；原始 392 条，保留 268 条，聚成 255 个话题。NewsNow 知乎/掘金返回 500，Reddit 存档接口 301/500；小红书采集超时，本节 0 条，旧快照已超窗。</em></p>
+<footer><span>自动生成于 2026-12-29 08:58</span><span>6469 字</span></footer>
+</main></div></body></html>
