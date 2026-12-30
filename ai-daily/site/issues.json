@@ -1,6 +1,12 @@
 {
   "issues": [
     {
+      "date": "2026-12-30",
+      "title": "Gemini 4 代码被偷，482B 视频模型 MAGI-2 选择开放权重",
+      "words": 6376,
+      "url": "2026-12-30.html"
+    },
+    {
       "date": "2026-12-29",
       "title": "Claude Desktop 被逆向出 Umber Finch 设备检查；4B 开源模型循环四次冲到 AIME 94.6",
       "words": 6469,
