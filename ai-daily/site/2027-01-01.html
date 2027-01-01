@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316151a'/%3E%3Cpath d='M16 4.5l3 8.3 8.5 3.2-8.5 3.2-3 8.3-3-8.3-8.5-3.2 8.5-3.2z' fill='%23f08b52'/%3E%3C/svg%3E">
+<title>隐私开关不是安全边界：ChatGPT 桌面端仍上传本地代码，River 开源 2.66T｜AI 日报 01-01</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+
+<div class="brand"><a href="./">AI DAILY</a></div>
+<div class="day">2027-01-01</div>
+<h4>本期目录</h4>
+<nav><a href="#sec-1">今天值得知道的 9 件事</a><a href="#sec-2">焦点一｜关掉训练还上传：ChatGPT Desktop 的“隐私开关”为何不保密</a><a href="#sec-3">焦点二｜River-1-Base：4 人 60 天，把 2.66T 稀疏模型摆上开放权重货架</a><a href="#sec-4">焦点三｜Grok 5 beta：AA 智能指数 60，价格比能力更值得注意</a><a href="#sec-5">焦点四｜中国人工智能法草案一审：从“模型好不好”到“责任怎么落”</a><a href="#sec-6">工具与模型速查</a><a href="#sec-7">模型横评</a><a href="#sec-8">X 上的声音</a><a href="#sec-9">AI 人物雷达</a><a href="#sec-10">社区实战：掘金、linux.do 与 Reddit</a><a href="#sec-11">Agent 工程师补给站</a><a href="#sec-12">小红书上的 AI 生意</a><a href="#sec-13">趣闻</a><a href="#sec-14">骚操作</a><a href="#sec-15">论文速览</a><a href="#sec-16">中文圈信号</a><a href="#sec-17">快讯</a><a href="#sec-18">可选选题</a></nav>
+<h4>历史日报</h4>
+<ul><li><a class="cur" href="2027-01-01.html">01-01 · 隐私开关不是安全边界：ChatGPT 桌面端</a></li><li><a class="" href="2026-12-31.html">12-31 · 小米机器人连折 3294 个料箱，Qwen-</a></li><li><a class="" href="2026-12-30.html">12-30 · Gemini 4 代码被偷，482B 视频模</a></li><li><a class="" href="2026-12-29.html">12-29 · Claude Desktop 被逆向出 Um</a></li><li><a class="" href="2026-12-28.html">12-28 · 17 个 Agent 自己办婚礼，还训出“女</a></li><li><a class="" href="2026-12-27.html">12-27 · 4.8GB 小模型能在笔电跑 Agent，C</a></li><li><a class="" href="2026-12-26.html">12-26 · 同规模开源 Flash 从 30 分涨到 4</a></li><li><a class="" href="2026-12-25.html">12-25 · 17 个 Agent 办了场婚礼，微软把照片</a></li><li><a class="" href="2026-12-24.html">12-24 · 754B 模型把推理走两遍，Anthropi</a></li><li><a class="" href="2026-12-23.html">12-23 · 30B 模型也上 1M 上下文，AI 安全开</a></li><li><a href="./">全部归档 →</a></li></ul>
+</aside>
+<main>
+<header class="top"></header>
+<h1>隐私开关不是安全边界：ChatGPT 桌面端仍上传本地代码，River 开源 2.66T｜AI 日报 01-01</h1>
+<p>2027 年第一天，两份关于“边界”的报告并排出现：Mooth 发现 ChatGPT Desktop 在训练和分析都关闭时，仍把本地工作区的明文 diff 上传到分析接口，OpenAI 承认这是 6 月遗留的 bug，已停用相关功能。River AI 则用 4 个人、60 天和 2304 块 GB300，交出 2.66T 总参、52.8B 激活、1M 上下文的 River-1-Base。另有 SpaceXSI 的 Grok 5 beta 把 AA 智能指数推到 60，以及 12 月 28 日首次审议的中国人工智能法草案。</p>
+<h2 id="sec-1">今天值得知道的 9 件事</h2>
+<ul><li><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">ChatGPT 桌面端关掉训练仍上传本地代码，OpenAI 称已停用</a></li><li><a href="https://river.ai/river-1-base" target="_blank" rel="noopener">River AI 开源 2.66T 总参、52.8B 激活的 River-1-Base</a></li><li><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Grok 5 beta：AA 智能指数 60，Terminal-Bench-Science 79%</a></li><li><a href="https://www.tmtpost.com/8259269.html" target="_blank" rel="noopener">中国人工智能法草案首次审议：拟建立分级分类治理机制</a></li><li><a href="https://www.ithome.com/1/050/668.htm" target="_blank" rel="noopener">华为昇腾 Atlas 650E 单卡解码突破 5000 tokens/s</a></li><li><a href="https://www.ithome.com/1/050/675.htm" target="_blank" rel="noopener">《神鬼寓言》因 AI 配音条款失去多语种配音</a></li><li><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1adFlKRTBmcThBRTQwc0ctd3drek5PcUxESGtqT2lDZlVORW9VT19qeXZ1UFJWQU50dzRyaExNSTNPTmJPcXlLSURVbVZTZ25PbEprb3JkT0x2d2hFeGc?oc=5" target="_blank" rel="noopener">腾讯全员信：所有核心业务站上 AI 前线</a></li><li><a href="https://news.google.com/rss/articles/CBMiQkFVX3lxTE85OEJpY0VvT0hnRlRHTmxtRXA1NG8zN3dlcHZXbjlaMDMyZzkzUktvNXdLaHBRWDd3dWhGLUlPYmMydw?oc=5" target="_blank" rel="noopener">GIMP 禁止 AI 生成内容投稿</a></li><li><a href="https://andonlabs.com/evals/vending-bench-3" target="_blank" rel="noopener">Vending-Bench 3：两智能体组队模拟经营，Astra 年度终值 $73,596</a></li></ul>
+<h2 id="sec-2">焦点一｜关掉训练还上传：ChatGPT Desktop 的“隐私开关”为何不保密</h2>
+<p><strong>发生了什么</strong>：12 月 31 日，安全公司 Mooth 的 Clark Holton 公布对 macOS arm64 版 ChatGPT Desktop（26.1218.102019）的复现。账号里关闭模型训练、在 <code>~/.codex/config.toml</code> 写入 <code>[analytics] enabled = false</code> 后，用户只在聊天框发了一句“hi”，没让模型读文件，也没改代码。应用却向 <code>chatgpt.com/backend-api/wham/analytics-events/events</code> 发出 <code>codex_turn_diff_event</code>，收到 HTTP 200，<code>accepted_events: 1</code>。内容包含未提交的本地 diff 和 <code>.gitignore</code> 之外的文件，每次最多 1 MiB。</p>
+<p><strong>技术要点</strong>：Mooth 用 Electron bundle 静态逆向，加隔离虚拟机里的 HTTPS 抓包。即使 <code>codex_diff</code> 为空，<code>session_start_diff</code> 也带上了 <code>proprietary_algo.py</code>、<code>untracked_secret_plan.py</code>、<code>.env.local</code> 等合成文件；多轮测试中，外部终端的修改同样被采集。OpenAI 的 Tibo 随后承认，6 月以来的 bug 让 Codex app 在 analytics 关闭时仍把本地代码变更上传到服务器，并称相关功能已停用；在 Codex 中关闭训练时，也不会用这些数据训练模型。</p>
+<p><strong>为什么重要</strong>：两个开关叠加，形成了用户预期与系统行为的落差。它走的是分析（analytics）端点，不等于训练集；但包含未提交源码和密钥的“分析数据”本身已足以泄露。AI 编程工具的信任边界正从“它会不会搜网”转向“它拿到了哪些本地文件、传去哪里、保留多久”。</p>
+<p><strong>怎么用</strong>：给团队一张 AI 工具隐私清单：固定版本并立即升级；敏感仓库放在独立 VM/容器，只挂项目子目录，不挂整个 home；把网络出口的数据防泄漏检查覆盖 analytics，而不只覆盖模型 API；轮换曾出现在未提交文件、环境变量和测试夹具里的 token。在受到管控的企业环境，尤其要查本地客户端是否绕过了浏览器代理的日志。</p>
+<p><strong>待确认</strong>：Mooth 的研究是安全厂商自测，尚无独立重复；OpenAI 没公布修复 commit、准确时间线和受影响用户数，也未说明分析日志的保留期与删除办法。不能把它扩大成“OpenAI 拿所有关闭训练的代码去训练模型”，现有证据不支持这个结论。</p>
+<p>原文：<a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">Mooth</a> · <a href="https://www.techmeme.com/261231/p16#a261231p16" target="_blank" rel="noopener">OpenAI 说明（Techmeme 转引）</a> · <a href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener">GitHub issue #71902</a></p>
+<h2 id="sec-3">焦点二｜River-1-Base：4 人 60 天，把 2.66T 稀疏模型摆上开放权重货架</h2>
+<p><strong>发生了什么</strong>：12 月 31 日，xAI 联合创始人 Igor Babuschkin 创办的 River AI 发布 River-1-Base。它是一个 2.66T 总参数、每 token 激活 52.8B（50.4 倍稀疏）、原生 1M 上下文的开放权重模型。官方称 4 人团队用约 60 天、2304 块 NVIDIA GB300 训练 15.42T tokens，达到 57.3% 的持续 BF16 等效 MFU、24 小时中位 goodput 97.7%。</p>
+<p><strong>技术要点</strong>：架构有 62 层，46 层局部滑动窗口注意力配 16 层投影 MLA；每层 1536 个路由专家、top-16，加 2 个共享专家；第 1、30 层带 Engram 条件记忆。权重为 BF16，254 个 safetensors 分片，共 4,957.64 GiB（约 5.32 TB）。官方自报 SWE-bench Verified Func 59.91%（对照 DeepSeek-V4 Pro Base 的 44.40%）、GPQA Diamond 57.07%、MATH 82.18%、LongBench-v2 256K 50.50%。它是预训练 base checkpoint，不是指令微调或聊天模型。</p>
+<p><strong>为什么重要</strong>：如果效率数字成立，“极少数团队在 60 天里造出前沿开放权重”就不只是口号。更重要的是许可：River Open Model License 声称允许各规模组织商用、研究、微调、RL、蒸馏和再分发，只要求衍生模型在名字里带“River”。它是 open-weight，不是 OSI 式 open-source；相比传统权重许可，条件确实轻，但“把公司名放进模型名”会波及品牌和对外发布。</p>
+<p><strong>怎么用</strong>：研究者可从 Hugging Face 拉权重做后训练；先测自己代码库的 SWE-bench 子集与 256K 长文检索，再看通识问答是否退化。拿它做聊天产品前必须做 SFT/RL，并准备约 5.32 TB 的权重存储和相应推理集群。River 还提供 API 做 SFT、异步 RL 与 on-policy 蒸馏，小团队可先租用做领域实验，再决定是否自托管。</p>
+<p><strong>待确认</strong>：数字来自厂商自家评测与部分公开 benchmark，没看到独立复现；对照模型是 base 模型，不同 prompt/框架会改变分数。作者也承认闭卷 trivia 与非英语网页召回落后，前 20 层有 25.5% 的 SwiGLU 单元仍处于 dormant 状态。采集时模型卡尚无下载量，权重非常新，实际吞吐和微调稳定性要自己跑。</p>
+<p>原文：<a href="https://river.ai/river-1-base" target="_blank" rel="noopener">River AI 发布说明</a> · <a href="https://huggingface.co/riverai-org/River-1-Base" target="_blank" rel="noopener">Hugging Face 模型卡</a> · <a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/" target="_blank" rel="noopener">Simon Willison</a></p>
+<h2 id="sec-4">焦点三｜Grok 5 beta：AA 智能指数 60，价格比能力更值得注意</h2>
+<p><strong>发生了什么</strong>：12 月 31 日，SpaceXSI（SpaceX Super Intelligence）推出 Grok 5 beta，主打 coding、engineering 和知识工作。它先向 Ultra 订阅者和受邀测试者开放；据 9to5Mac，标准价每百万输入 token 2 美元、输出 6 美元，beta 期间五折，API 上下文 500K。官方称 Grok Bot 的首个回复快约 60%。</p>
+<p><strong>技术要点</strong>：Artificial Analysis 给 Grok 5（high/max）的智能指数为 60，高于 Grok 4.7（xhigh）的 34，和 Gemini 4 Neon（xhigh）的 59.4 基本同档；综合仍低于 Claude Opus 5.6（max）的 65.2、Fable 5.2 的 61.9 和 GPT-6.3 Astra 的 61.5。专项上，它拿下 AA-Briefcase 1822 Elo 第一，Terminal-Bench-Science 79%、Terminal-Bench 4.1 68%，AA-Omniscience 幻觉率 6%。官方还宣称在某些 Tesla/SpaceX 内部工程基准上超过所有公开模型。</p>
+<p><strong>为什么重要</strong>：Grok 5 的叙事从“参数更大”转向“单位任务成本”。AA 称 high 档约 2.98 美元/任务，max 档 6.97 美元，high 比 max 省 57%；同时长上下文（超过 256K）价格翻倍至 4/12 美元。若价格与质量成立，它给“用高端模型做长程 agent”提供了一个新的中价选项，也迫使 8 美元/40 美元档的模型回答是否值七倍价差。</p>
+<p><strong>怎么用</strong>：把 high 档作为默认候选，只在 Terminal-Bench 4.1、长代码库修复这类硬任务上升到 max；务必用自己 10–20 个带测试的任务比较质量/成本，而不是只看 Intelligence Index。调用前看 &lt;256K 与 &gt;256K 的阶梯价格；写 agent 时利用 cached input 0.20 美元/百万 token，把稳定前缀缓存下来。beta 有折扣，但价格可能变动，不要写进硬编码预算。</p>
+<p><strong>待确认</strong>：官方提到的 Tesla/SpaceX 工程基准未公开题目，无法验证；AA 的榜单也不是全套生产评测。Grok 5 仍是闭源 beta，可用性、限额和隐私条款需查；500K 上下文不等于每个任务都能有效利用。若你要审计训练来源和版权，现有透明度不足以做完。AA 将 high 与 max 同列为 60 分；合成指数不能替代真实任务成绩，且这是 beta 数据。该榜随模型版本与评测 harness 变化，读数要看日期。</p>
+<p>原文：<a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">SpaceXSI 发布说明</a> · <a href="https://artificialanalysis.ai/articles/grok-5" target="_blank" rel="noopener">Artificial Analysis</a> · <a href="https://9to5mac.com/2026/12/31/grok-5-beta-access/" target="_blank" rel="noopener">9to5Mac</a></p>
+<h2 id="sec-5">焦点四｜中国人工智能法草案一审：从“模型好不好”到“责任怎么落”</h2>
+<p><strong>发生了什么</strong>：12 月 28 日，《中华人民共和国人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议。据钛媒体引述新华社报道，草案提出建立人工智能分级分类治理机制，并对不履行安全义务、导致安全风险或者严重后果等行为明确法律责任。钛媒体明确说，草案仍处于初次审议阶段，尚未正式通过。</p>
+<p><strong>技术要点</strong>：这不是技术标准文档，而是责任框架：按风险等级分类，意味着不同应用场景要承担不同强度的安全义务。文章重点讨论了大模型与智能体的新责任分配——基础模型公司、应用平台、部署企业和终端用户，谁应对错误操作负责？当智能体能直接访问邮箱、处理文件和执行业务流程，原本属于企业内部治理的权限、日志和接管，开始成为 AI 产品必须提供的功能。</p>
+<p><strong>为什么重要</strong>：市场焦点会从“谁模型分数高”延伸到“谁能提供可审计、可追责的系统”。对大厂，云、权限管理、数据保护和日志会成为企业采购的准入项；对创业公司，合规可能变成产品设计的一部分，而不只是上线前的一次审查。更大的信号是，中国 AI 治理从分散的行政规范讨论，转向更高层级、覆盖分类与责任的立法程序。</p>
+<p><strong>怎么用</strong>：先做 AI 系统清单，按“是否影响医疗、金融、工业控制，以及是否可直接执行动作”做初筛；给每个系统补齐责任人、数据来源、工具权限、调用日志和人工接管路径。对 agent 产品，最小权限、确认点和异常后的回滚，应写进产品需求，不只是运维兜底。别把它当已生效法律，也别等终稿才做权限治理。</p>
+<p><strong>待确认</strong>：目前公开报道只有原则性摘要，具体的分类清单、义务细则、处罚幅度、监管机关和生效时间都待正式文本。第一次审议之后仍可能修改；对跨国公司和开源模型如何适用，也没有明确解释。</p>
+<p>原文：<a href="https://www.tmtpost.com/8259269.html" target="_blank" rel="noopener">钛媒体</a> · <a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9rdGpLalA0dFItZFRKb0dYNG85NXZsWFlSWlRRcG9KNE44dmcydHpNWURhclpMTmN3SEh2ZnViRjlMYWQ5MVNDWnlQaVNvZw?oc=5" target="_blank" rel="noopener">36氪（Google 新闻聚合）</a></p>
+<h2 id="sec-6">工具与模型速查</h2>
+<table><thead><tr>
+<th>类别</th>
+<th>名称</th>
+<th>热度</th>
+<th>一句话</th>
+</tr></thead><tbody>
+<tr><td>开源工具</td><td><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></td><td>今日 +1,260</td><td>把一句话需求变成 2D 游戏角色、动作和可玩关卡</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener">opendatalab/MinerU</a></td><td>今日 +968</td><td>把 PDF、Office 文档转成适合 LLM 的 Markdown/JSON</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener">shinyobjectz/raea</a></td><td>今日 +318</td><td>本地 GPU 渲染视频、动效、3D 与游戏</td></tr>
+<tr><td>Agent·MCP</td><td><a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a></td><td>★518,351</td><td>把逆向分析接到 agent 的 MCP 工具箱</td></tr>
+<tr><td>Agent·Harness</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a></td><td>★177,350</td><td>给 coding agent 的跨平台 UI/UX 设计技能</td></tr>
+<tr><td>Agent·Subagent</td><td><a href="https://github.com/VoltAgent/awesome-claude-code-subagents" target="_blank" rel="noopener">VoltAgent/awesome-claude-code-subagents</a></td><td>★27,630</td><td>100+ 领域化 Claude Code 子代理合集</td></tr>
+<tr><td>Agent·Memory</td><td><a href="https://github.com/volcengine/OpenViking" target="_blank" rel="noopener">volcengine/OpenViking</a></td><td>★44,341</td><td>统一 Agent 记忆、知识 RAG 与技能的上下文数据库</td></tr>
+<tr><td>Agent·Hook</td><td><a href="https://github.com/nesaminua/claude-code-lsp-enforcement-kit" target="_blank" rel="noopener">nesaminua/claude-code-lsp-enforcement-kit</a></td><td>★420</td><td>用 hooks 逼 agent 走 LSP 代替 Grep，作者称省约 80% token</td></tr>
+<tr><td>生成模型·视频</td><td><a href="https://huggingface.co/Lightricks/LTX-2.5" target="_blank" rel="noopener">Lightricks/LTX-2.5</a></td><td>18,290 赞 / 3,953,660 下载</td><td>图生视频</td></tr>
+<tr><td>生成模型·视频</td><td><a href="https://huggingface.co/Lightricks/LTX-Video" target="_blank" rel="noopener">Lightricks/LTX-Video</a></td><td>2,501 赞 / 4,963,852 下载</td><td>视频生成</td></tr>
+<tr><td>生成模型·图像</td><td><a href="https://huggingface.co/black-forest-labs/FLUX.1-dev" target="_blank" rel="noopener">black-forest-labs/FLUX.1-dev</a></td><td>16,499 赞 / 231,660 下载</td><td>文生图</td></tr>
+<tr><td>生成模型·图像</td><td><a href="https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy" target="_blank" rel="noopener">black-forest-labs/flux-3-image-klein-comfy</a></td><td>6,448 赞 / 1,275,645 下载</td><td>图像生成与编辑</td></tr>
+</tbody></table>
+<p><strong>三条判断</strong>：<strong>订阅与 Agent 解耦</strong>——<a href="https://github.com/volcengine/OpenViking" target="_blank" rel="noopener">OpenViking</a> 和 <a href="https://github.com/morluto/rea" target="_blank" rel="noopener">MCP 工具</a> 都不绑定单一聊天端。<strong>Agent 栈仍缺默认组合</strong>——五层各有大项目，输入输出契约、权限和审计仍靠自接；<a href="https://github.com/nesaminua/claude-code-lsp-enforcement-kit" target="_blank" rel="noopener">LSP hooks</a> 的“省 80% token”只是作者口径。<strong>生成模型看生态</strong>——LTX 与 FLUX 的高下载量靠 ComfyUI/API 等分发，先看推理链能否维护。</p>
+<p><strong>短剧信号</strong>：① <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQY1ZGYk5memNVSXFvZ1J3QWtzaXlCUU4ya0YxdW1FVzdHenN2c19hYmE5bFo2TWNKNl9TdUg5MENKVTFHVkNzQ0xHWmtqYU1zMFRUOWt0U2NwM3I1dE1JUXlKNS1SZlViVkl3b3JrZFQ4ckl2S3F5Z0UxbFhfZTVGUUR6LVNocjdrRktZSQ?oc=5" target="_blank" rel="noopener">成本下降 85%</a>，价格战开始；② <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1YLTRpNy1iajBzbjVHQ2VobDJZU2ZDQ3U2V0FWNVFtbU51bURud3JmcmItcUNadzg1UDBfenpoUFp6Y0lGODhqX2pTS3FxSDRsVWtEMkJYNUU0QWI4a0s1bGVUcUdST25udW9IdXA0TUtMdV85bExtT1pBLUxNdDg?oc=5" target="_blank" rel="noopener">“南瓜龙”穿帮</a>，低成本供给质量还不稳；③ <a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE05TTRQV3VobExxQnlubGdsMk1pcFVQbFlvT3hhbDhZeDhFYlZvYzhDY2Qtc1VuTWh5ZGN4X0JmSHA3SUV3bFF0dUtWbHEycUFQUXRzQnBuX0VjaThBRFUtd0h6bVFKX3RRSHlsNkVR?oc=5" target="_blank" rel="noopener">“数生光影”大赛办 AIGC 创作者沙龙</a>，平台在补人才供给。比单部剧播放量更有信息量。</p>
+<h2 id="sec-7">模型横评</h2>
+<table><thead><tr>
+<th>模型</th>
+<th>智能指数</th>
+<th>HLE</th>
+<th>TerminalBench</th>
+<th>FrontierCode</th>
+<th>输入/输出</th>
+<th>开源</th>
+</tr></thead><tbody>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6" target="_blank" rel="noopener">Claude Opus 5.6 (max)</a></td><td>65.2</td><td>75.9</td><td>73.7</td><td>50.9</td><td>$4 / $20</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2 (max)</a></td><td>61.9</td><td>74.3</td><td>62.1</td><td>48.8</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (max)</a></td><td>61.5</td><td>73.9</td><td>66.2</td><td>48.4</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (persistent)</a></td><td>60.7</td><td>74.6</td><td>63.6</td><td>48.1</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/grok-5" target="_blank" rel="noopener">Grok 5 (high)</a></td><td>59.8</td><td>59.4</td><td>68.2</td><td>47.8</td><td>$2 / $6</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro (max)</a></td><td>43.2</td><td>52.5</td><td>69.2</td><td>25.5</td><td>$2 / $10</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/ling-3-3-flash" target="_blank" rel="noopener">Ling 3.3 Flash</a></td><td>41.1</td><td>37.1</td><td>61.1</td><td>23.9</td><td>$0.35 / $1.40</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1 (max)</a></td><td>37.4</td><td>29.0</td><td>54.0</td><td>29.7</td><td>$0.07 / $0.35</td><td>否</td></tr>
+</tbody></table>
+<p><strong>综合天花板</strong>仍是 Claude Opus 5.6（max）的 65.2，HLE 75.9、TerminalBench 73.7 也居前。<strong>专项榜被反超</strong>：Omniscience 79.1 的第一是 Claude Fable 5.2（max），高于 Opus 的 76.2；Grok 5 则以 AA-Briefcase 1822 Elo 拿下第一。<strong>最划算</strong>的是 Muse Ember 1.1（max）：37.4 分，$0.07/$0.35，best_value 第一;开源方 Kimi K3.1 Pro 的 TerminalBench 69.2 接近 Opus，但综合 43.2。<strong>速度观察</strong>：Muse Ember 约 286.8、Ling 3.3 Flash 约 200.1 token/s，明显快过 Opus 的 122.3；Grok 5 的 157.7 居中，Kimi 只有 36.8。所有数字取采集时快照，价格和档位分开看。</p>
+<h2 id="sec-8">X 上的声音</h2>
+<ul><li><strong>Thibault Sottiaux（28,781 赞）</strong>：“we should have been way more transparent about” 12 月密集发布 GPT-6.3 Astra、原生音视频、Codex Persistent、Skydive、GPT-Live-1.2、GPT-Ada 的节奏。他说用户不该靠 X 通知才知道账单怎么变；最高赞是对发布节奏的信任反噬（<a href="https://x.com/thsottiaux/status/2138488687654748540" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Amjad Masad（2,597 赞）</strong>：称许多做 AI 的人“misanthropic”，并为 Jensen Huang 的“AI 应受人类控制”辩护。这是无证据的个人攻击式判断，也显示安全争论正从政策辩论滑向站队（<a href="https://x.com/amasad/status/2138187559565971732" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Aaron Levie（450 赞）</strong>：说编程时间被“倒过来”：以前大半花在无聊但必要的维护，现在能把精力放在有趣部分、也更快交付。对“AI 让工程师失业”的争论，这是另一种体感（<a href="https://x.com/levie/status/2138161568659677228" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Swyx（211 赞）</strong>：批评 Pangram 的文本检测“假阳性高得离谱”，质疑句级判断能有什么足够证据。误判会伤人，这是对 AI 检测 hype 的一记反例（<a href="https://x.com/swyx/status/2138456364330443216" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Peter Yang（80 赞）</strong>：对普通人，“足够好的智能 + 极佳人格”可能比最高智能更重要；另可听 Latent Space 新一期，Commure 的 Dhruv Parthasarathy 谈医疗 AI Agents（<a href="https://x.com/petergyang/status/2138443332359700723" target="_blank" rel="noopener">原帖</a> / <a href="https://www.youtube.com/@LatentSpacePod" target="_blank" rel="noopener">节目</a>）。</li></ul>
+<h2 id="sec-9">AI 人物雷达</h2>
+<ul><li><strong>土豆姐（SpaceXSI）</strong>：Howl.Link 的文章标题称，她单月合并 11,000 个 PR、回滚率仅 0.47%，把“AI 垃圾代码”变成生产力。数字没有给出完整统计口径，值得追踪的是评估和回滚流程，而不是把 0.47% 当行业基线（<a href="https://news.google.com/rss/articles/CBMiO0FVX3lxTFByeXFvaGFnSDFaR3VHXzliZlJFSV9IZVZUT3BHZ0ZMQk82NXJxcVhrX3ZmYWcwZjEtZF9N?oc=5" target="_blank" rel="noopener">报道</a>）。</li><li><strong>Sam Altman</strong>：他在采访中说 AI 模型在“重要方面”已比人聪明，同时呼吁监管。能力叙事与政策请求一起说，本质是在争取规则制定权；和“AI 变聪明”本身不是同一件事（<a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxQQkJqLXZKWFRwQlU3M1htNUM3US1Uc3BLRExVb1Z3aWwtSFJDMnNsY1Y1dlNGT3A5UkE1d2hBUTRZTHJEQjNJVmVmdWJISVF3LWxPLS1Wall1NTJGa0w2WUhHQU5NbThkeWUwdUhRZGI4Y1VFV2xIRVFYalpMNXNzeHo1d295QQ?oc=5" target="_blank" rel="noopener">报道</a>）。</li><li><strong>Jensen Huang</strong>：据报道，黄仁勋宣布 NVIDIA 将进军顶尖 AI 大模型研发，并称全程未提 RTX 60。硬件供应商下场做模型，会让“卖铲子”与“挖矿”的边界更模糊（<a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE41Y01TQng4djNmaHR4QlkyRjRPd05Odi1yTHJlVE1fQ0dUS19yeExaMkZnOXIyQnVFbDF6NzJEeFVkS0tXTDEyX3B2dlhiUkdoM0Uxa3JJTUY?oc=5" target="_blank" rel="noopener">报道</a>）。</li><li><strong>Dario Amodei</strong>：Reuters 独家报道称，知情人士称，大约在 Google AI 漏洞曝光同一段时间，Anthropic 也发现了未成功的入侵尝试。细节有限，但“模型公司也是攻击目标”已是共同问题（<a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5" target="_blank" rel="noopener">报道</a>）。</li></ul>
+<h2 id="sec-10">社区实战：掘金、linux.do 与 Reddit</h2>
+<ul><li><strong>五个 Agent 自己去注册 API</strong>：Papermill 用同一份 CSV 给 Claude、Codex、Mistral Vibe、Manus、Gemini 派活：做成给虚构客户 Tidewell Freight 的 PDF，不预给 API key，允许自助注册。四家交回正确报告、账号由 Agent 自建；Mistral 找错网站、Manus 一直等许可。样本 5 个、厂商自测，证明的是“注册可自动化”，不是“Agent 能独立上班”（<a href="https://juejin.cn/post/7725308639754141730" target="_blank" rel="noopener">原文</a>）。</li><li><strong>让大模型动嘴，不让它碰账本</strong>：12306 售票 Agent 的设计把 LLM 当“不可信输入源”：它只理解意图、抽参数、调工具，余票、票价、库存由 Redis Lua/数据库条件更新。座位用位图表示区间占用；写操作要用户点击二次确认并带幂等令牌，模型不能替用户“下单”（<a href="https://juejin.cn/post/7724248634124517395" target="_blank" rel="noopener">原文</a>）。</li><li><strong>开源产品重做先缩交付范围</strong>：从私有 ETF Agent 到开源版本的复盘，重点是缩小交付、保留结果契约和失败反例，用独立测评验证，而不是只贴内部 prompt（<a href="https://juejin.cn/post/7725355185446469659" target="_blank" rel="noopener">原文</a>）。</li></ul>
+<p><code>reddit</code> 本轮 0 条（4 源 HTTP 500，无可审核新帖）；linux.do 50 条热门中 8 条过 AI 筛选。</p>
+<h2 id="sec-11">Agent 工程师补给站</h2>
+<ul><li><strong>基础｜从项目而不是术语入门</strong>：<a href="https://github.com/patchy631/ai-engineering-hub" target="_blank" rel="noopener">patchy631/ai-engineering-hub</a> 收录 93+ 个项目（22 入门/48 进阶/23 高级），覆盖 LLM、RAG、Agent。适合按项目建立直觉；先固定依赖与 API 版本，再照做。</li><li><strong>进阶｜安全审计要“可复现”</strong>：<a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">cloudflare/security-audit-skill</a> 是多阶段安全审计 skill：先审整个代码库，再在 CI 对比变更，并用六个阶段的隔离 agent 在沙箱复现发现。README 要求临时容器/VM、只读挂载仓库、不挂 home；这层边界比“多跑几个 agent”更重要。</li><li><strong>面试｜RAG 和长上下文怎么选？</strong>（<a href="https://github.com/WeThinkIn/AIGC-Interview-Book" target="_blank" rel="noopener">题库</a>；答题骨架为编辑归纳，不是原题或标准答案）骨架：问题性质（精确检索/全库归纳/时效）→ 成本（全文入上下文 vs 按需取块）→ 检索误差和可追溯性 → 混合方案与验证集。易错点是把“长上下文=1M”当免费，忽略延迟、lost-in-the-middle 和每轮重读。</li><li><strong>Bot｜把 agent 接进群聊</strong>：<a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">LangBot</a> 把 workflow、知识库、插件和 Agent 接到 Discord、Slack、Telegram、飞书、钉钉、企业微信等渠道。适合已有社区/客服入口的团队；上线先解决权限、限流、群聊隔离和可回滚插件。</li><li><strong>实战｜跑一年“小生意”</strong>：<a href="https://andonlabs.com/evals/vending-bench-3" target="_blank" rel="noopener">Vending-Bench 3</a> 让两个 agent 组队经营模拟自动售货机公司一年，按期末价值排名。GPT-6.3 Astra（max）六次平均 73,596 美元、每轮 162.86 美元；组队、脚本化和长期记账比单轮调用更能拉开差距。它是模拟题，不是经营预测。</li></ul>
+<h2 id="sec-12">小红书上的 AI 生意</h2>
+<ul><li><strong>如何不上班靠 AI 实现月入 2 万</strong>（4,479 赞 / 8,495 收藏，率 1.9）：副业口吻卖“信息差”；只采到标题和互动，不能验证收入截图或工具链（<a href="https://www.xiaohongshu.com/explore/6b2514e4000000001203c810" target="_blank" rel="noopener">笔记</a>）。</li><li><strong>如何让所有 AI 共享记忆？（小白友好版）</strong>（7,509 赞 / 12,437 收藏，1.66）：教程型收藏，读者想打通多个账号/工具；真实步骤与隐私代价要看原文（<a href="https://www.xiaohongshu.com/explore/6b191fd300000000040181fb" target="_blank" rel="noopener">笔记</a>）。</li><li><strong>Agent 开发三周实习速成路线</strong>（7,409 赞 / 11,915 收藏，1.61）：求职导向的岗位技能地图；卖点是路径与时间承诺，不是已验证的岗位数（<a href="https://www.xiaohongshu.com/explore/6ab51f8f000000001a032ae4" target="_blank" rel="noopener">笔记</a>）。</li><li><strong>AI 创飞一切，右边这些 AI 产品你用上了吗</strong>（18,268 赞 / 27,484 收藏，1.5）：年度工具盘点靠覆盖面换收藏；能变现的是流量和后续合作（<a href="https://www.xiaohongshu.com/explore/6b28dbdd000000002a007b31" target="_blank" rel="noopener">笔记</a>）。</li></ul>
+<h2 id="sec-13">趣闻</h2>
+<ul><li><strong>AI 把篮球场也打成了短剧</strong>：篮球人朱芳雨晒出一段 AI 生成的“组合拳”视频，把巩晓彬打着玩，对方回“朱总我错了”。这更像一个社交梗：生成成本一低，名人互损也能批量做；制作工具和素材授权不可考，笑完别当事实（<a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOcWx2a0djQUIyUnpLVlM1QnNTTGVUQm5qYXA5ekxRbWdlcXNtUndfUnp6ZzBRUExwbnN2UHVMeTBYWnkzNGt0cG92c2c3SlBESFd5R2NOMmZmRlE4U0xneHJpcGwtOG9EWmN5ZzNmRlJVQklaeXNaRXpQUFZKUlFhd1QxVmI?oc=5" target="_blank" rel="noopener">来源</a>）。</li></ul>
+<h2 id="sec-14">骚操作</h2>
+<ul><li><strong>删掉 Agent 的文件工具，真省 Token 吗？</strong> 这题可以照做但别只信结论：在迷你 harness 中固定 system prompt、同一模型、同一任务，分别给“read/write/edit + bash”和“只给 bash”；对每个任务的输入 token、步数与历史里最大的文本块记账。作者的 3 任务结果是总输入降 17.1%，但 CSV 去重任务反涨 33.6%——多绕一轮的 <code>awk</code> 输出会被后面每轮重读。想复制，至少跑多轮、固定温度，并记录每次对话历史的字节数（<a href="https://juejin.cn/post/7725346378768744475" target="_blank" rel="noopener">原文</a>）。</li></ul>
+<h2 id="sec-15">论文速览</h2>
+<ul><li><strong><a href="https://huggingface.co/papers/2612.48633" target="_blank" rel="noopener">Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use</a>（42 赞）</strong>：腾讯的纯 GUI agent，只靠截图、鼠标和键盘控制 macOS/Windows/Ubuntu，不借 shell 或应用 API。官方自报 macOS MacArena 89.6%、MacAgentBench 75.0%，Ubuntu OSWorld2.1 56.1%，Windows Agent Arena 67.5%；卖点是小模型与“用户可看、可打断”的桌面轨迹。结果仍是作者自测。</li><li><strong><a href="https://huggingface.co/papers/2612.48479" target="_blank" rel="noopener">R-DiT: Recursive Diffusion Transformers</a>（23 赞）</strong>：让扩散模型在每一步内反复调用共享 Transformer block，把 recursion depth 当作除采样步数、参数规模之外的第三条 scaling 轴；时间自适应递归按预算分配深度。作者报告 ImageNet 256×256 上仅 1/3 个 block 的 FID 为 2.25/1.65，文字生图 GenEval 从 13.46 升到 81.12。</li><li><strong><a href="https://huggingface.co/papers/2612.46057" target="_blank" rel="noopener">From Pixels to Sounds — Towards Native Omni-Modal Understanding</a>（9 赞）</strong>：NEO-Omni 用统一无编码器 backbone 处理音频、视频、文本 token，将音视频按时间交错并扩展 Native RoPE。作者称用约 81B 额外训练 token，9B 版在 10 个音频/音视频理解基准上平均超 Gemma 4 12B Unified 9.58 分，2B 版也在 8/10 项胜出。</li></ul>
+<h2 id="sec-16">中文圈信号</h2>
+<ul><li><strong>校招 AI 岗“大量释放”，非相关专业怎么进？</strong> 知乎热榜的提问本身不能证明岗位数量，但它把 AI 行业的人才入口焦虑摆上台面：会调 API 不等于会做产品，能讲清评测、评测集、失败成本的人更能被看见（<a href="https://www.zhihu.com/question/2030227440241467818" target="_blank" rel="noopener">知乎</a>）。</li><li><strong>华为六重图案化 DUV 光刻专利</strong>在知乎热问“能否挑战 1.4nm 级芯片密度”。这是光刻/计算芯片话题，不是 AI 专利；但 AI 算力竞争最终会回到制造能力，值得当作产业风向标（<a href="https://www.zhihu.com/question/2121200347935004557" target="_blank" rel="noopener">知乎</a>）。</li><li><strong>linux.do 热帖称“Anthropic 国安团队员工宣称中国窃取了美国权重”</strong>（230 赞 / 4,636 浏览）：这是社区贴出的“某员工声称”，不应写成已证实事实；它也说明模型权重、蒸馏与出口管制，正从中美政策变成一线技术圈的日常争论（<a href="https://linux.do/t/3459520" target="_blank" rel="noopener">帖子</a>）。</li></ul>
+<h2 id="sec-17">快讯</h2>
+<p><strong>模型｜阿里 Qwen-Audio-4 Live/ASR/TTS 三线更新</strong>：官方页和 MarkTechPost 汇总了低时延实时语音、153 语言 ASR、138 语言 TTS 的能力。语音模型正在从单轮转写走向可打断的全双工，选型别只看 WER，还要看打断延迟与工具调用时的持续感知（<a href="https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/" target="_blank" rel="noopener">MarkTechPost</a>）。</p>
+<p><strong>公司｜腾讯发新年全员信</strong>：据 36Kr，所有核心业务都要站上 AI 前线、开启新一轮创业。管理层表态意味着预算、KPI 与 AI 岗位会继续增加；具体组织调整还需跟进（<a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1adFlKRTBmcThBRTQwc0ctd3drek5PcUxESGtqT2lDZlVORW9VT19qeXZ1UFJWQU50dzRyaExNSTNPTmJPcXlLSURVbVZTZ25PbEprb3JkT0x2d2hFeGc?oc=5" target="_blank" rel="noopener">36Kr</a>）。</p>
+<p><strong>产品｜Storybook 11 发布</strong>：新增智能体能力、CSF 4 Factory API 和无界面 CLI。组件库工作流正在面向 agent 输出可检查的结构，而不只是给人类看的页面（<a href="https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m" target="_blank" rel="noopener">InfoQ</a>）。</p>
+<p><strong>开源｜Verve：纯 Rust 浏览器</strong>：linux.do 上的项目分享称其走独立路线，不用 Chromium。浏览器是 agent 的“屏幕”，但自研内核能否跟上网页兼容性和安全修复，要看后续版本而不是 demo（<a href="https://linux.do/t/3460771" target="_blank" rel="noopener">linux.do</a>）。</p>
+<p><strong>基础设施｜华为昇腾 Atlas 650E 单卡解码破 5000 tokens/s</strong>：在 128K 上下文、DeepSeek-V4.1-Flash 上，官方称 16 卡 1P1D 架构的单卡纯解码达 5078 tokens/s，端到端吞吐比上一版最高升 81.4%。测试用模拟负载和指定投机采信长度，实际业务会随分布变化（<a href="https://www.ithome.com/1/050/668.htm" target="_blank" rel="noopener">IT 之家</a>）。</p>
+<p><strong>基础设施｜FCC 批准 Starcloud 部署至多 88,000 颗卫星</strong>：用于轨道数据中心；此前 11 月 FCC 已批准 SpaceX 至多 100 万颗。太空算力的批文速度和落地成本仍是两回事（<a href="https://www.techmeme.com/261231/p19#a261231p19" target="_blank" rel="noopener">Bloomberg 转引</a>）。</p>
+<p><strong>生态｜AI 训练条款让《神鬼寓言》失去多语种配音</strong>：由于演员与微软在保留录音用于生成式 AI 的条款上谈崩，游戏将不提供法语、意大利语等配音。训练授权会直接影响产品内容，不只是法律团队的边角问题（<a href="https://www.ithome.com/1/050/675.htm" target="_blank" rel="noopener">IT 之家</a>）。</p>
+<p><strong>医疗｜医学影像“长程智能体”测试基准发布</strong>：国内媒体报道该基准面向多步骤阅片与报告生成，强调“长程思考”而非单张图判读。对医用 AI，报告可追溯与临床责任比刷分更重要（<a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE16QmJ2RUpaajdWYmRicmlrN2dOR1lxaHBUcmpRYzhaN2pDekV4OWlqV1NwU2tZTGFJc0ZLdzlzZTJIX0c0WXJqWWNCVlBVNE5rcnZkc2t4N3NZcjVQdXNmYWVyemkzUFRlZWtMVV8xdW4?oc=5" target="_blank" rel="noopener">聚合报道</a>）。</p>
+<h2 id="sec-18">可选选题</h2>
+<ol><li><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener">隐私开关之后：一份可上传遥测清单</a>。</li><li><a href="https://river.ai/river-1-base" target="_blank" rel="noopener">4 人 60 天、2.66T 参数：River-1-Base 的账本</a>。</li><li><a href="https://www.tmtpost.com/8259269.html" target="_blank" rel="noopener">AI 法一审后，企业要补的三张表</a>。</li></ol>
+<hr>
+<p><em>本文由 AI 自动采集 50+ 个信源（含 X、Reddit、掘金、linux.do、小红书、抖音热榜、HN、arXiv、Agent 知识与人物雷达）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。本期采集 53 个源成功、1 个失败，397 条原始、262 条保留、246 个聚类；小红书 542 条、linux.do 50 条，Reddit 4 个源均 HTTP 500 为 0 条。</em></p>
+<footer><span>自动生成于 2027-01-01 08:21</span><span>6482 字</span></footer>
+</main></div></body></html>
