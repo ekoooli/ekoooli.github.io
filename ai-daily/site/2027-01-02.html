@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316151a'/%3E%3Cpath d='M16 4.5l3 8.3 8.5 3.2-8.5 3.2-3 8.3-3-8.3-8.5-3.2 8.5-3.2z' fill='%23f08b52'/%3E%3C/svg%3E">
+<title>隐私账单又添一笔：Anthropic 误传聊天标题两年，Arcee 端出 426B 开放权重｜AI 日报 01-02</title><style>
+:root{--bg:#fbfaf8;--fg:#1c1b19;--muted:#6b6863;--line:#e4e0d9;--accent:#b4531f;--card:#fff}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16151a;--fg:#e8e6e1;--muted:#9b978f;--line:#302d35;--accent:#f08b52;--card:#1d1c22}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.layout{max-width:1120px;margin:0 auto;padding:48px 22px 120px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+.side{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto;
+  font-size:13.5px;line-height:1.6;padding-right:6px}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.side .brand{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.side .brand a{color:var(--fg);text-decoration:none;border:0}
+.side .day{color:var(--muted);font-size:12px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.side h4{margin:22px 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:block;color:var(--muted);text-decoration:none;border:0;padding:3px 0 3px 10px;
+  border-left:2px solid transparent;transition:color .15s,border-color .15s}
+.side nav a:hover{color:var(--fg);border-left-color:var(--line)}
+.side nav a.active{color:var(--accent);border-left-color:var(--accent)}
+.side ul{list-style:none;margin:0;padding:0}
+.side ul li{margin:0 0 6px}
+.side ul a{color:var(--muted);text-decoration:none;border:0;display:block}
+.side ul a:hover{color:var(--fg)}
+.side ul .cur{color:var(--accent);font-weight:600}
+.side ul .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+main{min-width:0}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+h1+p{font-size:17px;color:var(--muted)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(180,83,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:4px 0}
+blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid var(--accent);
+  background:var(--card);color:var(--muted);font-size:15px}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(127,127,127,.12);padding:1.5px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:16px}
+/* 归档总览 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);
+  transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card a{color:var(--fg);text-decoration:none;border:0;font-weight:600;line-height:1.45;display:block}
+.card .d{font-size:12px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.card .w{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:26px;padding:28px 18px 80px}
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .side nav{columns:2;column-gap:18px}
+  h1{font-size:24px}
+}
+</style></head><body>
+<div class="layout">
+<aside class="side">
+
+<div class="brand"><a href="./">AI DAILY</a></div>
+<div class="day">2027-01-02</div>
+<h4>本期目录</h4>
+<nav><a href="#sec-1">今天值得知道的 9 件事</a><a href="#sec-2">焦点一｜Anthropic 把聊天标题发给 Sift 两年：反欺诈数据也越界了</a><a href="#sec-3">焦点二｜Arcee 端出 426B Neo-Flash：开放权重仍要卷预训练</a><a href="#sec-4">焦点三｜TinyASR：30–38 MiB 的 75 语种语音识别，把 ASR 拉回端侧</a><a href="#sec-5">焦点四｜Tiiny 复现 4B 编程 Agent：把 794 个任务和训练流程也开源</a><a href="#sec-6">工具与模型速查</a><a href="#sec-7">模型横评</a><a href="#sec-8">X 上的声音</a><a href="#sec-9">AI 人物雷达</a><a href="#sec-10">社区实战：掘金、linux.do 与 Reddit</a><a href="#sec-11">Agent 工程师补给站</a><a href="#sec-12">小红书上的 AI 生意</a><a href="#sec-13">趣闻</a><a href="#sec-14">骚操作</a><a href="#sec-15">论文速览</a><a href="#sec-16">中文圈信号</a><a href="#sec-17">快讯</a><a href="#sec-18">可选选题</a></nav>
+<h4>历史日报</h4>
+<ul><li><a class="cur" href="2027-01-02.html">01-02 · 隐私账单又添一笔：Anthropic 误传聊</a></li><li><a class="" href="2027-01-01.html">01-01 · 隐私开关不是安全边界：ChatGPT 桌面端</a></li><li><a class="" href="2026-12-31.html">12-31 · 小米机器人连折 3294 个料箱，Qwen-</a></li><li><a class="" href="2026-12-30.html">12-30 · Gemini 4 代码被偷，482B 视频模</a></li><li><a class="" href="2026-12-29.html">12-29 · Claude Desktop 被逆向出 Um</a></li><li><a class="" href="2026-12-28.html">12-28 · 17 个 Agent 自己办婚礼，还训出“女</a></li><li><a class="" href="2026-12-27.html">12-27 · 4.8GB 小模型能在笔电跑 Agent，C</a></li><li><a class="" href="2026-12-26.html">12-26 · 同规模开源 Flash 从 30 分涨到 4</a></li><li><a class="" href="2026-12-25.html">12-25 · 17 个 Agent 办了场婚礼，微软把照片</a></li><li><a class="" href="2026-12-24.html">12-24 · 754B 模型把推理走两遍，Anthropi</a></li><li><a href="./">全部归档 →</a></li></ul>
+</aside>
+<main>
+<header class="top"></header>
+<h1>隐私账单又添一笔：Anthropic 误传聊天标题两年，Arcee 端出 426B 开放权重｜AI 日报 01-02</h1>
+<p>新年第一天，两份关于“边界”的账本同时更新：Anthropic 承认把聊天、项目和产物标题误发给反欺诈服务 Sift，最长持续两年半；Arcee 把 426B 的 Neo-Flash 与 206B 的 Neo-Lite 开放权重摆上桌。小模型侧，TinyASR 把 75 语种语音识别压进 30–38 MiB，Tiiny 则公开了 4B 编程 Agent 的训练流水线；平台侧，安徽卫视全 AI 跨年晚会和微短剧专项治理成了新的讨论入口。</p>
+<h2 id="sec-1">今天值得知道的 9 件事</h2>
+<ul><li><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">Anthropic 承认向 Sift 误传聊天标题和部分位置数据两年</a></li><li><a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base" target="_blank" rel="noopener">Arcee 发布 426B Neo-Flash 和 206B Neo-Lite 开放权重模型</a></li><li><a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TinyASR：30–38 MiB 的 75 语种本地语音识别登上 HF 热门</a></li><li><a href="https://huggingface.co/Tiiny/OpenFrogNano-4B" target="_blank" rel="noopener">Tiiny 开源 4B 编程 Agent 的 794 任务训练流水线</a></li><li><a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/" target="_blank" rel="noopener">Qwen Image 3.5 与 Qwen Audio 4 发布，这次没有开放权重</a></li><li><a href="https://news.mydrivers.com/1/1177/1177492.htm" target="_blank" rel="noopener">安徽卫视跨年晚会：主持人、演员、观众均为 AI</a></li><li><a href="https://theinitium.com/20270102-mainland-ai-short-drama-insider-zh-hans/" target="_blank" rel="noopener">微短剧专项治理：要求降低“霸总”“重生”“逆袭”占比</a></li><li><a href="https://www.techmeme.com/270101/p9#a270101p9" target="_blank" rel="noopener">美国候任众议院议长 Jeffries 呼吁暂停先进 AI 模型开发</a></li><li><a href="https://www.techmeme.com/270101/p11#a270101p11" target="_blank" rel="noopener">Plaud 承认部分客户录音、转写和 AI 摘要遭未授权访问</a></li></ul>
+<h2 id="sec-2">焦点一｜Anthropic 把聊天标题发给 Sift 两年：反欺诈数据也越界了</h2>
+<p><strong>发生了什么</strong>：Anthropic 在 1 月 1 日更新帮助中心文档，承认“无意中”把聊天、项目和 artifact 标题发给反欺诈供应商 Sift。受影响范围是网页版和桌面版 Claude 的所有档位（2024 年 6 月至 2026 年 12 月），Claude Code 网页版（2026 年 1–5 月）、Claude Code 桌面版（2026 年全年）和 Claude Duet（2026 年 9–12 月）也在此列。用户若给移动 App 开过位置权限，Sift 还可能在 2025 年 9 月至 2026 年 7 月收到位置。标题可能是 Claude 自动摘要，也可能逐字引用 prompt；带预填 prompt 的页面地址也含信息。Anthropic 称完整对话没有共享；官方还说明标题未从 API、Bedrock、Vertex AI、Foundry、终端 CLI、Desktop 3P 模式和政务版发出。</p>
+<p><strong>技术要点</strong>：数据是随反欺诈流程流向供应商的，并非被攻击者窃取；但“为了账号安全”不需要标题全文、预填 prompt 和位置，合规边界不是看字段有没有密码，而是看它是否足以识别用户或暴露内容。此前几天，Claude Desktop 的 Umber Finch、Glistening Summit 等设备信息模块已被移除；现在同一周又发现 Sift 的过度共享，说明问题出在遥测清单和供应商数据最小化，而不只是某一个开关。</p>
+<p><strong>为什么重要</strong>：聊天标题通常由模型生成摘要，但也可能原文照抄需求、代码名或隐私细节；“没有拿数据训练”不等于“数据不必送到 vendor”，更不等于它会被及时删除。所有档位都受影响也打破了“付费企业版更稳”的假设。CTO Rahul Patil 表示已找到一些错误，将发布隐私原则并审计供应商与采集流程。</p>
+<p><strong>怎么用</strong>：官方要求 iOS / Android App 升级到 1.260709 或更新版本，网页刷新已开标签、桌面端重启 Claude Desktop。团队应把“标题、页面 URL、位置权限”列进模型供应商的 subprocessor 审查：能不传就不传，必须传的要有目的限制、保留期和删除回执。</p>
+<p><strong>待确认</strong>：Sift 的数据是否落盘、保留多久、是否还有其它接收方；Anthropic 声称 Sift 不会用于训练，但目前没有独立审计。页面地址具体带哪些查询参数、对企业和教育账户的实际暴露程度，也要等更细的样本。</p>
+<p>原文：<a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" target="_blank" rel="noopener">Anthropic 官方说明</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">The Verge</a></p>
+<h2 id="sec-3">焦点二｜Arcee 端出 426B Neo-Flash：开放权重仍要卷预训练</h2>
+<p><strong>发生了什么</strong>：Arcee 在 1 月 1 日发布两个<strong>基础模型</strong> Neo-Flash-Base 和 Neo-Lite-Base。Flash 是 426B 总参、7.04B 单遍激活参数，计入层循环后每 token 的权重激活为 13.19B；它用约 19 天训练 18T tokens，最后 7.5T 在开启层循环的状态下训练。Lite 是 206B 总参、4.07B 激活，训了 65T tokens；Arcee 说它是早先内部训练、这次一并公开的模型。两者都走 OpenMDW 1.1 许可，先在 64K 上下文预训练；Flash 还做了 3T tokens 的 512K 中训，预训练语料里 40% 是代码。</p>
+<p><strong>技术要点</strong>：Neo-Flash 最特别的是把中部 24 层重复走三遍，48 层模型获得 96 层的有效深度；配合 576 个路由专家里每次只激活 4 个的 144× 稀疏度，以及 NoPE、Scalable-Softmax 等长上下文设计。它专门把 repo、PR 和合成的代码任务写进预训练，目标是 agentic coding。Arcee 还称它在 Uncheatable Eval 的代码 loss 上到达 Pareto 前沿；这是自家评测，不能直接替代第三方结论。Lite 则用 128× 专家稀疏和 SMEBU 平衡路由。这些都不是“开源一个聊天壳”，而是把成本压在大规模预训练和路由上。</p>
+<p><strong>为什么重要</strong>：开放权重不再只做小模型和小幅微调，前沿团队开始公开上百 B 级的 base checkpoint。Arcee 把训练天数、token、激活参数和路由比都写出来，给了研究团队可复用的 scaling 参照；但 base 模型没有对齐成聊天助手，直接按 API 模型来比不合法。许可证也不是 Apache-2.0，商用前要读 OpenMDW 条款。</p>
+<p><strong>怎么用</strong>：从 Hugging Face 下载 <code>arcee-ai/Neo-Flash-Base</code> 或 <code>arcee-ai/Neo-Lite-Base</code>；按模型卡用 vLLM 或 Transformers 起纯文本补全，再按自己的代码、语言或 agent 轨迹做 post-training。先测显存、吞吐与许可证，不要拿 7B 模型的成本预期套它。</p>
+<p><strong>待确认</strong>：参数量、训练天数和效果主要来自 Arcee 自测，尚无第三方复现；“层循环后 13.19B 激活”的计费、缓存和并行实现会直接影响实际成本。Neo-Flash 的每 token 激活计入了重复层，不能与常规 MoE 的 active 参数直接横比。OpenMDW 1.1 的具体义务也要逐条确认。</p>
+<p>原文：<a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base" target="_blank" rel="noopener">Arcee 公告</a> · <a href="https://huggingface.co/arcee-ai/Neo-Flash-Base" target="_blank" rel="noopener">Neo-Flash-Base 模型卡</a></p>
+<h2 id="sec-4">焦点三｜TinyASR：30–38 MiB 的 75 语种语音识别，把 ASR 拉回端侧</h2>
+<p><strong>发生了什么</strong>：Hugging Face 的热门模型列表中，<code>TelegramMessenger/TinyASR</code> 以 4,200 赞、284,439 次下载排在最前。它是 Apache-2.0 的 <code>tinyasr</code> 库和一组 INT4 Zipformer 模型，每个语言包压缩后约 30–38 MiB，运行时占用约 100 MiB 内存，覆盖 75 种语言和文字变体；仓库同时提供 float32 训练/反量化 checkpoint。</p>
+<p><strong>技术要点</strong>：它把流式实时识别与说完后的全上下文二次识别分开，后者用 beam=4 提升准确率；内置标点、大小写、词级时间戳、长段落切分、Silero VAD、轮次结束检测和 <code>tinylid</code> 语种识别。实现用 Rust + SIMD，提供 C API 和 WebAssembly，支持手机、桌面和浏览器。模型卡列了 38 个 ASR 语言包、40 个 float32 检查点，另有约 4 MiB 的 78 语 <code>tinylid</code> 和 700 KB 的段落切分器 <code>tinypar</code>。作者测出在 Galaxy Z Fold7 上约 39× 实时，在 Apple M5 Pro 四线程上约 120×，Chrome 四线程约 60×，但都应视为作者口径。</p>
+<p><strong>为什么重要</strong>：语音 Agent 往往把 ASR 交给云端，延迟、按键说话和上传录音是三个独立成本。TinyASR 让端侧听写能离线跑，在本地做 VAD → ASR → LLM → TTS 的闭环，不必每句话都经过网络；WebAssembly 也意味着网页表单、字幕、会议记录能直接内嵌识别。对车载、浏览器插件和无障碍字幕，断网可用、录音不出设备比刷榜更实际。</p>
+<p><strong>怎么用</strong>：先从模型卡和 <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">GitHub 仓库</a> 的 integration 文档选 Rust/C/WASM 路径；语音入口先加 VAD 和 end-of-turn，再接小模型做意图判断。仓库还放了训练、微调、量化和导出脚本，方便按自己的口音、行业词汇继续训练。它是识别组件，不是完整语音助手，也不能天然解决多人说话、回声消除或长音频的说话人分离。</p>
+<p><strong>待确认</strong>：各语种准确率、噪声环境和不同硬件的实测数据在完整 benchmark 里；速度快不等于识别准。任何“30–38 MiB 识别 75 语”的宣传都该先问各语种质量与许可证。模型权重和第三方组件许可、手机后台电池和隐私权限也要单独确认。</p>
+<p>原文：<a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">Hugging Face 模型卡</a> · <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">GitHub</a></p>
+<h2 id="sec-5">焦点四｜Tiiny 复现 4B 编程 Agent：把 794 个任务和训练流程也开源</h2>
+<p><strong>发生了什么</strong>：InfoQ 12 月 31 日报道，Tiiny AI 的 <code>OpenFrogNano-4B</code> 以 Qwen3.5-4B 为起点，经 3 轮纯强化学习、使用 794 个合成 SWE 任务，SWE-bench Verified 的 avg@3 从 40.73% 升到 61.33%，SWE-bench Pro V2 从 31.93% 升到 51.61%。模型卡称它在同一 harness 下比 Microsoft 的 <code>FrogNano-4B-2609</code> 高 2.39 个百分点，并特意写明“不隶属于微软、未获微软背书”。</p>
+<p><strong>技术要点</strong>：它不做 teacher distillation，只用可执行测试的 RL 反馈；训练栈包含 TaskPilot（生成并校准仓库任务）、改造的 OpenFrogNano-RL、Hermes Agent 执行容器。作者公开三轮检查点、794 个任务的隐藏测试和评分元数据，以及 SDK、RL 和 TaskPilot 代码。模型卡称微软版本用了约 1,500 个任务和 5 轮，这个版本只用约一半任务、3 轮。SWE-bench Verified 的评测是 131K 上下文、每轮最多 8,192 输出 token、最多 150 轮——指标和 harness 必须一起读。</p>
+<p><strong>为什么重要</strong>：微软的 FrogNano-4B 只给权重，外部团队很难知道如何复现。Tiiny 补的是训练过程的可观察性：几步、什么数据、怎么验证，比单看 4B 的分数更有价值。模型与训练代码以 Apache-2.0 放行，让独立团队能在一个可修改的 4B 配方上继续。44 亿参数的小模型靠长期工具循环和可验证奖励打进代码任务，也给低成本本地 coding agent 一条现实路线。</p>
+<p><strong>怎么用</strong>：先读 Hugging Face 模型卡里的评测条件，再用其任务生成和 RL 脚本做自有代码库的复现；想本地跑可试社区 GGUF，但量化会改变质量。把 SWE-bench 数字之外的权限隔离、测试覆盖、代码泄漏评估补上，再决定是否进生产。</p>
+<p><strong>待确认</strong>：结果由作者自测，也缺同条件第三方评测；是否与公开测试集重叠、794 个合成任务在更多仓库上的泛化都不明；3 轮 RL 的任务生成配方能否迁移到非 SWE 任务也有待验证。它也不是通用聊天模型；微软与 Tiiny 的关系仅是独立复现，读者应等第三方复现。</p>
+<p>原文：<a href="https://huggingface.co/Tiiny/OpenFrogNano-4B" target="_blank" rel="noopener">Hugging Face 模型卡</a> · <a href="https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg" target="_blank" rel="noopener">InfoQ 报道</a></p>
+<h2 id="sec-6">工具与模型速查</h2>
+<table><thead><tr>
+<th>类别</th>
+<th>名称</th>
+<th>热度</th>
+<th>一句话</th>
+</tr></thead><tbody>
+<tr><td>开源工具</td><td><a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">ccch1mneyyy/dsh-Go</a></td><td>今日 +1,432</td><td>把 DeepSeek Harness、Claude Code、Codex 等 agent 放进手机，也能遥控电脑</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">BaaRai/ARTEX</a></td><td>今日 +846</td><td>自托管自主渗透测试平台，带可复现 proof bundle 和 Go verifiers</td></tr>
+<tr><td>开源工具</td><td><a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">wrong-nebula/sculta</a></td><td>今日 +581</td><td>1.2 MB 纯 Rust 3D 建模引擎，给 Agent 用的 headless Blender 替代品</td></tr>
+<tr><td>Agent·MCP</td><td><a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Graphify-Labs/graphify</a></td><td>★168,092</td><td>把代码库、文档、SQL schema 和 PDF 变成可查询的知识图</td></tr>
+<tr><td>Agent·Harness</td><td><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">deepseek-ai/deepseek-harness</a></td><td>★303,746</td><td>插件化的 DeepSeek Harness，一切能力可插拔</td></tr>
+<tr><td>Agent·Subagent</td><td><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener">wshobson/agents</a></td><td>★44,339</td><td>跨 Claude Code、Codex、Cursor 等宿主的 agent/skill/插件市场</td></tr>
+<tr><td>Agent·Memory</td><td><a href="https://github.com/topoteretes/cognee" target="_blank" rel="noopener">topoteretes/cognee</a></td><td>★34,362</td><td>给 Agent 用的可查询长期记忆层</td></tr>
+<tr><td>Agent·Hook</td><td><a href="https://github.com/tzachbon/claude-model-router-hook" target="_blank" rel="noopener">tzachbon/claude-model-router-hook</a></td><td>★122</td><td>按任务复杂度自动切模型档位的 Claude Code hook</td></tr>
+<tr><td>生成模型·视频</td><td><a href="https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B" target="_blank" rel="noopener">Wan-AI/Wan2.2-TI2V-5B</a></td><td>1,408 赞 / 25,089 下载</td><td>文生视频</td></tr>
+<tr><td>生成模型·视频</td><td><a href="https://huggingface.co/sand-ai/MAGI-2" target="_blank" rel="noopener">sand-ai/MAGI-2</a></td><td>747 赞 / 3,198 下载</td><td>文生视频，trending 581</td></tr>
+<tr><td>生成模型·图像</td><td><a href="https://huggingface.co/Qwen/Qwen-Image-2.1" target="_blank" rel="noopener">Qwen/Qwen-Image-2.1</a></td><td>4,041 赞 / 383,952 下载</td><td>文生图</td></tr>
+<tr><td>生成模型·图像</td><td><a href="https://huggingface.co/krea/Krea-2-Turbo" target="_blank" rel="noopener">krea/Krea-2-Turbo</a></td><td>2,483 赞 / 79,239 下载</td><td>快速文生图</td></tr>
+</tbody></table>
+<p><strong>三条判断</strong>：一是<strong>订阅与 Agent 解耦</strong>——<code>dsh-Go</code> 这类客户端把同一份 harness 搬到手机，Graphify 给不同宿主共用知识图，用户对某个聊天端口的依赖在减少。二是<strong>Agent 栈仍缺默认组合</strong>——上下文图、记忆、子 agent、模型路由各有热门项目，但权限、评测和审计接口仍要自己接。三是<strong>生成模型看生态</strong>——Qwen Image 2.1 的量化/魔改版本赞数更高，Wan 2.2 的下载也有大量 Comfy 生态分发；选型先看显存、许可和推理链，而不是只比榜单。</p>
+<p><strong>短剧信号</strong>：① 安徽卫视跨年晚会全程使用 AI 制作，开播前标注“本节目由 AI 生成制作，画面为节目艺术呈现”；网友认为新颖，也有人说“像看了部 AI 短剧”（<a href="https://news.mydrivers.com/1/1177/1177492.htm" target="_blank" rel="noopener">快科技</a>）。② 端传媒的从业者自述称，12 月 1 日微短剧专项治理推进会要求大幅降低“霸总”“重生”“逆袭”题材占比，公司当天搁置项目、复查将上线作品（<a href="https://theinitium.com/20270102-mainland-ai-short-drama-insider-zh-hans/" target="_blank" rel="noopener">端传媒</a>）。③ 另有<a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Lby1SbFZUMkpENmlReUJIMTQ1cFhFS1A3UlR5X0FGcEpULUhtbFJZNmI1c0dvX2ljdHRPX3MwZ3NaTkQtZVZwNFFCSFpEeVNUX2owRENnLXQ0bmFET0pFYw?oc=5" target="_blank" rel="noopener">澎湃报道</a>称，一位 84 岁老太认定 AI 短剧男星爱上自己、一度失联；虚构亲密关系对脆弱观众的伤害，也是平台必须处理的另一半。</p>
+<h2 id="sec-7">模型横评</h2>
+<table><thead><tr>
+<th>模型</th>
+<th>智能指数</th>
+<th>HLE</th>
+<th>TerminalBench</th>
+<th>FrontierCode</th>
+<th>输入/输出</th>
+<th>开源</th>
+</tr></thead><tbody>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-opus-5-6" target="_blank" rel="noopener">Claude Opus 5.6 (max)</a></td><td>65.2</td><td>75.9</td><td>73.7</td><td>50.9</td><td>$4 / $20</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/claude-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2 (max)</a></td><td>61.9</td><td>74.3</td><td>62.1</td><td>48.8</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (max)</a></td><td>61.5</td><td>73.9</td><td>66.2</td><td>48.4</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/gpt-6-3-astra" target="_blank" rel="noopener">GPT-6.3 Astra (persistent)</a></td><td>60.7</td><td>74.6</td><td>63.6</td><td>48.1</td><td>$8 / $40</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/grok-5" target="_blank" rel="noopener">Grok 5 (high)</a></td><td>59.8</td><td>59.4</td><td>68.2</td><td>47.8</td><td>$2 / $6</td><td>否</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/kimi-k3-1-pro" target="_blank" rel="noopener">Kimi K3.1 Pro (max)</a></td><td>43.2</td><td>52.5</td><td>69.2</td><td>25.5</td><td>$2 / $10</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/ling-3-3-flash" target="_blank" rel="noopener">Ling 3.3 Flash</a></td><td>41.1</td><td>37.1</td><td>61.1</td><td>23.9</td><td>$0.35 / $1.40</td><td>是</td></tr>
+<tr><td><a href="https://artificialanalysis.ai/models/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1 (max)</a></td><td>37.4</td><td>29.0</td><td>54.0</td><td>29.7</td><td>$0.07 / $0.35</td><td>否</td></tr>
+</tbody></table>
+<p><strong>综合天花板</strong>仍是 Claude Opus 5.6（max）的 65.2，HLE 75.9、TerminalBench 73.7 和 FrontierCode 50.9 都居首。<strong>专项榜被反超</strong>：Omniscience 79.1 的第一是 Claude Fable 5.2（max），高于 Opus 的 76.2；开源最前的 Kimi K3.1 Pro（max）综合 43.2，但 TerminalBench 69.2 已高于 Fable 的 62.1、Astra 的 66.2 和 Grok 5 的 68.2。<strong>最划算</strong>是 Muse Ember 1.1（max）：37.4 分，$0.07/$0.35；<strong>速度</strong>上它约 281.7 tokens/s，Ling 3.3 Flash 约 198.4，而 Opus 约 122.1、Kimi 仅 37.4。数字是采集时快照。</p>
+<h2 id="sec-8">X 上的声音</h2>
+<ul><li><strong>Thibault Sottiaux（11,913 赞）</strong>：回应 Codex 在关闭 analytics 后仍上传 diff 的问题，强调关闭训练的数据不会被用于训练，服务端会执行该设置，并承认 6 月的客户端 bug。这是理解“客户端开关不是隐私边界”的一手说法（<a href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Amjad Masad（1,281 赞）</strong>：在 Arcee 两个开放权重模型发布当天只写“US open-weights FTW!”。没有技术论证，但清楚表达了美国 builder 对开放权重阵营的站位（<a href="https://x.com/amasad/status/2138704288365101503" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Aaron Levie（596 赞）</strong>：把网络安全列为 2027 年企业 AI 的首要话题，理由是企业必须投入大量工程资源应对 agent 带来的新攻击面。值得看的是资源分配的判断，不是把预测当事实（<a href="https://x.com/levie/status/2138684821333537222" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Garry Tan（180 赞）</strong>：说自己大幅砍掉 <code>gstack</code>，用 evals 保证只留下“比无 skill 基线更能改善模型结果”的上下文。把 context/skill 当可评测资产，比继续堆提示更可执行（<a href="https://x.com/garrytan/status/2138824894683271242" target="_blank" rel="noopener">原帖</a>）。</li><li><strong>Peter Yang（70 赞）</strong>：跨年夜让 Grok、Neon、Opus 三个模型在 high 档各自读母亲的 CT、互相辩论，最后给建议。这是个人体验而非医疗结论，值得看的是多模型独立复核的流程设计（<a href="https://x.com/petergyang/status/2138860397189124410" target="_blank" rel="noopener">原帖</a>）。</li></ul>
+<p><strong>播客</strong>：Latent Space 12 月 31 日发了 <a href="https://www.youtube.com/@LatentSpacePod" target="_blank" rel="noopener">Gergely Orosz 的年终回顾</a>，聊“创造运气”和 2026 的高频话题；适合作为跨年度回看材料。</p>
+<h2 id="sec-9">AI 人物雷达</h2>
+<ul><li><strong>xQc</strong>：标题称他在跨年直播测了 Grok 5，吸引 700K 观众。直播实测能把延迟、多轮指令和模态切换的短板直接暴露给用户；数据来自聚合标题，细节待原视频核实（<a href="https://news.google.com/rss/articles/CBMiV0FVX3lxTE16Z055NWdBYnZnMk5QQmV5cFduSmVVTWNCcWdYSTNrNFdqaGVtNHMxMmJXWUJoM0RKS19tc1NhbzR4Mml2dFdrYWpaRkRkZUNoYzh0cFQ5Zw?oc=5" target="_blank" rel="noopener">来源</a>）。</li><li><strong>Peter Steinberger</strong>：Windows Forum 把 OpenClaw 的 Windows 使用拆成“本地记忆、模型切换、安全风险”三件事。这比首发时的 demo 更接近桌面 agent 的日常摩擦（<a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQaVc4VXpOSUJIV2ZfYkxNcXVHZkNOMEdPNnlpNnlOSGdyOXIzNVQ2RTFVLXRCQURXd1cwNGEtelBIbjBuRE1XRHpleXJRYVJRUTBIU0F2OHliS0l3TmRQbm05cm5wZFg3Z2dOSXBRWHpyRG5Da2szZDNUYzlPRjJud1JYSjFqUXJ1cVpCWW1VbVpCREhEbDJCanRRWWNHTkhQOXNXaVVtbzhQMTR0QTJLemwwT1Y?oc=5" target="_blank" rel="noopener">来源</a>）。</li><li><strong>Yann LeCun</strong>：The Defiant 的报道把“研究约束”作为他离开 Meta 的原因来写。明星研究员的离职如果和算力、实验自由有关，会影响下一轮 who builds what；目前只见标题级报道，待他本人长访谈（<a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPSmo1X2tDd0lHR21fcFBiWWJIUVBxdDh0Vjg1TmNjT2ZCNzdnay1mUEhiQmFNbDZIeTA1ZTRnRzJMc2xPNGpWSkZCa0NsOWh0U0QwdTNnOU05cnZ2MHZiVG4tNW54U1pPV2VzczVFVVg3VDlrWUhsMlE1Rm9DQThJa3dzYWtheGJydXE0UA?oc=5" target="_blank" rel="noopener">来源</a>）。</li></ul>
+<h2 id="sec-10">社区实战：掘金、linux.do 与 Reddit</h2>
+<ul><li><strong>掘金｜把高风险安全分析隔离给子智能体</strong>：作者给 20 万行代码、162 个片段跑了 10 轮工作流，累计 750+ 子智能体、60 小时以上；读码子 agent 原本约 20% 遭强制降级，把 exploit 复现单独拆走后降至约 3%，复现子 agent 仍几乎每次降级。思路是“主会话只读、可疑复现另起会话”，代价是要自己管额度与验证（<a href="https://juejin.cn/post/7725573452878430243" target="_blank" rel="noopener">掘金</a>）。</li><li><strong>掘金｜Alma 的 Activity Recorder 怎么记上下文</strong>：作者按 Windows 版 0.4.3099 源码拆解：3 秒轮询前台窗口、8 秒截图防抖、12 秒检查画面变化、30 秒空闲置；截图先缩到 160×90 做灰度/直方图去重，默认 JPEG 质量 55。它能把“我正在看什么”接进记忆，也意味着必须单独审查截图和 OCR 的保留范围（<a href="https://juejin.cn/post/7725400936487354403" target="_blank" rel="noopener">掘金</a>）。</li><li><strong>V2EX｜13,200 次多轮编程账单</strong>：DSH Studio 作者回看 35 亿+ Token，称前缀缓存命中率 98.9%、输出 token 仅占 0.32%，并给出闲时折扣后的每元 token 成本。这是厂商自报的样本，但“多轮代码费用主要被前缀缓存而不是输出字数决定”值得自己用日志复算（<a href="https://www.v2ex.com/t/1269354" target="_blank" rel="noopener">V2EX</a>）。</li></ul>
+<h2 id="sec-11">Agent 工程师补给站</h2>
+<ul><li><strong>基础｜从项目而不是名词开始</strong>：<a href="https://github.com/NirDiamant/GenAI_Agents" target="_blank" rel="noopener">GenAI_Agents</a> 把从简单对话 bot 到多 agent 的教程/notebook 收在一起，约 2.5 万★。适合先跑通一个最小 tool loop，弄清“模型说/工具做/环境验”的边界；它不等同于生产框架，别把 notebook 当架构。</li><li><strong>进阶｜跨 harness 的 Memory Vault</strong>：<a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener">affaan-m/ECC</a> 自称把 skills、hooks、instincts、memory 和审计装成 harness 的操作系统；README 列 330 个 skills、99 个 commands。它的 Memory Vault 用可检查的 Markdown 在 Claude、Codex、Hermes、OpenClaw 之间交接，<code>ecc memory handoff --from hermes --target codex</code> 是明示入口。团队记忆要人工审核，别把未审上下文直接当事实。</li><li><strong>面试｜MCP 工具给 Agent 用时，权限边界怎么划？</strong>（编辑归纳，<a href="https://github.com/wdndev/llm_interview_note" target="_blank" rel="noopener">题库</a>）答题骨架：read/write/destructive 分级 → 每个工具最小 scope、输入 schema、租户隔离 → 敏感动作审批、幂等、审计和回滚 → 超时/限流/结果验证。易错点是把 MCP 当插件市场，只审 prompt 不审输出与副作用。</li><li><strong>Bot｜Rasa 的 CALM：LLM 理解，代码守规则</strong>：<a href="https://github.com/RasaHQ/rasa" target="_blank" rel="noopener">Rasa</a> 的 README 称项目已进入 maintenance mode，新路线是 Rasa CALM：LLM 负责对话理解，Flows 用代码固化业务逻辑，Inspector 看决策过程。适合客服、交易等强流程 Bot；纯开放闲聊或完全自主规划不是它的强项。</li><li><strong>实战｜用生产 trace 做 agentic RL</strong>：<a href="https://news.google.com/rss/articles/CBMijwJBVV95cUxNd2oxOVZYNmZRWGM5azZZMnJoQzE2OFNwcDNUX282NDVHM2Nxbl9KNzA4R2FfSjQxdkw1ekViemhKQzJ5VmlmcDA1NnNqaHZsaEltR3lybWtWeWdBdW85c0E3TjBsSC1pMkxHZU5COXBmQ2FBazNvZk5lZWRlY1lTb1hweGx6bm9zdUgyQkwtQXU3NmppVk15Zmx2QUlyM1Z0RGkwcFJHRHZZN2F4S0pEYnZFZkhOWXMxTDJpYllFUlBjSmVSdlFWbUpaR0gxOWEzS0I1LXJQS1NCQ1FGMnBJZlFOWjloMUpONEV2eWZSRm82UzgyNmNrWHVYWVlJYmRFRlpld05xOWNqS25xU0Nn?oc=5" target="_blank" rel="noopener">AWS 的案例</a>把 Zuora 的 agent 优化闭环接到 Bedrock AgentCore 与 SageMaker AI，用真实调用轨迹再做强化学习。先确认 trace 中的 PII、工具结果和 reward 归因，再训练；否则只是把线上的噪声复制进模型。</li></ul>
+<h2 id="sec-12">小红书上的 AI 生意</h2>
+<ul><li><strong>一人公司必备的超强 AI 工具</strong>（10,667 赞 / 22,247 收藏，率 2.09）：全栈工具清单靠“收藏备用”传播；笔记只证明大家想收集工具，不证明能赚钱（<a href="https://www.xiaohongshu.com/explore/6aca1875000000000a020d6e" target="_blank" rel="noopener">笔记</a>）。</li><li><strong>5 个神级 Skill，装完 Codex 直接开挂</strong>（25,940 赞 / 50,818 收藏，1.96）：把 Agent Skill 当可安装的“技能包”，是本周最强的收藏信号；技能来源与安全边界要打开原文核对（<a href="https://www.xiaohongshu.com/explore/6adda229000000002403629e" target="_blank" rel="noopener">笔记</a>）。</li><li><strong>从 0 到 1 搭建 AI Agent｜不会代码也能做</strong>（14,208 赞 / 26,435 收藏，1.86）：低门槛 Agent 教程，卖的是路径；读者应先分清无代码平台和真实部署的成本（<a href="https://www.xiaohongshu.com/explore/6a48e816000000001702a292" target="_blank" rel="noopener">笔记</a>）。</li><li><strong>WorkBuddy 入门教程 + 实战案例</strong>（26,446 赞 / 47,532 收藏，1.8）：工具教程先拿到搜索流量，再导流到服务或课程；收藏高不代表产品本身值这个价（<a href="https://www.xiaohongshu.com/explore/6afacfd30000000023012aa9" target="_blank" rel="noopener">笔记</a>）。</li></ul>
+<h2 id="sec-13">趣闻</h2>
+<ul><li><strong>为了假装“命令行嘉豪”，有人做了个乱敲键盘也能飙专业命令的终端</strong>：linux.do 的分享帖，37 赞、650 浏览；纯笑话工具，别当生产力软件（<a href="https://linux.do/t/3463612" target="_blank" rel="noopener">帖子</a>）。</li></ul>
+<h2 id="sec-14">骚操作</h2>
+<ul><li><strong>把 cProfile 丢给模型，再逐条真机复测</strong>：作者照着“火焰图之父”的提示模板，让 deepseek-flash 看 10 万行脚本的 profile，给出 10 条优化建议；逐条验证后说排序全对，最大头的预测 2.4× 还被实测超过。可复用的是“先 profile、再让模型排序、每条必须回归验证”的流程（<a href="https://juejin.cn/post/7725400523684167730" target="_blank" rel="noopener">掘金</a>）。</li></ul>
+<h2 id="sec-15">论文速览</h2>
+<ul><li><strong>DreamOne（33 赞）</strong>：让 world-action model 先在视频空间“想象”成功未来，用视频理解选出好轨迹，再做 test-time finetune；在仿真和 Franka 上提升未见任务泛化，且不需要额外动作标签。把视频当可筛选的奖励，是 VLA 训练的有趣方向（<a href="https://huggingface.co/papers/2612.51192" target="_blank" rel="noopener">论文</a>）。</li><li><strong>webProgramBench（22 赞）</strong>：让 coding agent 只通过黑盒操作参考应用，从零重建可部署应用。40 个真实应用、14,302 个可执行测试、526,229 条断言，并同时验界面、服务和持久化；作者称 5 个前沿模型都没有到 95% 通过门槛。它比截图相似度更难取巧（<a href="https://huggingface.co/papers/2612.44359" target="_blank" rel="noopener">论文</a>）。</li><li><strong>MetaEnv（21 赞）</strong>：反过来“让环境适配 Agent”，提出 Agentic World Optimization 和体验迁移框架，从共享的人类惯例给新环境提供经验。适合关心 agent 训练环境、沙箱和界面数据的人（<a href="https://huggingface.co/papers/2612.39189" target="_blank" rel="noopener">论文</a>）。</li></ul>
+<h2 id="sec-16">中文圈信号</h2>
+<ul><li><strong>导师称论文 AI 感太重取消预答辩</strong>：<a href="https://s.weibo.com/weibo?q=%E5%AF%BC%E5%B8%88%E7%A7%B0%E8%AE%BA%E6%96%87AI%E6%84%9F%E5%A4%AA%E9%87%8D%E5%8F%96%E6%B6%88%E9%A2%84%E7%AD%94%E8%BE%A9&amp;t=31&amp;band_rank=20&amp;Refer=top" target="_blank" rel="noopener">微博热搜</a>只有话题词，没有可公开的导师原话；但 AI 检测已从投稿延伸到毕业环节，误判成本正在变高。</li><li><strong>AI 辅助攻击四个月增 91 倍</strong>：<a href="https://www.ithome.com/1/050/840.htm" target="_blank" rel="noopener">IT之家</a>报道称网安团队满负荷、超六成从业者称缺人。它更像行业调查的标题，别把 91 倍当作全球攻击量的统计口径。</li><li><strong>智元发布“具身偶像”</strong>：<a href="https://www.zhihu.com/question/2121268018382628385" target="_blank" rel="noopener">知乎热榜</a>以“全身自由度突破 100”讨论新品。机器人从工业场景进入文娱偶像，评价标准也跟着分成技术与情绪陪伴两块。</li></ul>
+<h2 id="sec-17">快讯</h2>
+<p><strong>公司</strong></p>
+<ul><li><a href="https://www.techmeme.com/270101/p14#a270101p14" target="_blank" rel="noopener">PitchBook</a>：2026 年美国初创融资 618.5B 美元创新高，第四季度拿了 40%+，AI 创业公司占 80%。</li><li><a href="https://www.techmeme.com/270101/p11#a270101p11" target="_blank" rel="noopener">Plaud</a>：称未授权者访问了部分客户的录音、转写和 AI 摘要，事件发现于 12 月 15 日。</li></ul>
+<p><strong>模型</strong></p>
+<ul><li><a href="https://huggingface.co/Agnes-AI/Agnes-3.1-Flash" target="_blank" rel="noopener">Agnes-AI 发布 3.1 Flash / Pro</a>：Flash 标称 42B 总参、4.4B 激活、1M 上下文、Apache 2.0；参数与榜单均为新发布方自报，下载量还很少。</li><li><a href="https://huggingface.co/ByteDance/DreamLite2" target="_blank" rel="noopener">字节 DreamLite2</a>：面向端侧生成与编辑的扩散 Transformer，权重为 CC-BY-NC-4.0，不可直接商用。</li></ul>
+<p><strong>产品</strong></p>
+<ul><li><a href="https://www.producthunt.com/products/lucebox" target="_blank" rel="noopener">Lucebox</a>：把 coding agent 放到桌下小盒子；适合本地、常驻、代码不出内网的场景，先核对模型与硬件。</li><li><a href="https://www.producthunt.com/products/starvessel" target="_blank" rel="noopener">StarVessel</a>：在模型请求处展示输入来自哪里，专打 agent 可观察性的透明度。</li></ul>
+<p><strong>开源</strong></p>
+<ul><li><a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener">NVIDIA/SkillEvaluator</a>：今天 +177★，给 skill 做质量门、安全扫描、harness 兼容和合成评测集，再测实际行为。</li><li><a href="https://github.com/hatchet-dev/hatchet" target="_blank" rel="noopener">hatchet-dev/hatchet</a>：今天 +309★，做后台任务、agent 和持久工作流的编排引擎。</li></ul>
+<p><strong>政策</strong></p>
+<ul><li><a href="https://www.ithome.com/1/050/853.htm" target="_blank" rel="noopener">纽约州 AI 安全新法生效</a>：重大安全事件须在 72 小时内上报州政府。</li><li><a href="https://www.techmeme.com/270101/p9#a270101p9" target="_blank" rel="noopener">候任众议院议长 Jeffries 呼吁暂停先进 AI 模型开发</a>：理由是“直到能把美国人民与人类的安全放回中心”，目前是政治表态，不是法律。</li></ul>
+<p><strong>生态</strong></p>
+<ul><li><a href="https://arstechnica.com/ai/2027/01/physical-ais-big-year-came-with-flashing-warning-signs-for-robotmaxxing/" target="_blank" rel="noopener">Ars Technica：Physical AI 的重要一年带着放缓警报</a>：机器人热度高，但交付、可靠性、供应链和成本都在提醒行业别只看 demo。</li></ul>
+<h2 id="sec-18">可选选题</h2>
+<ul><li><strong>Qwen Image 3.5 / Qwen Audio 4 为什么不开放了</strong>：Latent Space 称它们分别拿到图像第三、TTS 第一的 AA 位置，但没像过去那样放出权重；值得追“闭源是商业选择还是算力/安全策略”（<a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/" target="_blank" rel="noopener">文章</a>）。</li><li><strong>SpaceX 用 Claude 蒸馏训练 Grok？</strong>：《纽约时报》12 月 30 日的报道称 SpaceX 工程师长期把 Claude 回答喂给 Grok，Anthropic 切断访问后员工改用个人账号和第三方服务；马斯克否认。这是指控，不是已证事实，适合追证据（<a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noopener">Solidot 摘要</a>）。</li><li><strong>AI 用“tensor geometry”解黎曼猜想？</strong> 标题来自 NYT 的报道的转述，说法很重，必须找论文、作者和可复现结果，不能把新闻标题当定理（<a href="https://www.techmeme.com/270101/p4#a270101p4" target="_blank" rel="noopener">Techmeme</a>）。</li></ul>
+<hr>
+<p><em>本文由 AI 自动采集 50+ 个信源（含 X、Reddit、掘金、linux.do、小红书、抖音热榜、HN、arXiv、Agent 知识与人物雷达）生成，事件排序基于跨源共振与社区热度，非人工编辑推荐。</em></p>
+<footer><span>自动生成于 2027-01-02 08:23</span><span>6422 字</span></footer>
+</main></div></body></html>
